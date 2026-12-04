@@ -1,89 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Spargles | Programs</title>
-  <meta name="description" content="Programs from Spargles: EDEN Starmap Cartographer and SPARGL: Audio Lab.">
-  <meta name="theme-color" content="#05070a">
-
+  <meta name="description" content="Programs from Spargles: EDEN Starmap Cartographer and the SPARGL Tool Set.">
+  <meta name="theme-color" content="#07090d">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Spargles Programs">
-  <meta property="og:description" content="Programs from Spargles: EDEN Starmap Cartographer and SPARGL: Audio Lab.">
+  <meta property="og:description" content="Programs from Spargles: EDEN Starmap Cartographer and the SPARGL Tool Set.">
   <meta property="og:image" content="images/Spargles.png">
-
   <link rel="icon" href="images/Tab-Icon.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Jersey+10&family=Orbitron:wght@400..900&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-
-  <script src="js/main1.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Orbitron:wght@400..900&family=Jersey+10&display=swap">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-
 <body>
-  <div class="site-bg" aria-hidden="true"></div>
-
-  <nav class="navbar" aria-label="Main">
-    <a class="navbutton" href="https://spargles.com/">Home</a>
-    <a class="navbutton" href="https://shop.spargles.com">Shop</a>
-    <a class="navbutton" href="https://games.spargles.com">Games</a>
-    <a class="navbutton" href="https://gallery.spargles.com">Gallery</a>
-    <a class="navbutton" href="#programs">Programs</a>
-  </nav>
-
-  <!-- ========== HERO ========== -->
-  <header class="section welcome" id="top">
-    <img class="spargles-logo" src="images/Spargles.png" width="1000" height="300" alt="Spargles">
-    <a class="scroll-hint" href="#programs">Scroll</a>
-
-    <!-- Mascot -->
-    <div class="mascot" id="mascot">
-      <button class="mascot-btn" type="button" aria-label="Pet the mascot">
-        <img src="images/Mascot.png" width="1381" height="958" alt="">
-        <span class="mascot-text" id="mascot-text" aria-live="polite">0100100001100101<br>0110110001101100<br>01101111!</span>
-      </button>
-    </div>
+  <header class="top">
+    <a class="brand" href="https://spargles.com/"><img src="images/Spargles.png" width="1000" height="300" alt="Spargles"></a>
+    <nav aria-label="Main">
+      <a href="https://spargles.com/">Home</a>
+      <a href="https://shop.spargles.com">Shop</a>
+      <a href="https://games.spargles.com">Games</a>
+      <a href="./" aria-current="page">Programs</a>
+    </nav>
   </header>
 
-  <!-- ========== EDEN: OVERVIEW ========== -->
   <main>
-    <section class="section picker" id="programs">
-      <div class="picker-head">
-        <h2>Programs</h2>
-        <p>Choose one to learn more</p>
-      </div>
+    <h1>Programs</h1>
+    <p class="lede">Free tools made by Spargles: map a universe in 3D, or use a set of creative tools right in your browser.</p>
 
-      <div class="picker-grid">
-        <a class="program-card eden-card" href="Eden/">
-          <span class="tag">Coming soon</span>
-          <div class="thumb"><img src="images/112.png" width="1800" height="1012" loading="lazy" alt="A 3D starmap made in EDEN"></div>
-          <div class="body">
-            <h3>EDEN Starmap Cartographer</h3>
-            <p>A free 3D starmapping program for worldbuilders, sci-fi writers and astronomy fans. Create a universe from nothing.</p>
-            <span class="go">Explore EDEN</span>
-          </div>
-        </a>
+    <div class="pair">
+      <a class="panel" href="Eden/">
+        <img src="images/112.png" width="1800" height="1012" alt="A 3D starmap of labeled star systems in EDEN">
+        <div class="txt">
+          <h2>EDEN</h2>
+          <p class="sub">Starmap Cartographer</p>
+          <p class="desc">Place stars, routes and black holes in 3D. Built for worldbuilders, sci-fi writers and astronomy fans.</p>
+          <div class="row"><span class="btn">Open EDEN</span><span class="meta">Version 0.4.0</span></div>
+        </div>
+      </a>
 
-        <a class="program-card spargl" href="spargl-audio-lab/">
-          <div class="thumb"><img src="images/spargl-screenshot.webp" width="1400" height="900" loading="lazy" alt="SPARGL Audio Lab waveform and effects"></div>
-          <div class="body">
-            <h3>SPARGL: Audio Lab</h3>
-            <p>Upload, sculpt, preview and export sound with presets and a full effects rack. Everything stays in your browser.</p>
-            <span class="go">Explore Audio Lab</span>
-          </div>
-        </a>
-      </div>
-    </section>
+      <a class="panel spargl" href="spargl-audio-lab/">
+        <img src="images/spargl-screenshot.webp" width="1400" height="900" alt="SPARGL Audio Lab, the first tool in the set, showing a waveform and effects rack">
+        <div class="txt">
+          <h2>SPARGL</h2>
+          <p class="sub">Tool Set</p>
+          <p class="desc">A set of creative tools that run in your browser. Start with Audio Lab: upload a sound, shape it with presets and effects, then export it.</p>
+          <div class="row"><span class="btn">Open SPARGL</span><span class="meta">Runs in your browser</span></div>
+        </div>
+      </a>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <span>© <span id="year">2026</span> Spargles</span>
-    <a href="terms/">Terms &amp; Conditions</a>
-  </footer>
 
 </body>
-
 </html>
