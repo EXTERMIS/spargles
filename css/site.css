@@ -37,7 +37,7 @@ h1 { display: contents; }
 .mascot.pop { transform: scale(.96); }
 .mascot-text {
   position: absolute; left: 6%; top: 11%; width: 42%; height: 34%; display: flex; align-items: center; justify-content: center;
-  text-align: center; color: #111; font-family: "Jersey 10", sans-serif; font-size: 4cqw; line-height: 1.15; white-space: nowrap; pointer-events: none;
+  text-align: center; color: #111; font-family: "Jersey 10", sans-serif; font-size: 6cqw; line-height: 1.15; white-space: nowrap; pointer-events: none;
 }
 
 /* footer */
