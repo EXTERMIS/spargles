@@ -19,21 +19,49 @@
 <body>
   <header class="top">
     <nav aria-label="Main">
-      <a href="./" aria-current="page">Home</a>
+      <a href="./" aria-current="page" id="home-link">Home</a>
       <a href="https://games.spargles.com">Games</a>
       <a href="https://programs.spargles.com">Programs</a>
       <a href="https://gallery.spargles.com">Media</a>
     </nav>
   </header>
 
-  <main>
-    <h1><img class="logo" src="images/Spargles.png" width="1000" height="300" alt="Spargles"></h1>
+  <div class="views">
+    <main class="home" id="home">
+      <h1>
+        <button class="logo-btn" id="logo-btn" type="button" aria-controls="about" aria-expanded="false" aria-label="Spargles. Click to learn about Spargles">
+          <img class="logo" src="images/Spargles.png" width="1000" height="300" alt="" draggable="false">
+          <span class="logo-hint" aria-hidden="true">About Spargles</span>
+        </button>
+      </h1>
+    </main>
 
-    <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
-      <img src="images/Mascot.png" width="1381" height="958" alt="">
-      <span class="mascot-text" id="mascot-text" aria-live="polite">Welcome!</span>
-    </button>
-  </main>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="panel">
+        <button class="close" id="close" type="button" aria-label="Close about section">Close</button>
+
+        <div class="stage">
+          <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
+            <img src="images/Mascot.png" width="1381" height="958" alt="" draggable="false">
+            <span class="mascot-text" id="mascot-text" aria-live="polite">Welcome!</span>
+          </button>
+        </div>
+
+        <div class="copy">
+          <h2 id="about-title">What is Spargles?</h2>
+          <p>Spargles was originally created in 2023 as a side project / hobby website. Going through multiple iteration, we finally landed on this design, and plan to add more to the site as time goes on. Spargles is created and updated by <a href="https://www.youtube.com/@TheMrMoneyBags">Mr. Moneybags</a>, and content from the creators of <a href="https://www.youtube.com/@BobToBEAT">Bobto BEAT Interactive</a> is created and updated regularly.</p>
+
+          <ul class="go">
+            <li><a href="https://games.spargles.com"><strong>Games</strong><span>Games created by our partner, Bobto BEAT Interactive.</span></a></li>
+            <li><a href="https://programs.spargles.com"><strong>Programs</strong><span>Tools created by Spargles, and our partner Bobto Games.</span></a></li>
+            <li><a href="https://gallery.spargles.com"><strong>Media</strong><span>Browse Spargles gallery.</span></a></li>
+          </ul>
+
+          <p class="contact">Questions or ideas? <a href="https://contact.spargles.com">Get in touch</a>.</p>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <footer class="foot">
     <span>&copy; <span id="year">2026-2027</span> Spargles</span>
@@ -55,6 +83,30 @@
       text.textContent = messages[i];
       i = (i + 1) % messages.length;
     });
+
+    /* logo opens the about screen; close button, Home link, Escape and the browser back button return to the logo */
+    const logoBtn = document.getElementById("logo-btn"), closeBtn = document.getElementById("close");
+    function show(on) {
+      document.body.classList.toggle("is-about", on);
+      logoBtn.setAttribute("aria-expanded", String(on));
+    }
+    function go(on) {
+      if (document.body.classList.contains("is-about") === on) return;
+      show(on);
+      history.pushState(null, "", on ? "#about" : location.pathname + location.search);
+      requestAnimationFrame(() => (on ? closeBtn : logoBtn).focus({ preventScroll: true }));
+    }
+    logoBtn.addEventListener("click", () => go(true));
+    closeBtn.addEventListener("click", () => go(false));
+    document.getElementById("home-link").addEventListener("click", (e) => {
+      if (document.body.classList.contains("is-about")) { e.preventDefault(); go(false); }
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") go(false); });
+    window.addEventListener("popstate", () => show(location.hash === "#about"));
+    if (location.hash === "#about") show(true);
+
+    /* images can't be dragged or selected */
+    document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG") e.preventDefault(); });
   </script>
 </body>
 </html>
