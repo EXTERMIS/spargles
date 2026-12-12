@@ -26,6 +26,7 @@
         <div class="account-message">Accounts Coming Whenever</div>
       </div>
       <button class="settings-toggle" id="settings-toggle" type="button" aria-label="Open site settings"><img src="icons1/settings.png" alt=""></button>
+      <a class="social-toggle" href="https://spargles.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Spargles" style="margin-left: 12px;"><img src="icons1/Tab-Icon.png" alt=""></a>
       <div class="settings-menu" id="settings-menu" hidden>
         <label class="setting-row">
           <input id="rainbow-toggle" type="checkbox" checked>
@@ -47,7 +48,6 @@
           <input id="mee-mee-mode-toggle" type="checkbox">
           <span>Mee Mee Mode (Very Dangerous)</span>
         </label>
-        <button type="button" class="settings-link" id="spargles-home">Go to spargles.com</button>
       </div>
     </div>
   </div>
@@ -76,6 +76,7 @@
   <h2 class="category-title">New Releases &amp; Newly Updated</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row1">
+      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Stuff</span><img src="icons1/Mee Mee Bug Rush.png" alt="Mee Mee Bug Rush"><div class="game-title">Mee Mee Bug Rush</div><div class="game-desc">Rush to collect with Freedom!</div><button class="play-btn" onclick="showGame('bug-rush')">Play</button></div>
     </div>
@@ -84,6 +85,7 @@
   <h2 class="category-title">Our Games</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row4">
+      <div class="game-card"><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>
       <div class="game-card"><img src="icons1/Mee Mee Bug Trials.png" alt="Mee Mee Bug Trials"><div class="game-title">Mee Mee Bug Trials</div><div class="game-desc">Bite sized Mee Mee Bug adventures!</div><button class="play-btn" onclick="showGame('bug-trials')">Play</button></div>
       <div class="game-card"><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
       <div class="game-card"><img src="icons1/Runno Origins.png" alt="Runno Origins"><div class="game-title">Runno Origins</div><div class="game-desc">Revisit the origins of Runno!</div><button class="play-btn" onclick="showGame('runno-origins')">Play</button></div>
@@ -97,6 +99,17 @@
       <div class="game-card coming-soon"><img src="icons1/Mee Mee Mini.png" alt="Mee Mee Bug Mini"><div class="game-title">Mee Mee Bug Mini</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
       <div class="game-card coming-soon"><img src="icons1/Gel-ly Jump.png" alt="Gel-ly Jump"><div class="game-title">Gel-ly Jump!</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
       <div class="game-card coming-soon"><img src="icons1/Roman Defense.png" alt="Roman Defense"><div class="game-title">Roman Defense</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
+      <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Runno Adventures IV blank cover"><div class="game-title">Runno Adventures IV</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
+    </div>
+  </div>
+
+  <h2 class="category-title">Expected Projects</h2>
+  <div class="slider-row">
+    <div class="arcade-container slider" id="row6">
+      <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="MusicBox Sub-Zero blank cover"><div class="game-title">MusicBox: Sub-Zero</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
+      <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Mee Mee Bug Islands blank cover"><div class="game-title">Mee Mee Bug Islands</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
+      <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Mee Mee Bug Goop Gulpers blank cover"><div class="game-title">Mee Mee Bug Goop Gulpers</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
+      <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Mee Mee Bug Bounce blank cover"><div class="game-title">Mee Mee Bug Bounce</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
     </div>
   </div>
   <h2 class="category-title">Our Other Media</h2>
@@ -310,8 +323,13 @@
         image: 'icons1/MusicBox PuzzleBox.png',
         description: 'Enter the CYBERSPACE and solve puzzles as MB.',
         released: '9/6/26',
-        updated: '9/6/26',
+        updated: '12/12/26',
         updates: [
+                    {
+            name: 'V1.1',
+            date: '12/12/26',
+            items: ['Added some Christmas player cosmetics']
+          },
           {
             name: 'V1.0',
             date: '9/6/26',
@@ -319,6 +337,21 @@
           }
         ],
         src: 'https://flowlab.io/game/embed/3048654?responsive=true'
+      },
+      'supply-line': {
+        title: 'Supply Line',
+        image: 'icons1/Supply Line.png',
+        description: 'Build the strongest supply line.',
+        released: '12/9/26',
+        updated: '12/9/26',
+        updates: [
+          {
+            name: 'V1.0',
+            date: '12/12/26',
+            items: ['Initial public release']
+          }
+        ],
+        src: 'HTML Games/SupplyLine/index.html'
       },
       'roman-defense': {
         title: 'Roman Defense',
@@ -404,7 +437,10 @@
       `).join('');
 
       const playBtn = document.getElementById('game-menu-play');
+      playBtn.disabled = !game.src;
+      playBtn.textContent = game.src ? 'Play' : 'Coming Soon';
       playBtn.onclick = () => {
+        if (!game.src) return;
         incrementGamePlayCount(gameId);
         closeGameMenu();
         openGameEmbed(gameId);
@@ -421,7 +457,14 @@
     }
 
     const newsData = [
-            {
+      {
+        name: 'Site Updates and New Games',
+        date: '12/12/26',
+        paragraphs: [
+          'Hello everyone, some visual changes have been made to the site to better match the wider changes happening across Spargles right now. Nothing major, just a new background that I think livens the place up and some transparency changes to UI. As for new content, a new game has been listed: <strong style="color: gold;">Supply Line</strong>.<br><br> Supply Line was an idea a friend and I came up with several years ago back in Highschool to pass the time, and honestly it was a really simple concept so it was a perfect idea to execute into a game for here :D Something really cool about it, it is actually supports multiplayer, which was a pain to get working but should mean in the future it`ll be easier to add multiplayer to games. If you have any connection issues or errors please reach out to us. Our contact info, as always, is on the <strong style="color: gold;">Main Page</strong> of Spargles. There`s also out Youtube and Twitter.<br><br> As for other news, <strong style="color: gold;">Mee Mee Mini</strong> is nearing completion finally, despite having been in a nearly-finished limbo for many months now. It`s a personal favorite of mine so I can`t wait to get it out. <strong style="color: gold;">Roman Defense</strong> is also finally in proper development. It`s had a few failed attempts despite having a strong vidion but we`ve finally decided to handle it in HTML and JS as opposed to through flowlab. Oh yeah, <strong style="color: gold;">MusicBox: Puzzlebox</strong> has some new festive player cosmetuics! See you all next time!'
+        ]
+      },
+      {
         name: 'Some Site Updates',
         date: '9/7/26',
         paragraphs: [
@@ -467,22 +510,25 @@
       modalContent.innerHTML = '';
 
       const game = gameData[gameId];
-      if (!game) return;
+      if (!game || !game.src) return;
 
       const outer = document.createElement('div');
       outer.className = 'game-embed active';
       const iframe = document.createElement('iframe');
       iframe.src = game.src;
       iframe.allowFullscreen = true;
+      iframe.setAttribute('allow', 'fullscreen');
       iframe.tabIndex = -1;
       outer.appendChild(iframe);
       modalContent.appendChild(outer);
       overlay.style.display = 'flex';
       window._currentGameIframe = iframe;
+      window._currentGameId = gameId;
     }
 
     function closeGameModal(e) {
       e && e.stopPropagation();
+      document.getElementById('game-modal').classList.remove('supply-line-fullscreen');
       document.getElementById('game-modal-overlay').style.display = 'none';
       document.getElementById('game-modal-content').innerHTML = '';
     }
@@ -490,12 +536,42 @@
     function fullscreenGameModal(e) {
       e && e.stopPropagation();
       const instruct = document.getElementById('fullscreen-instruct');
+
+      if (window._currentGameId === 'supply-line') {
+        instruct.style.display = 'none';
+        const modal = document.getElementById('game-modal');
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else if (modal.requestFullscreen) {
+          modal.classList.add('supply-line-fullscreen');
+          modal.requestFullscreen({ navigationUI: 'hide' }).catch(() => {
+            modal.classList.remove('supply-line-fullscreen');
+          });
+        } else if (modal.webkitRequestFullscreen) {
+          modal.classList.add('supply-line-fullscreen');
+          modal.webkitRequestFullscreen();
+        }
+        return;
+      }
+
       instruct.style.display = 'block';
       setTimeout(() => { instruct.style.display = 'none'; }, 3500);
       if (window._currentGameIframe) {
         setTimeout(() => { window._currentGameIframe.focus(); }, 100);
       }
     }
+
+    document.addEventListener('fullscreenchange', function() {
+      if (!document.fullscreenElement) {
+        document.getElementById('game-modal').classList.remove('supply-line-fullscreen');
+      }
+    });
+
+    document.addEventListener('webkitfullscreenchange', function() {
+      if (!document.webkitFullscreenElement) {
+        document.getElementById('game-modal').classList.remove('supply-line-fullscreen');
+      }
+    });
 
     document.addEventListener('DOMContentLoaded', function() {
       const menuOverlay = document.getElementById('game-menu-overlay');
