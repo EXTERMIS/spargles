@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171a1d">
+    <title>Supply Line</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game">
+      <header class="game-header">
+        <h1>Supply Line</h1>
+        <div class="sparg-link" aria-hidden="true">
+          <img src="assets/Sparg.png" alt="">
+        </div>
+      </header>
+
+      <section class="main-menu" id="main-menu" aria-label="Main menu">
+        <div class="main-menu-actions" id="main-menu-actions">
+          <button class="main-menu-button" id="create-offline-match-button" type="button">Create Offline Match</button>
+          <button class="main-menu-button" id="create-match-button" type="button">Create Online Match</button>
+          <button class="main-menu-button" id="join-match-button" type="button">Join Match</button>
+          <p class="menu-message" id="menu-message" aria-live="polite"></p>
+        </div>
+        <form class="join-form" id="join-form" hidden>
+          <label for="join-code-input">Join code</label>
+          <input class="join-input" id="join-code-input" type="text" maxlength="6" autocomplete="off" spellcheck="false">
+          <div class="join-actions">
+            <button class="main-menu-button" type="submit">Join</button>
+            <button class="menu-back" id="join-back-button" type="button">Back</button>
+          </div>
+          <p class="menu-message" id="join-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="match-screen" id="match-screen" hidden>
+        <section class="play-area" aria-label="Game board and scores">
+          <div class="board-wrap">
+            <div class="board" id="board" role="grid" aria-label="7 by 7 game board"></div>
+          </div>
+
+          <aside class="scoreboard" aria-label="Scores">
+            <div class="match-round" id="match-round">Round 1</div>
+            <div class="match-timer" id="match-timer" aria-label="Match duration">00:00</div>
+            <button class="rules-button" id="rules-button" type="button">Rules</button>
+            <article class="player-card player-one active" id="player-one-card">
+              <div class="player-name"><span class="player-symbol circle" aria-hidden="true"></span>Player 1</div>
+              <div class="player-score-row">
+                <div class="player-score" id="player-one-score">0</div>
+                <span class="next-score" id="player-one-next" aria-label="Projected points at the end of the round: +0">+0</span>
+              </div>
+            </article>
+            <article class="player-card player-two" id="player-two-card">
+              <div class="player-name"><span class="player-symbol square" aria-hidden="true"></span>Player 2</div>
+              <div class="player-score-row">
+                <div class="player-score" id="player-two-score">0</div>
+                <span class="next-score" id="player-two-next" aria-label="Projected points at the end of the round: +0">+0</span>
+              </div>
+            </article>
+            <button class="rules-button" id="match-back-button" type="button">Leave</button>
+            <button class="rules-button" id="new-match-button" type="button" hidden>New Match</button>
+          </aside>
+        </section>
+        <footer class="match-footer">
+          <span class="match-code-label" id="match-code-label">JOIN CODE</span>
+          <strong class="match-code" id="match-code"></strong>
+          <span class="match-status" id="match-status" aria-live="polite"></span>
+        </footer>
+      </section>
+    </main>
+    <dialog class="rules-dialog" id="rules-dialog" aria-labelledby="rules-title">
+      <div class="rules-header">
+        <h2 id="rules-title">Supply Line Rules</h2>
+        <form method="dialog">
+          <button class="rules-close" type="submit" aria-label="Close rules">×</button>
+        </form>
+      </div>
+      <ul>
+        <li>Each player can do one action per turn. Two turns (one for each player) make up a round. At the end of a round, score is given based on the value of the largest connected group of supply line segments. Diagonal connections count. The first to 100 score wins.</li>
+        <li>A single supply line segment has a value of 1, unless on a POI tile or reinforced.</li>
+        <li>Building creates a new supply line segment.</li>
+        <li>Attacking lowers an enemy segment's health by 1. At 0, it is removed from the board.</li>
+        <li>After a segment is destroyed, its owner cannot rebuild on that tile for one round. Though the opponent can build there.</li>
+        <li>Attacks are unavailable during the first 3 rounds.</li>
+        <li>Reinforcing raises a segment's health by 1 and increases its value by 0.5.</li>
+        <li>Each board has three City (+1 value), two Logistics (+1.5 value), one Deposit (+2 value), one Refined Resources (+2.5 value), one Industry (+3 value), and one additional random POI.</li>
+        <li>POIs stay hidden until a player builds on their tile.</li>
+      </ul>
+    </dialog>
+    <div class="cell-menu" id="cell-menu" role="menu" aria-label="Tile actions" hidden>
+      <div class="poi-info" id="cell-menu-poi" role="presentation" hidden>
+        <div class="poi-name" id="cell-menu-poi-name"></div>
+        <div class="poi-bonus" id="cell-menu-poi-bonus"></div>
+      </div>
+      <button class="menu-item" type="button" role="menuitem" data-action="build">Build</button>
+      <button class="menu-item" type="button" role="menuitem" data-action="attack">Attack</button>
+      <button class="menu-item" type="button" role="menuitem" data-action="reinforce">Reinforce</button>
+    </div>
+  </body>
+</html>
