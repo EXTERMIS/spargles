@@ -109,7 +109,7 @@ const G = [
   ["Crush Glitch", [
     ["gcr", "Glitch crush rate", 1, 64, 1, 1],
     ["grr", "Repeat rate (s)", 0.1, 10, 2, 0.1],
-    ["gbl", "Burst length (ms)", 20, 500, 120, 1],
+    ["gbl", "Burst length (ms)", 50, 1000, 400, 1],
     ["gsg", "Repeat stagger", 0, 2, 0, 1, "s", ["Off", "Delayed repeats", "Accelerating repeats"]]
   ]],
   ["Auto-Tune", [
@@ -242,9 +242,9 @@ const PC = {
     "Crushed Rate": { smp: 14, bits: 8, drv: 10 },
     "Vinyl Crackle": { crk: 0.6, his: 0.2, lp: 7000, hp: 120 },
     "Ping-Pong Echo": { dpp: 1, dt: 0.33, dfb: 0.5, dmx: 0.5 },
-    "Crush Burst": { gcr: 16, grr: 1.5, gbl: 140 },
-    "Echo Crush": { gcr: 12, grr: 2, gbl: 120, gsg: 1 },
-    "Stagger Crush": { gcr: 24, grr: 2.5, gbl: 100, gsg: 2 },
+    "Crush Burst": { gcr: 16, grr: 1.5, gbl: 350 },
+    "Echo Crush": { gcr: 12, grr: 2, gbl: 300, gsg: 1 },
+    "Stagger Crush": { gcr: 24, grr: 2.5, gbl: 300, gsg: 2 },
     "Dropouts Only": { gla: 0.6, gls: 150, gsd: 4, gsu: 0, grv: 0, grp: 0 },
     "Stutter Only": { gla: 0.7, gls: 100, glt: 8, grv: 0, gdo: 0, grp: 0 },
     "Speed Glitch": { gla: 0.7, gls: 130, gsd: 2, gsu: 0, grv: 0, gdo: 0, grp: 0, ghs: 1, gds: 1 }
@@ -439,20 +439,29 @@ function glitchFx(A, sr, amt, ms, rep, seed, on = [1, 1, 1, 1, 0, 0]) {
   }
   return out;
 }
-// Crush glitch: every `every` seconds a short burst repeats a piece of the audio, sample-rate crushed.
+// Crush glitch: every `every` seconds the audio "re-triggers" rapidly, like dragging the sample-crush slider
+// back and forth during playback. A burst is a run of ~50 ms re-triggers: each one restarts a little
+// further into the audio (with a tiny dropout, like a restart) and uses a different crush rate that
+// sweeps 1 -> `rate` -> 1 across the burst.
 // stagger 1 = two delayed echoes of the burst, stagger 2 = repeats that come faster and faster.
 function crushGlitchFx(A, sr, rate, every, burstMs, stagger) {
   const n = A[0].length;
   const B = Math.max(64, Math.round(sr * burstMs / 1000));
   const T = Math.max(B * 2, Math.round(sr * every));
-  const f = Math.max(1, Math.round(rate));
+  const peak = Math.max(1, Math.round(rate));
+  const K = clamp(Math.round(burstMs / 50), 3, 16); // re-triggers per burst
+  const L = Math.floor(B / K); // length of each re-trigger
+  const step = Math.round(L * 0.35); // each restart creeps a little further forward
+  const gap = Math.round(sr * 0.004); // tiny silence at each restart
   const burst = (s) => {
-    const len = Math.min(B, n - s);
-    if (s < 0 || len < 8) return;
-    const piece = Math.max(16, Math.floor(len / 3));
+    if (s < 0 || s + B > n) return;
     A.forEach((x) => {
-      const seg = x.slice(s, s + len);
-      for (let i = 0; i < len; i++) x[s + i] = seg[(i - i % f) % piece];
+      const seg = x.slice(s, s + B);
+      for (let k = 0; k < K; k++) {
+        const w = 1 - Math.abs(2 * k / (K - 1) - 1); // 0 -> 1 -> 0 across the burst
+        const f = Math.max(1, Math.round(1 + (peak - 1) * w));
+        for (let i = 0; i < L; i++) x[s + k * L + i] = k > 0 && i < gap ? 0 : seg[k * step + (i - i % f)];
+      }
     });
   };
   for (let t = T; t < n; t += T) {
@@ -461,11 +470,11 @@ function crushGlitchFx(A, sr, rate, every, burstMs, stagger) {
       for (let k = 1; k <= 2 && t + 2 * B * k < t + T; k++) burst(t + 2 * B * k);
     } else if (stagger == 2) {
       let at = t;
-      let gap = Math.round(T / 2);
-      for (let k = 0; k < 4 && gap > B; k++) {
-        at += gap;
+      let gap2 = Math.round(T / 2);
+      for (let k = 0; k < 4 && gap2 > B; k++) {
+        at += gap2;
         burst(at);
-        gap = Math.round(gap / 2);
+        gap2 = Math.round(gap2 / 2);
       }
     }
   }
