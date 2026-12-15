@@ -121,6 +121,20 @@
     box-shadow: 0 0 0 2px var(--hot), 0 8px 30px rgba(255,77,141,.35);
   }
   .pad.active img { opacity: 1; }
+  .pad.blocked img { filter: grayscale(1); opacity: .35; }
+  .pad.blocked .t { color: var(--muted); }
+  .pad.blocked .x {
+    position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -62%);
+    width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,77,141,.95); color: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,.45);
+  }
+  .pad.blocked .x svg { width: 22px; height: 22px; }
+  @media (hover: hover) {
+    .pad.blocked:hover img { opacity: .5; transform: none; }
+    .pad.blocked:hover { border-color: var(--hot); }
+  }
   .eq {
     position: absolute; top: 10px; right: 10px; z-index: 2;
     display: none; align-items: flex-end; gap: 3px; height: 18px;
@@ -175,7 +189,9 @@
     padding: 10px 16px; border-radius: 12px; font-size: .9rem; opacity: 0; pointer-events: none;
     transition: opacity .2s, transform .2s;
   }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast { width: max-content; max-width: calc(100vw - 32px); text-align: center; line-height: 1.4; }
+  .toast a { color: var(--cool); font-weight: 700; }
 
   @media (max-width: 560px) {
     .dock { right: 12px; left: 12px; width: auto; }
@@ -237,6 +253,12 @@ const grid = $("#grid"), statusEl = $("#status"), dock = $("#dock");
 const CACHE_KEY = "soundboard:" + CONFIG.PLAYLIST_ID;
 
 let items = [];
+const BLOCK_KEY = "soundboard:blocked";
+let blockedIds = new Set();
+try { blockedIds = new Set(JSON.parse(localStorage.getItem(BLOCK_KEY) || "[]")); } catch (e) {}
+const saveBlocked = () => { try { localStorage.setItem(BLOCK_KEY, JSON.stringify([...blockedIds])); } catch (e) {} };
+const isBlocked = (it) => it.blocked || blockedIds.has(it.id);
+const openOnYouTube = (it) => window.open("https://www.youtube.com/watch?v=" + it.id, "_blank", "noopener");
 let player = null, playerReady = false, pendingId = null;
 let currentId = null;
 
@@ -251,7 +273,14 @@ window.onYouTubeIframeAPIReady = function () {
         if (pendingId) { player.loadVideoById(pendingId); pendingId = null; }
       },
       onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) stop(); },
-      onError: () => { toast("That video can't be played here."); stop(); }
+      onError: (e) => {
+        const id = currentId;
+        const blocked = [101, 150, 152, 153].includes(e.data);
+        stop();
+        if (blocked && id) { blockedIds.add(id); saveBlocked(); render(); }
+        toast(blocked ? "YouTube won\u2019t allow this video to play on other sites (age-restricted or embedding off)." : "That video can\u2019t be played.",
+              id ? "https://www.youtube.com/watch?v=" + id : "");
+      }
     }
   });
 };
@@ -296,7 +325,14 @@ function render() {
     b.innerHTML = '<img loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/' + it.id + '/mqdefault.jpg">' +
                   '<span class="eq"><i></i><i></i><i></i></span><span class="t"></span>';
     b.querySelector(".t").textContent = it.title;
-    b.addEventListener("click", () => play(it));
+    if (isBlocked(it)) {
+      b.classList.add("blocked");
+      b.title = it.title + " (can\u2019t play here \u2013 opens on YouTube)";
+      b.insertAdjacentHTML("beforeend", '<span class="x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>');
+      b.addEventListener("click", () => openOnYouTube(it));
+    } else {
+      b.addEventListener("click", () => play(it));
+    }
     frag.appendChild(b);
   }
   grid.appendChild(frag);
@@ -327,6 +363,25 @@ async function fromAPI() {
     }
     token = j.nextPageToken || "";
   } while (token);
+
+  // Flag videos that can't play in an embedded player (age-restricted or embedding off)
+  try {
+    for (let i = 0; i < out.length; i += 50) {
+      const chunk = out.slice(i, i + 50);
+      const u = new URL("https://www.googleapis.com/youtube/v3/videos");
+      u.search = new URLSearchParams({ part: "status,contentDetails", id: chunk.map((x) => x.id).join(","), key: CONFIG.API_KEY });
+      const r = await fetch(u);
+      if (!r.ok) continue;
+      const j = await r.json();
+      const info = new Map((j.items || []).map((v) => [v.id, v]));
+      for (const it of chunk) {
+        const v = info.get(it.id);
+        if (!v) continue;
+        const aged = v.contentDetails && v.contentDetails.contentRating && v.contentDetails.contentRating.ytRating === "ytAgeRestricted";
+        if (aged || (v.status && v.status.embeddable === false)) it.blocked = true;
+      }
+    }
+  } catch (e) {}
   return out;
 }
 
@@ -355,7 +410,9 @@ async function fromFeed() {
 async function refresh(first) {
   try {
     const fresh = CONFIG.API_KEY ? await fromAPI() : await fromFeed();
-    const changed = JSON.stringify(fresh) !== JSON.stringify(items);
+    let cleared = false;
+    if (CONFIG.API_KEY && blockedIds.size) { blockedIds.clear(); saveBlocked(); cleared = true; }
+    const changed = cleared || JSON.stringify(fresh) !== JSON.stringify(items);
     if (changed) {
       items = fresh;
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(items)); } catch (e) {}
@@ -378,9 +435,15 @@ async function refresh(first) {
 
 /* ---------- misc ---------- */
 let toastTimer;
-function toast(msg) {
-  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+function toast(msg, href) {
+  const t = $("#toast"); t.textContent = msg;
+  if (href) {
+    const a = document.createElement("a");
+    a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open on YouTube";
+    t.append(" ", a);
+  }
+  t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), href ? 7000 : 2600);
 }
 
 $("#dockStop").addEventListener("click", stop);
