@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soundboard</title>
+<meta name="description" content="A soundboard that builds itself from a YouTube playlist. Tap a pad to play.">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="https://www.youtube.com/iframe_api">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14121f;
+    --pad: #1f1c30;
+    --pad-hi: #2a2641;
+    --line: #38325a;
+    --text: #f3effd;
+    --muted: #9d95bf;
+    --hot: #ff4d8d;
+    --cool: #7cf0ff;
+    --radius: 18px;
+    --display: "Bricolage Grotesque", ui-rounded, system-ui, sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--ink); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--body);
+    color: var(--text);
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(255,77,141,.14), transparent 60%),
+      radial-gradient(800px 500px at -10% 10%, rgba(124,240,255,.10), transparent 60%),
+      var(--ink);
+    background-attachment: fixed;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transition: padding-bottom .25s ease;
+  }
+  body.dock-open { padding-bottom: 300px; }
+
+  /* top bar */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 14px clamp(14px, 4vw, 32px);
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background: rgba(20,18,31,.78);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(56,50,90,.6);
+  }
+  h1 {
+    font: 800 clamp(1.5rem, 4vw, 2rem)/1 var(--display);
+    letter-spacing: -.03em; margin: 0; margin-right: auto;
+  }
+  h1 small {
+    display: block; margin-top: 6px;
+    font: 500 .78rem/1 var(--body); letter-spacing: 0; color: var(--muted);
+  }
+  .search {
+    flex: 1 1 220px; max-width: 360px; position: relative;
+  }
+  .search input {
+    width: 100%; height: 44px; padding: 0 14px 0 40px;
+    background: var(--pad); color: var(--text);
+    border: 1px solid var(--line); border-radius: 999px;
+    font: 500 .95rem var(--body); outline: none;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus-visible { border-color: var(--cool); box-shadow: 0 0 0 3px rgba(124,240,255,.2); }
+  .search svg { position: absolute; left: 14px; top: 12px; width: 20px; height: 20px; color: var(--muted); }
+
+  .stop-all {
+    height: 44px; padding: 0 18px; border-radius: 999px; border: 0; cursor: pointer;
+    font: 700 .95rem var(--body); color: #fff; background: var(--hot);
+    display: inline-flex; align-items: center; gap: 8px;
+    opacity: 0; pointer-events: none; transform: scale(.92);
+    transition: opacity .15s, transform .15s;
+  }
+  body.playing .stop-all { opacity: 1; pointer-events: auto; transform: none; }
+  .stop-all:hover { filter: brightness(1.1); }
+  .stop-all:focus-visible, .pad:focus-visible, .dock-stop:focus-visible { outline: 3px solid var(--cool); outline-offset: 2px; }
+
+  /* grid */
+  main { padding: clamp(14px, 4vw, 32px); }
+  .grid {
+    display: grid; gap: clamp(10px, 1.6vw, 16px);
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+  .pad {
+    position: relative; aspect-ratio: 4 / 3; padding: 0; overflow: hidden;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--pad); color: var(--text); cursor: pointer; text-align: left;
+    transition: transform .08s ease, border-color .15s, box-shadow .15s;
+    touch-action: manipulation;
+  }
+  .pad img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: .72; transition: opacity .15s, transform .3s;
+  }
+  .pad::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(20,18,31,.96) 0%, rgba(20,18,31,.55) 45%, rgba(20,18,31,0) 75%);
+  }
+  .pad span.t {
+    position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 2;
+    font: 700 .95rem/1.2 var(--display); letter-spacing: -.01em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  @media (hover: hover) {
+    .pad:hover { border-color: var(--cool); }
+    .pad:hover img { opacity: .95; transform: scale(1.04); }
+  }
+  .pad:active { transform: scale(.95); }
+  .pad.active {
+    border-color: var(--hot);
+    box-shadow: 0 0 0 2px var(--hot), 0 8px 30px rgba(255,77,141,.35);
+  }
+  .pad.active img { opacity: 1; }
+  .eq {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    display: none; align-items: flex-end; gap: 3px; height: 18px;
+    padding: 6px 8px; box-sizing: content-box; border-radius: 10px; background: var(--hot);
+  }
+  .pad.active .eq { display: flex; }
+  .eq i { width: 3px; background: #fff; border-radius: 2px; animation: eq .8s ease-in-out infinite; }
+  .eq i:nth-child(1) { height: 60%; }
+  .eq i:nth-child(2) { height: 100%; animation-delay: .2s; }
+  .eq i:nth-child(3) { height: 40%; animation-delay: .4s; }
+  @keyframes eq { 50% { transform: scaleY(.35); } }
+  .eq i { transform-origin: bottom; }
+
+  /* skeletons + messages */
+  .skeleton { aspect-ratio: 4 / 3; border-radius: var(--radius); background: linear-gradient(100deg, var(--pad) 30%, var(--pad-hi) 50%, var(--pad) 70%); background-size: 300% 100%; animation: shimmer 1.4s linear infinite; }
+  @keyframes shimmer { to { background-position: -100% 0; } }
+  .msg {
+    grid-column: 1 / -1; padding: 28px; border: 1px dashed var(--line); border-radius: var(--radius);
+    color: var(--muted); line-height: 1.55; max-width: 62ch;
+  }
+  .msg b { color: var(--text); }
+  .msg code { background: var(--pad); padding: 2px 6px; border-radius: 6px; color: var(--cool); }
+
+  /* floating player */
+  .dock {
+    position: fixed; z-index: 30; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: min(400px, calc(100vw - 32px));
+    background: var(--pad); border: 1px solid var(--line); border-radius: 22px; padding: 10px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    visibility: hidden; opacity: 0; transform: translateY(24px) scale(.97);
+    transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  }
+  .dock.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .dock-bar { display: flex; align-items: center; gap: 10px; padding: 2px 4px 10px; }
+  .dock-title {
+    flex: 1; min-width: 0; font: 700 .95rem/1.2 var(--display);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dock-stop {
+    flex: none; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--hot); color: #fff; font: 700 .9rem var(--body);
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .dock-stop:hover { filter: brightness(1.1); }
+  .dock-stop svg, .stop-all svg { width: 14px; height: 14px; }
+  .frame { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; }
+  .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 40; transform: translate(-50%, 20px);
+    background: var(--pad-hi); border: 1px solid var(--line); color: var(--text);
+    padding: 10px 16px; border-radius: 12px; font-size: .9rem; opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 560px) {
+    .dock { right: 12px; left: 12px; width: auto; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    h1 { width: 100%; }
+    .search { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Soundboard<small id="status">Loading sounds…</small></h1>
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search sounds  ( / )" autocomplete="off" aria-label="Search sounds">
+  </label>
+  <button class="stop-all" id="stopAll" aria-label="Stop playback">
+    <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="14" height="14" rx="2"/></svg> Stop
+  </button>
+</header>
+
+<main>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<div class="dock" id="dock" role="region" aria-label="Player">
+  <div class="dock-bar">
+    <div class="dock-title" id="dockTitle">&nbsp;</div>
+    <button class="dock-stop" id="dockStop">
+      <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="14" height="14" rx="2"/></svg> Stop <span style="opacity:.7;font-weight:500">Esc</span>
+    </button>
+  </div>
+  <div class="frame"><div id="yt"></div></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ SETTINGS ============ */
+const CONFIG = {
+  PLAYLIST_ID: "PLo7dLVahyWSY8KZB9ujm1E3jTSbiPgdHG",
+
+  // Paste a YouTube Data API v3 key here so the full playlist (any size) loads and
+  // updates automatically. See the setup notes: create a key in Google Cloud Console,
+  // enable "YouTube Data API v3", and restrict it to your website's domain.
+  // Without a key, the page falls back to the playlist's public feed (newest ~15 only).
+  API_KEY: "AIzaSyAaUtQyoDAbXmffqB0l_X2cgU1yCh37NmA",
+
+  REFRESH_MS: 5 * 60 * 1000   // how often to check for new videos while the page is open
+};
+/* ================================== */
+
+const $ = (s) => document.querySelector(s);
+const grid = $("#grid"), statusEl = $("#status"), dock = $("#dock");
+const CACHE_KEY = "soundboard:" + CONFIG.PLAYLIST_ID;
+
+let items = [];
+let player = null, playerReady = false, pendingId = null;
+let currentId = null;
+
+/* ---------- player (created once, kept warm so playback starts fast) ---------- */
+window.onYouTubeIframeAPIReady = function () {
+  player = new YT.Player("yt", {
+    width: "100%", height: "100%",
+    playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1, origin: location.origin },
+    events: {
+      onReady: () => {
+        playerReady = true;
+        if (pendingId) { player.loadVideoById(pendingId); pendingId = null; }
+      },
+      onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) stop(); },
+      onError: () => { toast("That video can't be played here."); stop(); }
+    }
+  });
+};
+
+function play(item) {
+  if (currentId === item.id) { stop(); return; }   // tap the playing pad again to stop
+  currentId = item.id;
+  $("#dockTitle").textContent = item.title;
+  dock.classList.add("open");
+  document.body.classList.add("playing", "dock-open");
+  if (playerReady) player.loadVideoById(item.id); else pendingId = item.id;
+  markActive();
+}
+
+function stop() {
+  currentId = null; pendingId = null;
+  if (playerReady) { try { player.stopVideo(); } catch (e) {} }
+  dock.classList.remove("open");
+  document.body.classList.remove("playing", "dock-open");
+  markActive();
+}
+
+function markActive() {
+  grid.querySelectorAll(".pad").forEach((b) => b.classList.toggle("active", b.dataset.id === currentId));
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  const term = $("#q").value.trim().toLowerCase();
+  const shown = term ? items.filter((i) => i.title.toLowerCase().includes(term)) : items;
+  grid.textContent = "";
+  if (!shown.length) {
+    grid.innerHTML = items.length
+      ? '<div class="msg">No sounds match that search.</div>'
+      : '<div class="msg"><b>No sounds yet.</b> Add videos to the playlist and they will show up here automatically.</div>';
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const it of shown) {
+    const b = document.createElement("button");
+    b.className = "pad"; b.dataset.id = it.id; b.title = it.title;
+    b.innerHTML = '<img loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/' + it.id + '/mqdefault.jpg">' +
+                  '<span class="eq"><i></i><i></i><i></i></span><span class="t"></span>';
+    b.querySelector(".t").textContent = it.title;
+    b.addEventListener("click", () => play(it));
+    frag.appendChild(b);
+  }
+  grid.appendChild(frag);
+  markActive();
+}
+
+function setStatus(text) { statusEl.textContent = text; }
+
+function showSkeleton() {
+  grid.innerHTML = Array.from({ length: 12 }, () => '<div class="skeleton"></div>').join("");
+}
+
+/* ---------- loading the playlist ---------- */
+async function fromAPI() {
+  const out = []; let token = "";
+  do {
+    const u = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
+    const p = { part: "snippet", maxResults: 50, playlistId: CONFIG.PLAYLIST_ID, key: CONFIG.API_KEY };
+    if (token) p.pageToken = token;
+    u.search = new URLSearchParams(p);
+    const r = await fetch(u);
+    if (!r.ok) throw new Error("API " + r.status);
+    const j = await r.json();
+    for (const x of j.items || []) {
+      const t = x.snippet.title;
+      if (t === "Private video" || t === "Deleted video") continue;
+      out.push({ id: x.snippet.resourceId.videoId, title: t });
+    }
+    token = j.nextPageToken || "";
+  } while (token);
+  return out;
+}
+
+async function fromFeed() {
+  const feed = "https://www.youtube.com/feeds/videos.xml?playlist_id=" + CONFIG.PLAYLIST_ID;
+  const proxies = [
+    (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+    (u) => "https://corsproxy.io/?" + encodeURIComponent(u)
+  ];
+  let lastErr;
+  for (const mk of proxies) {
+    try {
+      const r = await fetch(mk(feed));
+      if (!r.ok) throw new Error("feed " + r.status);
+      const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
+      const out = [...xml.getElementsByTagName("entry")].map((e) => ({
+        id: e.getElementsByTagName("yt:videoId")[0].textContent,
+        title: e.getElementsByTagName("title")[0].textContent
+      }));
+      if (out.length) return out;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error("feed failed");
+}
+
+async function refresh(first) {
+  try {
+    const fresh = CONFIG.API_KEY ? await fromAPI() : await fromFeed();
+    const changed = JSON.stringify(fresh) !== JSON.stringify(items);
+    if (changed) {
+      items = fresh;
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(items)); } catch (e) {}
+      render();
+    }
+    setStatus(items.length + (items.length === 1 ? " sound" : " sounds"));
+  } catch (err) {
+    if (!items.length) {
+      grid.innerHTML = '<div class="msg"><b>Couldn\u2019t load the playlist.</b><br>' +
+        (CONFIG.API_KEY
+          ? 'Check that the API key is valid, allows this website, and that the playlist is public or unlisted.'
+          : 'Add a YouTube Data API key to <code>CONFIG.API_KEY</code> in the page source for reliable loading.') +
+        '</div>';
+      setStatus("Offline");
+    } else {
+      setStatus(items.length + " sounds (couldn\u2019t check for new ones)");
+    }
+  }
+}
+
+/* ---------- misc ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+$("#dockStop").addEventListener("click", stop);
+$("#stopAll").addEventListener("click", stop);
+$("#q").addEventListener("input", render);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { if (document.activeElement === $("#q") && $("#q").value) { $("#q").value = ""; render(); } else stop(); }
+  else if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
+});
+
+/* ---------- boot: show cached sounds instantly, then check for updates ---------- */
+(function boot() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    if (Array.isArray(cached) && cached.length) { items = cached; render(); setStatus(items.length + " sounds"); }
+    else showSkeleton();
+  } catch (e) { showSkeleton(); }
+  refresh(true);
+  setInterval(refresh, CONFIG.REFRESH_MS);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
