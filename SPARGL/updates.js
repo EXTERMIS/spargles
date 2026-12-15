@@ -8,6 +8,14 @@
 // The page shows entries in the order they are written (newest first).
 // ============================================================
 const UPDATE_LOG = [
+    {
+    v: "1.0.9",
+    date: "2026-12-14",
+    changes: [
+      "You can now select aspects  of the main glitch effect to use such as stutter and repeat, etc.",
+      "New experimental 'Crush Glitch' Effect"
+    ]
+  },
   {
     v: "1.0.8",
     date: "2026-11-21",
