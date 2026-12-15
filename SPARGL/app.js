@@ -98,7 +98,19 @@ const G = [
     ["gla", "Amount", 0, 1, 0, 0.01],
     ["gls", "Slice ms", 30, 500, 120, 1],
     ["glt", "Max repeats", 2, 16, 4, 1],
-    ["gsd", "Random seed", 1, 99, 1, 1]
+    ["gsd", "Random seed", 1, 99, 1, 1],
+    ["gsu", "Stutter", 0, 1, 1, 1, "t"],
+    ["grv", "Reverse slices", 0, 1, 1, 1, "t"],
+    ["gdo", "Cut out (drop-outs)", 0, 1, 1, 1, "t"],
+    ["grp", "Repeat previous slice", 0, 1, 1, 1, "t"],
+    ["ghs", "Half speed (slow-down)", 0, 1, 0, 1, "t"],
+    ["gds", "Double speed (squeeze)", 0, 1, 0, 1, "t"]
+  ]],
+  ["Crush Glitch", [
+    ["gcr", "Glitch crush rate", 1, 64, 1, 1],
+    ["grr", "Repeat rate (s)", 0.1, 10, 2, 0.1],
+    ["gbl", "Burst length (ms)", 20, 500, 120, 1],
+    ["gsg", "Repeat stagger", 0, 2, 0, 1, "s", ["Off", "Delayed repeats", "Accelerating repeats"]]
   ]],
   ["Auto-Tune", [
     ["atm", "Strength", 0, 1, 0, 0.01],
@@ -229,7 +241,13 @@ const PC = {
     "Tape Spin-Up": { tpu: 1.5 },
     "Crushed Rate": { smp: 14, bits: 8, drv: 10 },
     "Vinyl Crackle": { crk: 0.6, his: 0.2, lp: 7000, hp: 120 },
-    "Ping-Pong Echo": { dpp: 1, dt: 0.33, dfb: 0.5, dmx: 0.5 }
+    "Ping-Pong Echo": { dpp: 1, dt: 0.33, dfb: 0.5, dmx: 0.5 },
+    "Crush Burst": { gcr: 16, grr: 1.5, gbl: 140 },
+    "Echo Crush": { gcr: 12, grr: 2, gbl: 120, gsg: 1 },
+    "Stagger Crush": { gcr: 24, grr: 2.5, gbl: 100, gsg: 2 },
+    "Dropouts Only": { gla: 0.6, gls: 150, gsd: 4, gsu: 0, grv: 0, grp: 0 },
+    "Stutter Only": { gla: 0.7, gls: 100, glt: 8, grv: 0, gdo: 0, grp: 0 },
+    "Speed Glitch": { gla: 0.7, gls: 130, gsd: 2, gsu: 0, grv: 0, gdo: 0, grp: 0, ghs: 1, gds: 1 }
   },
   "Music Mixing": {
     "Vocal Polish": { hp: 90, lo: -2, mid: 3, mf: 3500, air: 4, des: -4, th: -20, ratio: 3, mk: 3, sat: 0.2, rmx: 0.12, rsz: 1.2 },
@@ -307,7 +325,7 @@ const toast = (m) => {
   clearTimeout(toast.i);
   toast.i = setTimeout(() => t.className = "", 2600);
 };
-const PK = ["rev", "ts", "te", "trim", "nrm", "mono", "swap", "inv", "gate", "smp", "gla", "gls", "glt", "gsd", "tps", "tpu", "crk", "his", "atm", "atk", "ats", "atr", "hmi", "hmm"];
+const PK = ["rev", "ts", "te", "trim", "nrm", "mono", "swap", "inv", "gate", "smp", "gla", "gls", "glt", "gsd", "gsu", "grv", "gdo", "grp", "ghs", "gds", "gcr", "grr", "gbl", "gsg", "tps", "tpu", "crk", "his", "atm", "atk", "ats", "atr", "hmi", "hmm"];
 const pk = () => PK.map((k) => p[k]).join() + "," + effK().toFixed(3) + (byp ? "b" : "");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const pitchRatio = (q) => Math.pow(2, q.pitch / 12);
@@ -393,7 +411,9 @@ function mulberry32(a) {
   };
 }
 // Glitch / stutter: each slice is kept, or randomly stuttered, reversed, dropped or replaced by the previous slice.
-function glitchFx(A, sr, amt, ms, rep, seed) {
+// `on` = which kinds of glitch may be picked: [stutter, reverse, drop-out, repeat previous, half speed, double speed].
+function glitchFx(A, sr, amt, ms, rep, seed, on = [1, 1, 1, 1, 0, 0]) {
+  const kinds = on.map((v, i) => v ? i + 1 : 0).filter(Boolean);
   const n = A[0].length;
   const L = Math.max(64, Math.round(sr * ms / 1000));
   const rnd = mulberry32(seed * 7919 + 13);
@@ -401,7 +421,7 @@ function glitchFx(A, sr, amt, ms, rep, seed) {
   let prev = 0;
   for (let s = 0; s < n; s += L) {
     const len = Math.min(L, n - s);
-    const act = rnd() < amt ? 1 + Math.floor(rnd() * 4) : 0;
+    const act = rnd() < amt && kinds.length ? kinds[Math.floor(rnd() * kinds.length)] : 0;
     const k = 2 + Math.floor(rnd() * Math.max(1, rep - 1));
     const piece = Math.max(32, Math.floor(len / k));
     A.forEach((x, c) => {
@@ -411,11 +431,44 @@ function glitchFx(A, sr, amt, ms, rep, seed) {
         else if (act == 1) y[s + i] = x[s + i % piece]; // stutter: repeat the slice start
         else if (act == 2) y[s + i] = x[s + len - 1 - i]; // reverse the slice
         else if (act == 4) y[s + i] = x[Math.min(n - 1, prev + i % L)]; // repeat the previous slice
+        else if (act == 5) y[s + i] = x[s + (i >> 1)]; // half speed: first half stretched over the slice
+        else if (act == 6) y[s + i] = x[s + 2 * i % len]; // double speed: slice squeezed in twice
       } // act 3: silence (drop-out)
     });
     prev = s;
   }
   return out;
+}
+// Crush glitch: every `every` seconds a short burst repeats a piece of the audio, sample-rate crushed.
+// stagger 1 = two delayed echoes of the burst, stagger 2 = repeats that come faster and faster.
+function crushGlitchFx(A, sr, rate, every, burstMs, stagger) {
+  const n = A[0].length;
+  const B = Math.max(64, Math.round(sr * burstMs / 1000));
+  const T = Math.max(B * 2, Math.round(sr * every));
+  const f = Math.max(1, Math.round(rate));
+  const burst = (s) => {
+    const len = Math.min(B, n - s);
+    if (s < 0 || len < 8) return;
+    const piece = Math.max(16, Math.floor(len / 3));
+    A.forEach((x) => {
+      const seg = x.slice(s, s + len);
+      for (let i = 0; i < len; i++) x[s + i] = seg[(i - i % f) % piece];
+    });
+  };
+  for (let t = T; t < n; t += T) {
+    burst(t);
+    if (stagger == 1) {
+      for (let k = 1; k <= 2 && t + 2 * B * k < t + T; k++) burst(t + 2 * B * k);
+    } else if (stagger == 2) {
+      let at = t;
+      let gap = Math.round(T / 2);
+      for (let k = 0; k < 4 && gap > B; k++) {
+        at += gap;
+        burst(at);
+        gap = Math.round(gap / 2);
+      }
+    }
+  }
 }
 // Sample-rate crush: hold every Nth sample.
 function crushFx(A, f) {
@@ -652,7 +705,8 @@ function prep(b, p) {
     for (let i = 0; i < x.length; i++) x[i] = -x[i];
   });
   if (!byp && p.smp > 1) crushFx(A, p.smp);
-  if (!byp && p.gla > 0) A = glitchFx(A, b.sampleRate, p.gla, p.gls, p.glt, p.gsd);
+  if (!byp && p.gla > 0) A = glitchFx(A, b.sampleRate, p.gla, p.gls, p.glt, p.gsd, [p.gsu, p.grv, p.gdo, p.grp, p.ghs, p.gds]);
+  if (!byp && p.gcr > 1) crushGlitchFx(A, b.sampleRate, p.gcr, p.grr, p.gbl, p.gsg);
   if (p.gate > -80) {
     const th = Math.pow(10, p.gate / 20);
     const n = A[0].length;
