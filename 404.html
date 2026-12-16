@@ -28,7 +28,7 @@
     const mascot = document.getElementById("mascot"), text = document.getElementById("mascot-text");
     let i = 0;
     mascot.addEventListener("click", () => {
-      const ping = new Audio("/audio/ping.mp3");
+      const ping = new Audio("/Assets/audio/ping.mp3");
       ping.volume = 0.2;
       ping.play().catch(() => {});
       mascot.classList.add("pop");
