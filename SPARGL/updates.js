@@ -9,6 +9,14 @@
 // ============================================================
 const UPDATE_LOG = [
     {
+    v: "1.0.10",
+    date: "2026-12-15",
+    changes: [
+       "Changed some parts of the Glitch Crush Effect",
+       "Working on experimental tab recording to allow for live recorded audio changes during tracks" 
+    ]
+  },
+    {
     v: "1.0.9",
     date: "2026-12-14",
     changes: [
