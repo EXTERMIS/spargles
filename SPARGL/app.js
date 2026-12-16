@@ -439,45 +439,86 @@ function glitchFx(A, sr, amt, ms, rep, seed, on = [1, 1, 1, 1, 0, 0]) {
   }
   return out;
 }
-// Crush glitch: every `every` seconds the audio "re-triggers" rapidly, like dragging the sample-crush slider
-// back and forth during playback. A burst is a run of ~50 ms re-triggers: each one restarts a little
-// further into the audio (with a tiny dropout, like a restart) and uses a different crush rate that
-// sweeps 1 -> `rate` -> 1 across the burst.
+// Crush glitch: every `every` seconds of audio, a burst of rapid re-triggers happens, like dragging the
+// sample-crush slider back and forth during playback. A burst is a run of ~50 ms re-triggers: each one
+// restarts a little further into the audio (with a tiny dropout, like a restart) and uses a different crush
+// rate that sweeps 1 -> `rate` -> 1. Nothing is skipped: the burst replays the stretch of audio it covers,
+// then the track carries on from where that stretch ended (so the track gets slightly longer).
 // stagger 1 = two delayed echoes of the burst, stagger 2 = repeats that come faster and faster.
+// Returns the new audio and the regions it changed ({ at, inLen, outLen }) so selections can be mapped.
 function crushGlitchFx(A, sr, rate, every, burstMs, stagger) {
   const n = A[0].length;
   const B = Math.max(64, Math.round(sr * burstMs / 1000));
-  const T = Math.max(B * 2, Math.round(sr * every));
   const peak = Math.max(1, Math.round(rate));
   const K = clamp(Math.round(burstMs / 50), 3, 16); // re-triggers per burst
   const L = Math.floor(B / K); // length of each re-trigger
   const step = Math.round(L * 0.35); // each restart creeps a little further forward
+  const C = (K - 1) * step + L; // stretch of the original audio one burst covers
   const gap = Math.round(sr * 0.004); // tiny silence at each restart
-  const burst = (s) => {
-    if (s < 0 || s + B > n) return;
-    A.forEach((x) => {
-      const seg = x.slice(s, s + B);
-      for (let k = 0; k < K; k++) {
-        const w = 1 - Math.abs(2 * k / (K - 1) - 1); // 0 -> 1 -> 0 across the burst
-        const f = Math.max(1, Math.round(1 + (peak - 1) * w));
-        for (let i = 0; i < L; i++) x[s + k * L + i] = k > 0 && i < gap ? 0 : seg[k * step + (i - i % f)];
-      }
-    });
-  };
-  for (let t = T; t < n; t += T) {
-    burst(t);
+  const T = Math.max(C * 2, Math.round(sr * every));
+  const at = [];
+  for (let t = T; t + C <= n; t += T) {
+    at.push(t);
     if (stagger == 1) {
-      for (let k = 1; k <= 2 && t + 2 * B * k < t + T; k++) burst(t + 2 * B * k);
+      for (let k = 1; k <= 2; k++) at.push(t + 2 * C * k);
     } else if (stagger == 2) {
-      let at = t;
-      let gap2 = Math.round(T / 2);
-      for (let k = 0; k < 4 && gap2 > B; k++) {
-        at += gap2;
-        burst(at);
-        gap2 = Math.round(gap2 / 2);
+      let a = t;
+      let g = Math.round(T / 2);
+      for (let k = 0; k < 4 && g > C; k++) {
+        a += g;
+        at.push(a);
+        g = Math.round(g / 2);
       }
     }
   }
+  const starts = [];
+  let end = 0;
+  for (const s of [...new Set(at)].sort((x, y) => x - y)) {
+    if (s >= end && s + C <= n) {
+      starts.push(s);
+      end = s + C;
+    }
+  }
+  const out = A.map((x) => {
+    const y = new Float32Array(n + starts.length * (K * L - C));
+    let w = 0;
+    let pos = 0;
+    for (const s of starts) {
+      y.set(x.subarray(pos, s), w);
+      w += s - pos;
+      const seg = x.subarray(s, s + C);
+      for (let k = 0; k < K; k++) {
+        const wgt = 1 - Math.abs(2 * k / (K - 1) - 1); // 0 -> 1 -> 0 across the burst
+        const f = Math.max(1, Math.round(1 + (peak - 1) * wgt));
+        for (let i = 0; i < L; i++) y[w + k * L + i] = k > 0 && i < gap ? 0 : seg[k * step + (i - i % f)];
+      }
+      w += K * L;
+      pos = s + C;
+    }
+    y.set(x.subarray(pos), w);
+    return y;
+  });
+  return { A: out, regions: starts.map((s) => ({ at: s, inLen: C, outLen: K * L })) };
+}
+// Map a position between the audio before and after the crush-glitch bursts (piecewise linear).
+function outToIn(reg, j) {
+  let acc = 0;
+  for (const r of reg) {
+    const o = r.at + acc;
+    if (j < o) return j - acc;
+    if (j < o + r.outLen) return r.at + (j - o) * r.inLen / r.outLen;
+    acc += r.outLen - r.inLen;
+  }
+  return j - acc;
+}
+function inToOut(reg, m) {
+  let acc = 0;
+  for (const r of reg) {
+    if (m < r.at) return m + acc;
+    if (m < r.at + r.inLen) return r.at + acc + (m - r.at) * r.outLen / r.inLen;
+    acc += r.outLen - r.inLen;
+  }
+  return m + acc;
 }
 // Sample-rate crush: hold every Nth sample.
 function crushFx(A, f) {
@@ -715,7 +756,12 @@ function prep(b, p) {
   });
   if (!byp && p.smp > 1) crushFx(A, p.smp);
   if (!byp && p.gla > 0) A = glitchFx(A, b.sampleRate, p.gla, p.gls, p.glt, p.gsd, [p.gsu, p.grv, p.gdo, p.grp, p.ghs, p.gds]);
-  if (!byp && p.gcr > 1) crushGlitchFx(A, b.sampleRate, p.gcr, p.grr, p.gbl, p.gsg);
+  let regs = []; // regions changed by the crush glitch (for mapping selections back to the source)
+  if (!byp && p.gcr > 1) {
+    const g = crushGlitchFx(A, b.sampleRate, p.gcr, p.grr, p.gbl, p.gsg);
+    A = g.A;
+    regs = g.regions;
+  }
   if (p.gate > -80) {
     const th = Math.pow(10, p.gate / 20);
     const n = A[0].length;
@@ -747,7 +793,7 @@ function prep(b, p) {
   }
   const o = new AudioBuffer({ length: A[0].length, numberOfChannels: nc, sampleRate: b.sampleRate });
   A.forEach((x, c) => o.copyToChannel(x, c));
-  prepInfo = { s, a: trimOff, rev: !!p.rev, k: byp ? 1 : kOf(p), sr: b.sampleRate, n: A[0].length };
+  prepInfo = { s, a: trimOff, rev: !!p.rev, k: byp ? 1 : kOf(p), sr: b.sampleRate, n: A[0].length, reg: regs };
   return o;
 }
 function cur() {
@@ -1183,13 +1229,13 @@ function dispToSrc(t) {
   cur();
   const i = cache.info;
   const j = t * i.sr;
-  const m = i.s + i.a + (i.rev ? i.n - j : j);
+  const m = i.s + i.a + outToIn(i.reg, i.rev ? i.n - j : j);
   return clamp(m / i.k / i.sr, 0, buf.duration);
 }
 function srcToDisp(t) {
   const d = cur().duration;
   const i = cache.info;
-  const j = t * i.sr * i.k - i.s - i.a;
+  const j = inToOut(i.reg, t * i.sr * i.k - i.s - i.a);
   return clamp((i.rev ? i.n - j : j) / i.sr, 0, d);
 }
 const chData = (b) => [...Array(b.numberOfChannels)].map((_, c) => b.getChannelData(c));
