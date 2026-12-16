@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found | Spargles</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#07090d">
+  <link rel="icon" href="/images/Tab-Icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Jersey+10&display=swap">
+  <link rel="stylesheet" href="/Dependencies/css/404.css">
+</head>
+<body>
+  <main class="notfound">
+    <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
+      <img src="/Assets/images/Mascot.png" width="1381" height="958" alt="" draggable="false">
+      <span class="mascot-text" id="mascot-text" aria-live="polite">404!</span>
+    </button>
+    <h1>404</h1>
+    <p>Page not found. It may have moved or never existed.</p>
+    <a class="btn" href="/">Back to home</a>
+  </main>
+
+  <script>
+    const messages = ["Lost?", "Not here!", "Wrong way!", "Try home!", "404!"];
+    const mascot = document.getElementById("mascot"), text = document.getElementById("mascot-text");
+    let i = 0;
+    mascot.addEventListener("click", () => {
+      const ping = new Audio("/audio/ping.mp3");
+      ping.volume = 0.2;
+      ping.play().catch(() => {});
+      mascot.classList.add("pop");
+      setTimeout(() => mascot.classList.remove("pop"), 200);
+      text.textContent = messages[i];
+      i = (i + 1) % messages.length;
+    });
+    document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG") e.preventDefault(); });
+  </script>
+</body>
+</html>
