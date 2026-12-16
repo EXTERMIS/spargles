@@ -110,6 +110,7 @@ const G = [
     ["gcr", "Glitch crush rate", 1, 64, 1, 1],
     ["grr", "Repeat rate (s)", 0.1, 10, 2, 0.1],
     ["gbl", "Burst length (ms)", 50, 1000, 400, 1],
+    ["gcl", "Repeated clip (ms)", 10, 300, 50, 1],
     ["gsg", "Repeat stagger", 0, 2, 0, 1, "s", ["Off", "Delayed repeats", "Accelerating repeats"]]
   ]],
   ["Auto-Tune", [
@@ -325,7 +326,7 @@ const toast = (m) => {
   clearTimeout(toast.i);
   toast.i = setTimeout(() => t.className = "", 2600);
 };
-const PK = ["rev", "ts", "te", "trim", "nrm", "mono", "swap", "inv", "gate", "smp", "gla", "gls", "glt", "gsd", "gsu", "grv", "gdo", "grp", "ghs", "gds", "gcr", "grr", "gbl", "gsg", "tps", "tpu", "crk", "his", "atm", "atk", "ats", "atr", "hmi", "hmm"];
+const PK = ["rev", "ts", "te", "trim", "nrm", "mono", "swap", "inv", "gate", "smp", "gla", "gls", "glt", "gsd", "gsu", "grv", "gdo", "grp", "ghs", "gds", "gcr", "grr", "gbl", "gcl", "gsg", "tps", "tpu", "crk", "his", "atm", "atk", "ats", "atr", "hmi", "hmm"];
 const pk = () => PK.map((k) => p[k]).join() + "," + effK().toFixed(3) + (byp ? "b" : "");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const pitchRatio = (q) => Math.pow(2, q.pitch / 12);
@@ -439,32 +440,29 @@ function glitchFx(A, sr, amt, ms, rep, seed, on = [1, 1, 1, 1, 0, 0]) {
   }
   return out;
 }
-// Crush glitch: every `every` seconds of audio, a burst of rapid re-triggers happens, like dragging the
-// sample-crush slider back and forth during playback. A burst is a run of ~50 ms re-triggers: each one
-// restarts a little further into the audio (with a tiny dropout, like a restart) and uses a different crush
-// rate that sweeps 1 -> `rate` -> 1. Nothing is skipped: the burst replays the stretch of audio it covers,
-// then the track carries on from where that stretch ended (so the track gets slightly longer).
-// stagger 1 = two delayed echoes of the burst, stagger 2 = repeats that come faster and faster.
+// Crush glitch: every `every` seconds of audio, one short clip is repeated over and over in a rapid burst,
+// like dragging the sample-crush slider back and forth during playback. Each repeat restarts the same clip
+// (with a tiny dropout, like a restart) at a different crush rate that sweeps 1 -> `rate` -> 1. After the
+// burst the track simply carries on after the clip, so nothing is skipped (the track just gets longer).
+// stagger 1 = two more bursts shortly after, stagger 2 = bursts that come faster and faster.
 // Returns the new audio and the regions it changed ({ at, inLen, outLen }) so selections can be mapped.
-function crushGlitchFx(A, sr, rate, every, burstMs, stagger) {
+function crushGlitchFx(A, sr, rate, every, burstMs, clipMs, stagger) {
   const n = A[0].length;
-  const B = Math.max(64, Math.round(sr * burstMs / 1000));
+  const L = Math.max(64, Math.round(sr * clipMs / 1000)); // the repeated clip
+  const B = Math.max(L * 3, Math.round(sr * burstMs / 1000)); // length of the whole burst
+  const K = clamp(Math.round(B / L), 3, 40); // repeats per burst
   const peak = Math.max(1, Math.round(rate));
-  const K = clamp(Math.round(burstMs / 50), 3, 16); // re-triggers per burst
-  const L = Math.floor(B / K); // length of each re-trigger
-  const step = Math.round(L * 0.35); // each restart creeps a little further forward
-  const C = (K - 1) * step + L; // stretch of the original audio one burst covers
-  const gap = Math.round(sr * 0.004); // tiny silence at each restart
-  const T = Math.max(C * 2, Math.round(sr * every));
+  const gap = Math.min(Math.round(sr * 0.004), L >> 2); // tiny silence at each restart
+  const T = Math.max(L * 2, Math.round(sr * every));
   const at = [];
-  for (let t = T; t + C <= n; t += T) {
+  for (let t = T; t + L <= n; t += T) {
     at.push(t);
     if (stagger == 1) {
-      for (let k = 1; k <= 2; k++) at.push(t + 2 * C * k);
+      for (let k = 1; k <= 2; k++) at.push(t + B * k);
     } else if (stagger == 2) {
       let a = t;
       let g = Math.round(T / 2);
-      for (let k = 0; k < 4 && g > C; k++) {
+      for (let k = 0; k < 4 && g > L; k++) {
         a += g;
         at.push(a);
         g = Math.round(g / 2);
@@ -474,31 +472,31 @@ function crushGlitchFx(A, sr, rate, every, burstMs, stagger) {
   const starts = [];
   let end = 0;
   for (const s of [...new Set(at)].sort((x, y) => x - y)) {
-    if (s >= end && s + C <= n) {
+    if (s >= end && s + L <= n) {
       starts.push(s);
-      end = s + C;
+      end = s + L;
     }
   }
   const out = A.map((x) => {
-    const y = new Float32Array(n + starts.length * (K * L - C));
+    const y = new Float32Array(n + starts.length * (K - 1) * L);
     let w = 0;
     let pos = 0;
     for (const s of starts) {
       y.set(x.subarray(pos, s), w);
       w += s - pos;
-      const seg = x.subarray(s, s + C);
+      const clip = x.subarray(s, s + L);
       for (let k = 0; k < K; k++) {
         const wgt = 1 - Math.abs(2 * k / (K - 1) - 1); // 0 -> 1 -> 0 across the burst
         const f = Math.max(1, Math.round(1 + (peak - 1) * wgt));
-        for (let i = 0; i < L; i++) y[w + k * L + i] = k > 0 && i < gap ? 0 : seg[k * step + (i - i % f)];
+        for (let i = 0; i < L; i++) y[w + k * L + i] = k > 0 && i < gap ? 0 : clip[i - i % f];
       }
       w += K * L;
-      pos = s + C;
+      pos = s + L;
     }
     y.set(x.subarray(pos), w);
     return y;
   });
-  return { A: out, regions: starts.map((s) => ({ at: s, inLen: C, outLen: K * L })) };
+  return { A: out, regions: starts.map((s) => ({ at: s, inLen: L, outLen: K * L })) };
 }
 // Map a position between the audio before and after the crush-glitch bursts (piecewise linear).
 function outToIn(reg, j) {
@@ -758,7 +756,7 @@ function prep(b, p) {
   if (!byp && p.gla > 0) A = glitchFx(A, b.sampleRate, p.gla, p.gls, p.glt, p.gsd, [p.gsu, p.grv, p.gdo, p.grp, p.ghs, p.gds]);
   let regs = []; // regions changed by the crush glitch (for mapping selections back to the source)
   if (!byp && p.gcr > 1) {
-    const g = crushGlitchFx(A, b.sampleRate, p.gcr, p.grr, p.gbl, p.gsg);
+    const g = crushGlitchFx(A, b.sampleRate, p.gcr, p.grr, p.gbl, p.gcl, p.gsg);
     A = g.A;
     regs = g.regions;
   }
