@@ -58,6 +58,12 @@
 
           <p class="contact">Questions or ideas? <a href="mailto:contact@spargles.com">Get in touch</a>.</p>
         </div>
+
+        <dl class="facts">
+          <div><dt>Started</dt><dd>2023</dd></div>
+          <div><dt>Created by</dt><dd>Mr. Moneybags</dd></div>
+          <div><dt>Partner</dt><dd>Bobto BEAT Interactive</dd></div>
+        </dl>
       </div>
     </section>
   </div>
@@ -74,7 +80,7 @@
     const mascot = document.getElementById("mascot"), text = document.getElementById("mascot-text");
     let i = 0;
     mascot.addEventListener("click", () => {
-      const ping = new Audio("audio/ping.mp3");
+      const ping = new Audio("Assets/audio/ping.mp3");
       ping.volume = 0.2;
       ping.play().catch(() => {});
       mascot.classList.add("pop");
