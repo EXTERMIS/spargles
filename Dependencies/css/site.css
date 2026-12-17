@@ -374,6 +374,11 @@ h1 {
   font-weight: 500;
 }
 
+.facts dd.add {
+  font-size: .32rem;
+  font-weight: 200;
+}
+
 .close {
   position: absolute;
   top: 14px;
