@@ -280,13 +280,47 @@ h1 {
 }
 
 .stage {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: clamp(8px, 1.6svh, 14px);
-  padding: clamp(16px, 4svh, 44px) clamp(16px, 4vw, 44px);
+  padding: clamp(16px, 4svh, 44px) clamp(16px, 3vw, 28px);
   border-right: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 55%, rgba(238, 241, 234, .06), transparent 65%);
+}
+
+/* faint dot grid that fades out toward the edges, so the mascot area reads as a lit stage */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(238, 241, 234, .16) 1px, transparent 1.5px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 55%, #000 0%, transparent 72%);
+}
+
+/* thin corner brackets framing the stage */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  --b: rgba(238, 241, 234, .28);
+  background:
+    linear-gradient(var(--b), var(--b)) 0 0 / 16px 1px,
+    linear-gradient(var(--b), var(--b)) 0 0 / 1px 16px,
+    linear-gradient(var(--b), var(--b)) 100% 0 / 16px 1px,
+    linear-gradient(var(--b), var(--b)) 100% 0 / 1px 16px,
+    linear-gradient(var(--b), var(--b)) 0 100% / 16px 1px,
+    linear-gradient(var(--b), var(--b)) 0 100% / 1px 16px,
+    linear-gradient(var(--b), var(--b)) 100% 100% / 16px 1px,
+    linear-gradient(var(--b), var(--b)) 100% 100% / 1px 16px;
+  background-repeat: no-repeat;
 }
 
 .copy {
@@ -374,11 +408,6 @@ h1 {
   font-weight: 500;
 }
 
-.facts dd.add {
-  font-size: .32rem;
-  font-weight: 200;
-}
-
 .close {
   position: absolute;
   top: 14px;
@@ -420,7 +449,7 @@ body.is-about .about {
 /* mascot with speech bubble */
 .mascot {
   position: relative;
-  width: min(100%, 420px, 52svh);
+  width: min(100%, 460px, 52svh);
   container-type: inline-size;
   background: none;
   border: 0;
