@@ -126,7 +126,7 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(14px, 3svh, 28px);
+  gap: clamp(8px, 1.8svh, 16px);
   background: none;
   border: 0;
   border-radius: 16px;
@@ -329,6 +329,32 @@ h1 {
   text-underline-offset: 3px;
 }
 
+/* quiet facts strip along the bottom of the panel */
+.facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.facts div {
+  padding: clamp(8px, 1.6svh, 14px) clamp(18px, 4vw, 44px);
+}
+
+.facts div + div {
+  border-left: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--mute);
+  font-size: .8rem;
+}
+
+.facts dd {
+  font-size: .92rem;
+  font-weight: 500;
+}
+
 .close {
   position: absolute;
   top: 14px;
@@ -427,6 +453,10 @@ body.is-about .about {
 @media (max-width: 760px) {
   .panel {
     grid-template-columns: 1fr;
+  }
+
+  .facts {
+    display: none;
   }
 
   .stage {
