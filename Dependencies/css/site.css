@@ -264,8 +264,10 @@ h1 {
 
 .stage {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: clamp(8px, 1.6svh, 14px);
   padding: clamp(16px, 4svh, 44px) clamp(16px, 4vw, 44px);
   border-right: 1px solid var(--line);
 }
@@ -410,6 +412,22 @@ body.is-about .about {
   height: auto;
 }
 
+/* nothing in the mascot area can be highlighted, and no box is drawn around it when focused */
+.stage,
+.stage * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stage *::selection {
+  background: transparent;
+}
+
+.mascot:focus-visible {
+  outline: none;
+  transform: scale(1.03);
+}
+
 .mascot.pop {
   transform: scale(.96);
 }
@@ -430,6 +448,13 @@ body.is-about .about {
   line-height: 1.15;
   white-space: nowrap;
   pointer-events: none;
+}
+
+/* small counter under the mascot */
+.stage-note {
+  color: var(--mute);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
 }
 
 /* footer */
@@ -455,7 +480,8 @@ body.is-about .about {
     grid-template-columns: 1fr;
   }
 
-  .facts {
+  .facts,
+  .stage-note {
     display: none;
   }
 
