@@ -20,6 +20,7 @@
   <header class="top">
     <nav aria-label="Main">
       <a href="./" aria-current="page" id="home-link">Home</a>
+      <a href="#music" class="to-music">Music</a>
       <a href="https://games.spargles.com">Games</a>
       <a href="https://programs.spargles.com">Programs</a>
     </nav>
@@ -27,12 +28,26 @@
 
   <div class="views">
     <main class="home" id="home">
-      <h1>
-        <button class="logo-btn" id="logo-btn" type="button" aria-controls="about" aria-expanded="false" aria-label="Spargles. Click to learn about Spargles">
-          <img class="logo" src="Assets/images/Spargles.png" width="1000" height="300" alt="" draggable="false">
-          <span class="logo-hint" aria-hidden="true">About Spargles</span>
-        </button>
-      </h1>
+      <div class="hero">
+        <h1>
+          <button class="logo-btn" id="logo-btn" type="button" aria-controls="about" aria-expanded="false" aria-label="Spargles. Click to learn about Spargles">
+            <img class="logo" src="Assets/images/Spargles.png" width="1000" height="300" alt="" draggable="false">
+            <span class="logo-hint" aria-hidden="true">About Spargles</span>
+          </button>
+        </h1>
+        <a class="scroll-cue to-music" href="#music">Music</a>
+      </div>
+
+      <section class="music" id="music" aria-labelledby="music-title">
+        <div class="music-inner">
+          <div class="music-head">
+            <h2 id="music-title">Music</h2>
+            <p>Tracks from the Spargles YouTube channel. Press play on any of them.</p>
+          </div>
+          <!-- Cards are generated from the "songs" list in the script at the bottom of this file. -->
+          <ul class="song-grid" id="song-grid"></ul>
+        </div>
+      </section>
     </main>
 
     <section class="about" id="about" aria-labelledby="about-title">
@@ -110,10 +125,93 @@
     closeBtn.addEventListener("click", () => go(false));
     document.getElementById("home-link").addEventListener("click", (e) => {
       if (document.body.classList.contains("is-about")) { e.preventDefault(); go(false); }
+      else { e.preventDefault(); home.scrollTo({ top: 0, behavior: "smooth" }); }
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") go(false); });
     window.addEventListener("popstate", () => show(location.hash === "#about"));
     if (location.hash === "#about") show(true);
+
+    /* ---------- Music section ----------
+       To add a song, copy one line in the list below and paste it at the end.
+       url: any YouTube link (watch, youtu.be, shorts or embed) or just the 11-character video ID.
+       Leave url empty ("") to show a "Coming soon" placeholder card.
+       Rows hold 4 songs on desktop and wrap automatically after that. */
+    const songs = [
+      { url: "", title: "Song Title 1", description: "A short description of this song goes here." },
+      { url: "", title: "Song Title 2", description: "A short description of this song goes here." },
+      { url: "", title: "Song Title 3", description: "A short description of this song goes here." },
+      { url: "", title: "Song Title 4", description: "A short description of this song goes here." },
+    ];
+
+    function youtubeId(input) {
+      const v = String(input || "").trim();
+      if (/^[\w-]{11}$/.test(v)) return v;
+      const m = v.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    const grid = document.getElementById("song-grid");
+    songs.forEach((song) => {
+      const id = youtubeId(song.url);
+      const li = document.createElement("li");
+      li.className = "song";
+
+      const frame = document.createElement("div");
+      frame.className = "song-video";
+
+      if (id) {
+        const play = document.createElement("button");
+        play.type = "button";
+        play.className = "song-play";
+        play.setAttribute("aria-label", "Play " + song.title);
+        const thumb = document.createElement("img");
+        thumb.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+        thumb.alt = "";
+        thumb.loading = "lazy";
+        thumb.draggable = false;
+        const icon = document.createElement("span");
+        icon.className = "song-icon";
+        icon.setAttribute("aria-hidden", "true");
+        play.append(thumb, icon);
+        play.addEventListener("click", () => {
+          const iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+          iframe.title = song.title;
+          iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          iframe.allowFullscreen = true;
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          play.replaceWith(iframe);
+          iframe.focus();
+        });
+        frame.append(play);
+      } else {
+        const soon = document.createElement("span");
+        soon.className = "song-soon";
+        soon.textContent = "Coming soon";
+        frame.append(soon);
+      }
+
+      const info = document.createElement("div");
+      info.className = "song-info";
+      const h3 = document.createElement("h3");
+      h3.textContent = song.title;
+      const p = document.createElement("p");
+      p.textContent = song.description;
+      info.append(h3, p);
+
+      li.append(frame, info);
+      grid.append(li);
+    });
+
+    const home = document.getElementById("home"), musicEl = document.getElementById("music");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const scrollHome = (top) => home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    document.querySelectorAll(".to-music").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (document.body.classList.contains("is-about")) go(false);
+      scrollHome(musicEl.offsetTop);
+    }));
+    if (location.hash === "#music") home.scrollTo({ top: musicEl.offsetTop });
 
     document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG") e.preventDefault(); });
 
