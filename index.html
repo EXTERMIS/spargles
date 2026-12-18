@@ -20,6 +20,7 @@
   <header class="top">
     <nav aria-label="Main">
       <a href="./" aria-current="page" id="home-link">Home</a>
+      <a href="#music" class="to-music">Music</a>
       <a href="https://games.spargles.com">Games</a>
       <a href="https://programs.spargles.com">Programs</a>
     </nav>
@@ -135,10 +136,10 @@
        Leave url empty ("") to show a "Coming soon" placeholder card.
        Rows hold 4 songs on desktop and wrap automatically after that. */
     const songs = [
-      { url: "https://www.youtube.com/watch?v=9aNiS3hYHA4", title: "Big Pepper Syndrome | The Bulb", description: "A short description of this song goes here." },
-      { url: "https://www.youtube.com/watch?v=ykLprxP8tN0", title: "Big Pepper Syndrome | The Skinwalker", description: "A short description of this song goes here." },
-      { url: "https://www.youtube.com/watch?v=_p9XxdVK-pI", title: "Big Pepper Syndrome | End", description: "A short description of this song goes here." },
-      { url: "https://www.youtube.com/watch?v=u6wUsFxGOjs", title: "Big Pepper Syndrome | Crimson Rain", description: "A short description of this song goes here." },
+      { url: "", title: "Song Title 1", description: "A short description of this song goes here." },
+      { url: "", title: "Song Title 2", description: "A short description of this song goes here." },
+      { url: "", title: "Song Title 3", description: "A short description of this song goes here." },
+      { url: "", title: "Song Title 4", description: "A short description of this song goes here." },
     ];
 
     function youtubeId(input) {
@@ -148,7 +149,27 @@
       return m ? m[1] : null;
     }
 
+    /* YouTube's player is loaded on demand (first hover or click in the grid) and controlled through its API,
+       so the videos run with YouTube's own controls turned off and use the site's play/pause button and seek bar. */
+    let ytApi;
+    function loadYouTubeApi() {
+      if (ytApi) return ytApi;
+      ytApi = new Promise((resolve) => {
+        if (window.YT && window.YT.Player) return resolve();
+        const prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(); };
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.head.append(tag);
+      });
+      return ytApi;
+    }
+
     const grid = document.getElementById("song-grid");
+    const players = [];
+    grid.addEventListener("pointerenter", loadYouTubeApi, { once: true });
+    grid.addEventListener("focusin", loadYouTubeApi, { once: true });
+
     songs.forEach((song) => {
       const id = youtubeId(song.url);
       const li = document.createElement("li");
@@ -158,30 +179,120 @@
       frame.className = "song-video";
 
       if (id) {
-        const play = document.createElement("button");
-        play.type = "button";
-        play.className = "song-play";
-        play.setAttribute("aria-label", "Play " + song.title);
-        const thumb = document.createElement("img");
-        thumb.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
-        thumb.alt = "";
-        thumb.loading = "lazy";
-        thumb.draggable = false;
+        const mount = document.createElement("div");
+        mount.className = "song-mount";
+
+        const poster = document.createElement("img");
+        poster.className = "song-poster";
+        poster.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+        poster.alt = "";
+        poster.loading = "lazy";
+        poster.draggable = false;
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "song-toggle";
+        toggle.setAttribute("aria-label", "Play " + song.title);
         const icon = document.createElement("span");
         icon.className = "song-icon";
         icon.setAttribute("aria-hidden", "true");
-        play.append(thumb, icon);
-        play.addEventListener("click", () => {
-          const iframe = document.createElement("iframe");
-          iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-          iframe.title = song.title;
-          iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-          iframe.allowFullscreen = true;
-          iframe.referrerPolicy = "strict-origin-when-cross-origin";
-          play.replaceWith(iframe);
-          iframe.focus();
+        toggle.append(icon);
+
+        const bar = document.createElement("div");
+        bar.className = "song-bar";
+        bar.tabIndex = 0;
+        bar.setAttribute("role", "slider");
+        bar.setAttribute("aria-label", "Seek " + song.title);
+        bar.setAttribute("aria-valuemin", "0");
+        bar.setAttribute("aria-valuemax", "100");
+        bar.setAttribute("aria-valuenow", "0");
+        const fill = document.createElement("div");
+        fill.className = "song-fill";
+        bar.append(fill);
+
+        frame.append(mount, poster, toggle, bar);
+
+        let player = null, creating = false, timer = 0;
+        const ready = () => player && typeof player.getPlayerState === "function";
+        const setPlaying = (on) => {
+          frame.classList.toggle("is-playing", on);
+          toggle.setAttribute("aria-label", (on ? "Pause " : "Play ") + song.title);
+        };
+        const tick = () => {
+          if (!ready()) return;
+          const d = player.getDuration();
+          if (!d) return;
+          const pct = Math.min(100, (player.getCurrentTime() / d) * 100);
+          fill.style.width = pct + "%";
+          bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+        };
+        const seekToX = (x) => {
+          if (!ready()) return;
+          const d = player.getDuration();
+          if (!d) return;
+          const r = bar.getBoundingClientRect();
+          player.seekTo(Math.min(Math.max((x - r.left) / r.width, 0), 1) * d, true);
+          tick();
+        };
+
+        players.push({ pause() { if (ready() && player.getPlayerState() === 1) player.pauseVideo(); } });
+
+        const create = () => {
+          creating = true;
+          frame.classList.add("is-loading");
+          loadYouTubeApi().then(() => {
+            player = new YT.Player(mount, {
+              host: "https://www.youtube-nocookie.com",
+              width: "100%",
+              height: "100%",
+              videoId: id,
+              playerVars: {
+                autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3,
+                modestbranding: 1, rel: 0, playsinline: 1, cc_load_policy: 0,
+                origin: /^https?:/.test(location.protocol) ? location.origin : undefined
+              },
+              events: {
+                onReady: (e) => {
+                  frame.classList.remove("is-loading");
+                  frame.classList.add("has-player");
+                  e.target.playVideo();
+                },
+                onStateChange: (e) => {
+                  if (e.data === 1) {
+                    players.forEach((o) => { if (o !== me) o.pause(); });
+                    setPlaying(true);
+                    clearInterval(timer);
+                    timer = setInterval(tick, 250);
+                  } else if (e.data === 2 || e.data === 0 || e.data === 5) {
+                    setPlaying(false);
+                    clearInterval(timer);
+                    tick();
+                    if (e.data === 0) { fill.style.width = "0%"; e.target.stopVideo(); }
+                  }
+                }
+              }
+            });
+          });
+        };
+        const me = players[players.length - 1];
+
+        toggle.addEventListener("click", () => {
+          if (!player) { if (!creating) create(); return; }
+          if (!ready()) return;
+          if (player.getPlayerState() === 1) player.pauseVideo(); else player.playVideo();
         });
-        frame.append(play);
+
+        let dragging = false;
+        bar.addEventListener("pointerdown", (e) => { dragging = true; bar.setPointerCapture(e.pointerId); seekToX(e.clientX); });
+        bar.addEventListener("pointermove", (e) => { if (dragging) seekToX(e.clientX); });
+        bar.addEventListener("pointerup", () => { dragging = false; });
+        bar.addEventListener("pointercancel", () => { dragging = false; });
+        bar.addEventListener("keydown", (e) => {
+          if (!ready() || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+          e.preventDefault();
+          player.seekTo(Math.max(0, player.getCurrentTime() + (e.key === "ArrowRight" ? 5 : -5)), true);
+          tick();
+        });
       } else {
         const soon = document.createElement("span");
         soon.className = "song-soon";
