@@ -637,7 +637,7 @@ body.is-about .about {
 
 .song-video {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1 / 1;
   background: #000;
 }
 
@@ -680,11 +680,11 @@ body.is-about .about {
   height: 54px;
   border-radius: 50%;
   background: rgba(7, 9, 13, .78);
-  border: 1px solid rgba(238, 241, 234, .4);
+  border: 2px solid rgba(238, 241, 234, .7);
   transition: background .2s, transform .2s, opacity .2s;
 }
 
-/* play triangle, which becomes two bars while the video is playing */
+/* play triangle */
 .song-icon::after {
   content: "";
   position: absolute;
@@ -696,23 +696,9 @@ body.is-about .about {
   border-color: transparent transparent transparent var(--moon);
 }
 
-.song-video.is-playing .song-icon::after {
-  translate: -7px -50%;
-  width: 5px;
-  height: 18px;
-  border: 0;
-  background: var(--moon);
-  box-shadow: 9px 0 0 var(--moon);
-}
-
-/* while playing, the button only appears on hover or keyboard focus */
+/* the button is only visible while the video is paused (clicking anywhere on the video still pauses it) */
 .song-video.is-playing .song-icon {
   opacity: 0;
-}
-
-.song-video.is-playing:hover .song-icon,
-.song-video.is-playing .song-toggle:focus-visible .song-icon {
-  opacity: 1;
 }
 
 .song-toggle:hover .song-icon,
