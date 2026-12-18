@@ -38,11 +38,12 @@
         <a class="scroll-cue to-music" href="#music">Music</a>
       </div>
 
+      <div class="lower">
       <section class="music" id="music" aria-labelledby="music-title">
         <div class="music-inner">
           <div class="music-head">
             <h2 id="music-title">Music</h2>
-            <p>Tracks from the Spargles YouTube channel. Press play on any of them.</p>
+            <p>Original tracks from Spargles. Press play on any of them.</p>
           </div>
           <!-- Cards are generated from the "songs" list in the script at the bottom of this file. -->
           <ul class="song-grid" id="song-grid"></ul>
@@ -55,6 +56,7 @@
       <a href="terms/">Terms of Service</a>
       <a href="mailto:contact@spargles.com">Contact</a>
     </footer>
+      </div>
     </main>
 
     <section class="about" id="about" aria-labelledby="about-title">
@@ -130,57 +132,45 @@
     window.addEventListener("popstate", () => show(location.hash === "#about"));
     if (location.hash === "#about") show(true);
 
+    /* ---------- Music section ----------
+       To add a song, copy one line in the list below and paste it at the end.
+       src:    path or link to your hosted video file (.mp4 or .webm), e.g. "Assets/videos/my-song.mp4"
+       poster: optional thumbnail image shown before the video plays, e.g. "Assets/images/my-song.jpg"
+               (leave it "" and the video's first frame is used)
+       Leave src empty ("") to show a "Coming soon" placeholder card.
+       Rows hold 4 songs on desktop and wrap automatically after that. */
     const songs = [
-      { url: "https://www.youtube.com/watch?v=u6wUsFxGOjs", title: "Song Title 1", description: "A short description of this song goes here." },
-      { url: "", title: "Song Title 2", description: "A short description of this song goes here." },
-      { url: "", title: "Song Title 3", description: "A short description of this song goes here." },
-      { url: "", title: "Song Title 4", description: "A short description of this song goes here." },
+      { src: "", poster: "", title: "Song Title 1", description: "A short description of this song goes here." },
+      { src: "", poster: "", title: "Song Title 2", description: "A short description of this song goes here." },
+      { src: "", poster: "", title: "Song Title 3", description: "A short description of this song goes here." },
+      { src: "", poster: "", title: "Song Title 4", description: "A short description of this song goes here." },
     ];
 
-    function youtubeId(input) {
-      const v = String(input || "").trim();
-      if (/^[\w-]{11}$/.test(v)) return v;
-      const m = v.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
-      return m ? m[1] : null;
-    }
-
-    let ytApi;
-    function loadYouTubeApi() {
-      if (ytApi) return ytApi;
-      ytApi = new Promise((resolve) => {
-        if (window.YT && window.YT.Player) return resolve();
-        const prev = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(); };
-        const tag = document.createElement("script");
-        tag.src = "https://www.youtube.com/iframe_api";
-        document.head.append(tag);
-      });
-      return ytApi;
-    }
-
     const grid = document.getElementById("song-grid");
-    const players = [];
-    grid.addEventListener("pointerenter", loadYouTubeApi, { once: true });
-    grid.addEventListener("focusin", loadYouTubeApi, { once: true });
+    const videos = [];
 
     songs.forEach((song) => {
-      const id = youtubeId(song.url);
       const li = document.createElement("li");
       li.className = "song";
 
       const frame = document.createElement("div");
       frame.className = "song-video";
 
-      if (id) {
-        const mount = document.createElement("div");
-        mount.className = "song-mount";
+      const message = (text) => {
+        const el = document.createElement("span");
+        el.className = "song-soon";
+        el.textContent = text;
+        return el;
+      };
 
-        const poster = document.createElement("img");
-        poster.className = "song-poster";
-        poster.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
-        poster.alt = "";
-        poster.loading = "lazy";
-        poster.draggable = false;
+      if (song.src) {
+        const video = document.createElement("video");
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.setAttribute("aria-label", song.title);
+        /* without a poster, "#t=0.001" makes the browser show the video's first frame */
+        video.src = song.src + (song.poster || song.src.includes("#") ? "" : "#t=0.001");
+        if (song.poster) video.poster = song.poster;
 
         const toggle = document.createElement("button");
         toggle.type = "button";
@@ -203,76 +193,43 @@
         fill.className = "song-fill";
         bar.append(fill);
 
-        frame.append(mount, poster, toggle, bar);
+        frame.append(video, toggle, bar);
+        videos.push(video);
 
-        let player = null, creating = false, timer = 0;
-        const ready = () => player && typeof player.getPlayerState === "function";
         const setPlaying = (on) => {
           frame.classList.toggle("is-playing", on);
           toggle.setAttribute("aria-label", (on ? "Pause " : "Play ") + song.title);
         };
-        const tick = () => {
-          if (!ready()) return;
-          const d = player.getDuration();
-          if (!d) return;
-          const pct = Math.min(100, (player.getCurrentTime() / d) * 100);
+        const update = () => {
+          const d = video.duration;
+          if (!isFinite(d) || d <= 0) return;
+          const pct = Math.min(100, (video.currentTime / d) * 100);
           fill.style.width = pct + "%";
           bar.setAttribute("aria-valuenow", String(Math.round(pct)));
         };
         const seekToX = (x) => {
-          if (!ready()) return;
-          const d = player.getDuration();
-          if (!d) return;
+          const d = video.duration;
+          if (!isFinite(d) || d <= 0) return;
           const r = bar.getBoundingClientRect();
-          player.seekTo(Math.min(Math.max((x - r.left) / r.width, 0), 1) * d, true);
-          tick();
+          video.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * d;
+          update();
         };
 
-        players.push({ pause() { if (ready() && player.getPlayerState() === 1) player.pauseVideo(); } });
-
-        const create = () => {
-          creating = true;
-          frame.classList.add("is-loading");
-          loadYouTubeApi().then(() => {
-            player = new YT.Player(mount, {
-              host: "https://www.youtube-nocookie.com",
-              width: "100%",
-              height: "100%",
-              videoId: id,
-              playerVars: {
-                autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3,
-                modestbranding: 1, rel: 0, playsinline: 1, cc_load_policy: 0,
-                origin: /^https?:/.test(location.protocol) ? location.origin : undefined
-              },
-              events: {
-                onReady: (e) => {
-                  frame.classList.remove("is-loading");
-                  frame.classList.add("has-player");
-                  e.target.playVideo();
-                },
-                onStateChange: (e) => {
-                  if (e.data === 1) {
-                    players.forEach((o) => { if (o !== me) o.pause(); });
-                    setPlaying(true);
-                    clearInterval(timer);
-                    timer = setInterval(tick, 250);
-                  } else if (e.data === 2 || e.data === 0 || e.data === 5) {
-                    setPlaying(false);
-                    clearInterval(timer);
-                    tick();
-                    if (e.data === 0) { fill.style.width = "0%"; e.target.stopVideo(); }
-                  }
-                }
-              }
-            });
-          });
-        };
-        const me = players[players.length - 1];
+        video.addEventListener("play", () => {
+          videos.forEach((v) => { if (v !== video) v.pause(); });
+          frame.classList.add("has-player", "is-loading");
+          setPlaying(true);
+        });
+        video.addEventListener("playing", () => frame.classList.remove("is-loading"));
+        video.addEventListener("canplay", () => frame.classList.remove("is-loading"));
+        video.addEventListener("waiting", () => frame.classList.add("is-loading"));
+        video.addEventListener("pause", () => { frame.classList.remove("is-loading"); setPlaying(false); });
+        video.addEventListener("ended", () => { setPlaying(false); video.currentTime = 0; update(); });
+        video.addEventListener("timeupdate", update);
+        video.addEventListener("error", () => frame.replaceChildren(message("Video unavailable")));
 
         toggle.addEventListener("click", () => {
-          if (!player) { if (!creating) create(); return; }
-          if (!ready()) return;
-          if (player.getPlayerState() === 1) player.pauseVideo(); else player.playVideo();
+          if (video.paused) video.play().catch(() => {}); else video.pause();
         });
 
         let dragging = false;
@@ -281,16 +238,13 @@
         bar.addEventListener("pointerup", () => { dragging = false; });
         bar.addEventListener("pointercancel", () => { dragging = false; });
         bar.addEventListener("keydown", (e) => {
-          if (!ready() || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
           e.preventDefault();
-          player.seekTo(Math.max(0, player.getCurrentTime() + (e.key === "ArrowRight" ? 5 : -5)), true);
-          tick();
+          video.currentTime = Math.max(0, video.currentTime + (e.key === "ArrowRight" ? 5 : -5));
+          update();
         });
       } else {
-        const soon = document.createElement("span");
-        soon.className = "song-soon";
-        soon.textContent = "Coming soon";
-        frame.append(soon);
+        frame.append(message("Coming soon"));
       }
 
       const info = document.createElement("div");
