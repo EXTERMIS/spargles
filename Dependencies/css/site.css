@@ -629,15 +629,39 @@ body.is-about .about {
   background: #000;
 }
 
+.song-video {
+  overflow: hidden;
+}
+
+/* the YouTube iframe fills the frame but can't be clicked: all clicks go to the site's own button and seek bar */
 .song-video iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
+  pointer-events: none;
 }
 
-.song-play {
+/* thumbnail shown until the video plays, and again whenever it is paused or finished */
+.song-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .4s ease, visibility 0s;
+}
+
+.song-video.is-playing .song-poster {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility 0s .25s;
+}
+
+/* full-frame play/pause button */
+.song-toggle {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -646,15 +670,10 @@ body.is-about .about {
   border: 0;
   background: none;
   cursor: pointer;
-  overflow: hidden;
 }
 
-.song-play img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .4s ease, opacity .2s;
+.song-toggle:focus-visible {
+  outline-offset: -3px;
 }
 
 .song-icon {
@@ -666,9 +685,10 @@ body.is-about .about {
   border-radius: 50%;
   background: rgba(7, 9, 13, .78);
   border: 1px solid rgba(238, 241, 234, .4);
-  transition: background .2s, transform .2s;
+  transition: background .2s, transform .2s, opacity .2s;
 }
 
+/* play triangle, which becomes two bars while the video is playing */
 .song-icon::after {
   content: "";
   position: absolute;
@@ -680,10 +700,90 @@ body.is-about .about {
   border-color: transparent transparent transparent var(--moon);
 }
 
-.song-play:hover .song-icon,
-.song-play:focus-visible .song-icon {
+.song-video.is-playing .song-icon::after {
+  translate: -7px -50%;
+  width: 5px;
+  height: 18px;
+  border: 0;
+  background: var(--moon);
+  box-shadow: 9px 0 0 var(--moon);
+}
+
+/* while playing, the button only appears on hover or keyboard focus */
+.song-video.is-playing .song-icon {
+  opacity: 0;
+}
+
+.song-video.is-playing:hover .song-icon,
+.song-video.is-playing .song-toggle:focus-visible .song-icon {
+  opacity: 1;
+}
+
+.song-toggle:hover .song-icon,
+.song-toggle:focus-visible .song-icon {
   background: #ff2222;
   transform: scale(1.08);
+}
+
+.song-video.is-loading .song-icon {
+  animation: song-pulse 1s ease-in-out infinite;
+}
+
+@keyframes song-pulse {
+  50% {
+    opacity: .35;
+  }
+}
+
+/* thin seek bar along the bottom edge; appears once the video has started */
+.song-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  display: none;
+  align-items: flex-end;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.song-video.has-player .song-bar {
+  display: flex;
+}
+
+.song-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(238, 241, 234, .22);
+  transition: height .15s;
+}
+
+.song-bar:hover::before,
+.song-bar:focus-visible::before {
+  height: 6px;
+}
+
+.song-bar:focus-visible {
+  outline-offset: -3px;
+}
+
+.song-fill {
+  position: relative;
+  width: 0;
+  height: 4px;
+  background: #ff2222;
+  pointer-events: none;
+  transition: height .15s;
+}
+
+.song-bar:hover .song-fill,
+.song-bar:focus-visible .song-fill {
+  height: 6px;
 }
 
 .song-soon {
@@ -713,7 +813,7 @@ body.is-about .about {
 }
 
 @media (hover: hover) {
-  .song-play:hover img {
+  .song-video:hover .song-poster {
     transform: scale(1.04);
   }
 }
