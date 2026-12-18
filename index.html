@@ -42,9 +42,8 @@
         <div class="music-inner">
           <div class="music-head">
             <h2 id="music-title">Music</h2>
-            <p>Original tracks from Spargles. Press play on any of them.</p>
+            <p>Music created by those at spargles! All original, and 100% human made!</p>
           </div>
-          <!-- Cards are generated from the "songs" list in the script at the bottom of this file. -->
           <ul class="song-grid" id="song-grid"></ul>
         </div>
       </section>
@@ -131,18 +130,11 @@
     window.addEventListener("popstate", () => show(location.hash === "#about"));
     if (location.hash === "#about") show(true);
 
-    /* ---------- Music section ----------
-       To add a song, copy one line in the list below and paste it at the end.
-       src:    path or link to your hosted video file (.mp4 or .webm), e.g. "Assets/videos/my-song.mp4"
-       poster: optional thumbnail image shown before the video plays, e.g. "Assets/images/my-song.jpg"
-               (leave it "" and the video's first frame is used)
-       Leave src empty ("") to show a "Coming soon" placeholder card.
-       Rows hold 4 songs on desktop and wrap automatically after that. */
     const songs = [
-      { src: "Assets/videos/The Bulb.mp4", poster: "Assets/images/Album Covers/(A) What is Unseen.png", title: "The Bulb", description: "A short description of this song goes here." },
-      { src: "Assets/videos/The Skinwalker.mp4", poster: "Assets/images/Album Covers/(A) What is Unseen.png", title: "The Skinwalker", description: "A short description of this song goes here." },
-      { src: "Assets/videos/3 - Obtaining the Skull.mp4", poster: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", title: "Obtaining the Skull", description: "A short description of this song goes here." },
-      { src: "Assets/videos/END.mp4", poster: "Assets/images/Album Covers/DREAMSCAPE.png", title: "END", description: "A short description of this song goes here." },
+      { src: "Assets/videos/The Bulb.mp4", poster: "Assets/images/Album Covers/(A) What is Unseen.png", title: "The Bulb", description: "A song from the album 'What is unseen', created by Mr. Moneybags." },
+      { src: "Assets/videos/The Skinwalker.mp4", poster: "Assets/images/Album Covers/(A) What is Unseen.png", title: "The Skinwalker", description: "A song from the album 'What is unseen', created by Mr. Moneybags." },
+      { src: "Assets/videos/3 - Obtaining the Skull.mp4", poster: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", title: "Obtaining the Skull", description: "A song from the album 'The Crimson Skull', created by Mr. Moneybags." },
+      { src: "Assets/videos/END.mp4", poster: "Assets/images/Album Covers/DREAMSCAPE.png", title: "END", description: "An solo experimental track created by Mr. Moneybags." },
     ];
 
     const grid = document.getElementById("song-grid");
@@ -167,7 +159,6 @@
         video.playsInline = true;
         video.preload = "metadata";
         video.setAttribute("aria-label", song.title);
-        /* without a poster, "#t=0.001" makes the browser show the video's first frame */
         video.src = song.src + (song.poster || song.src.includes("#") ? "" : "#t=0.001");
         if (song.poster) video.poster = song.poster;
 
