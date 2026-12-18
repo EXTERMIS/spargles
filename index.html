@@ -97,6 +97,20 @@
     const note = document.getElementById("stage-note"), seen = new Set([text.textContent]);
     const updateNote = () => { note.textContent = "Messages found: " + seen.size + " / " + messages.length; };
     updateNote();
+    /* long messages used to spill out of the speech bubble (dark text on the dark background looks blank),
+       so shrink the text until it fits inside the bubble */
+    const fitText = () => {
+      let size = 6;
+      text.style.fontSize = "";
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      while (size > 2.5) {
+        const r = range.getBoundingClientRect();
+        if (r.height <= text.clientHeight && r.width <= text.clientWidth * 0.94) break;
+        size -= 0.25;
+        text.style.fontSize = size + "cqw";
+      }
+    };
     let i = 0;
     mascot.addEventListener("click", () => {
       const ping = new Audio("Assets/audio/ping.mp3");
@@ -105,6 +119,7 @@
       mascot.classList.add("pop");
       setTimeout(() => mascot.classList.remove("pop"), 200);
       text.textContent = messages[i];
+      fitText();
       seen.add(messages[i]);
       updateNote();
       i = (i + 1) % messages.length;
