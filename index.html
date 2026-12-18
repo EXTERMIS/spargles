@@ -130,13 +130,8 @@
     window.addEventListener("popstate", () => show(location.hash === "#about"));
     if (location.hash === "#about") show(true);
 
-    /* ---------- Music section ----------
-       To add a song, copy one line in the list below and paste it at the end.
-       url: any YouTube link (watch, youtu.be, shorts or embed) or just the 11-character video ID.
-       Leave url empty ("") to show a "Coming soon" placeholder card.
-       Rows hold 4 songs on desktop and wrap automatically after that. */
     const songs = [
-      { url: "", title: "Song Title 1", description: "A short description of this song goes here." },
+      { url: "https://www.youtube.com/watch?v=u6wUsFxGOjs", title: "Song Title 1", description: "A short description of this song goes here." },
       { url: "", title: "Song Title 2", description: "A short description of this song goes here." },
       { url: "", title: "Song Title 3", description: "A short description of this song goes here." },
       { url: "", title: "Song Title 4", description: "A short description of this song goes here." },
@@ -149,8 +144,6 @@
       return m ? m[1] : null;
     }
 
-    /* YouTube's player is loaded on demand (first hover or click in the grid) and controlled through its API,
-       so the videos run with YouTube's own controls turned off and use the site's play/pause button and seek bar. */
     let ytApi;
     function loadYouTubeApi() {
       if (ytApi) return ytApi;
