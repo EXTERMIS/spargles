@@ -1,4 +1,4 @@
-/* Spargles homepage: the single stylesheet for index.html. No page scrolling: the logo screen and the about screen swap in place. */
+/* Spargles homepage: the single stylesheet for index.html. The page itself never scrolls: the logo screen and the about screen swap in place, and the music section scrolls inside the home screen. */
 :root {
   --night: #07090d;
   --moon: #eef1ea;
@@ -127,13 +127,56 @@ img::selection {
   inset: 0;
 }
 
-/* screen 1: the logo, which is the button that opens screen 2 */
+/* screen 1: scrolls vertically. First the logo (the button that opens screen 2), then the music section */
 .home {
+  overflow-y: auto;
+  scroll-snap-type: y proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 241, 234, .25) transparent;
+  transition: opacity .5s ease, transform .6s cubic-bezier(.5, 0, .75, 0), visibility 0s;
+}
+
+.hero {
+  position: relative;
+  height: 100%;
+  min-height: 340px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 16px;
-  transition: opacity .5s ease, transform .6s cubic-bezier(.5, 0, .75, 0), visibility 0s;
+  scroll-snap-align: start;
+}
+
+/* quiet cue at the bottom of the logo screen that scrolls down to the music */
+.scroll-cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(14px, 3svh);
+  width: fit-content;
+  margin: 0 auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--mute);
+  font-size: .9rem;
+  transition: color .2s;
+  animation: hint-in .6s ease 1.3s both;
+}
+
+.scroll-cue::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+.scroll-cue:hover {
+  color: var(--moon);
 }
 
 h1 {
@@ -511,6 +554,152 @@ body.is-about .about {
   font-variant-numeric: tabular-nums;
 }
 
+/* music section: a grid of videos, 4 per row, wrapping onto new rows */
+.music {
+  padding: clamp(36px, 8svh, 72px) 16px clamp(32px, 6svh, 56px);
+  scroll-snap-align: start;
+}
+
+.music-inner {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+}
+
+.music-head h2 {
+  font-weight: 600;
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+
+.music-head p {
+  margin-top: 8px;
+  max-width: 56ch;
+  color: #c3cbd0;
+}
+
+.song-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  margin-top: clamp(18px, 3svh, 30px);
+}
+
+.song {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 13, .82);
+}
+
+.song-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.song-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.song-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.song-play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease, opacity .2s;
+}
+
+.song-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(7, 9, 13, .78);
+  border: 1px solid rgba(238, 241, 234, .4);
+  transition: background .2s, transform .2s;
+}
+
+.song-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -35% -50%;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--moon);
+}
+
+.song-play:hover .song-icon,
+.song-play:focus-visible .song-icon {
+  background: #ff2222;
+  transform: scale(1.08);
+}
+
+.song-soon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  font-size: .9rem;
+  background: radial-gradient(ellipse at 50% 50%, rgba(238, 241, 234, .06), transparent 70%);
+}
+
+.song-info {
+  padding: 14px 16px 18px;
+}
+
+.song-info h3 {
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+
+.song-info p {
+  margin-top: 4px;
+  color: var(--mute);
+  font-size: .9rem;
+}
+
+@media (hover: hover) {
+  .song-play:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 1000px) {
+  .song-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .song-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* footer */
 .foot {
   display: flex;
@@ -576,8 +765,14 @@ body.is-about .about {
 
   .logo,
   .logo-hint,
-  .logo-hint::before {
+  .logo-hint::before,
+  .scroll-cue,
+  .scroll-cue::after {
     animation: none;
+  }
+
+  .home {
+    scroll-behavior: auto;
   }
 
   .home,
