@@ -131,9 +131,39 @@ img::selection {
 .home {
   overflow-y: auto;
   scroll-snap-type: y proximity;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(238, 241, 234, .25) transparent;
   transition: opacity .5s ease, transform .6s cubic-bezier(.5, 0, .75, 0), visibility 0s;
+}
+
+/* themed scrollbar: dark track, pale square thumb, red when grabbed (matches the site's panels and links) */
+.home::-webkit-scrollbar {
+  width: 12px;
+}
+
+.home::-webkit-scrollbar-track {
+  background: rgba(7, 9, 13, .7);
+  border-left: 1px solid var(--line);
+}
+
+.home::-webkit-scrollbar-thumb {
+  background: rgba(238, 241, 234, .28);
+  border: 3px solid rgba(7, 9, 13, .7);
+  border-radius: 0;
+}
+
+.home::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 241, 234, .55);
+}
+
+.home::-webkit-scrollbar-thumb:active {
+  background: #ff2222;
+}
+
+/* Firefox and any browser that uses the standard properties (Chrome ignores the rules above if these apply to it too) */
+@supports not selector(::-webkit-scrollbar) {
+  .home {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(238, 241, 234, .4) rgba(7, 9, 13, .7);
+  }
 }
 
 .hero {
@@ -700,8 +730,9 @@ body.is-about .about {
   }
 }
 
-/* footer */
+/* footer: sits at the very end of the scrolling home screen, not pinned to the screen */
 .foot {
+  margin-top: clamp(24px, 5svh, 48px);
   display: flex;
   align-items: center;
   justify-content: center;
