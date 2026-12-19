@@ -351,7 +351,7 @@ img::selection {
   --pile: clamp(210px, 41vw, 610px);   /* width of the right snow pile */
   /* where the mascot sits: distance from the right and bottom edges of this screen.
      To change them, edit these two numbers or open the page as index.html?move and drag the mascot. */
-  --mascot-right: 100%;
+  --mascot-left: 0%;
   --mascot-bottom: -5%;
   /* anything that sticks out of the bottom (or top) of this screen is cut off instead of spilling into the music section */
   overflow-y: hidden;
@@ -361,7 +361,7 @@ img::selection {
 .mascot {
   position: absolute;
   z-index: 3;   /* in front of the snow */
-  right: var(--mascot-right);
+  left: var(--mascot-left);
   bottom: var(--mascot-bottom);
   width: calc(var(--pile) * .35);
   container-type: inline-size;
