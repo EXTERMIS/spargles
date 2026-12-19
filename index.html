@@ -17,7 +17,6 @@
   <link rel="stylesheet" href="Dependencies/css/site.css">
 </head>
 <body>
-  <div class="garland" aria-hidden="true"></div>
   <script src="https://app.embed.im/snow.js" defer></script>
   <header class="top">
     <nav aria-label="Main">
@@ -30,13 +29,14 @@
   <div class="views">
     <main class="home" id="home">
       <div class="hero">
-        <p class="greeting">Merry Christmas from</p>
         <h1>
           <button class="logo-btn" id="logo-btn" type="button" aria-controls="about" aria-expanded="false" aria-label="Spargles. Click to learn about Spargles">
             <img class="logo" src="Assets/images/Spargles.png" width="1000" height="300" alt="" draggable="false">
             <span class="logo-hint" aria-hidden="true">About Spargles</span>
           </button>
         </h1>
+        <div class="snow-pile left" aria-hidden="true"></div>
+        <div class="snow-pile right" aria-hidden="true"></div>
         <a class="scroll-cue to-music" href="#music">Music</a>
       </div>
 
@@ -306,104 +306,6 @@
       scrollHome(musicEl.offsetTop);
     }));
     if (location.hash === "#music") home.scrollTo({ top: musicEl.offsetTop });
-
-    /* ---------- Christmas garland ----------
-       Drawn as an SVG that runs along the top edge and hangs down both sides, with baubles, lights and bows.
-       To remove it: delete the <div class="garland"> line near the top of the page, the "Merry Christmas from"
-       line above the logo, and this block. */
-    const garland = document.querySelector(".garland");
-    function buildGarland() {
-      const W = document.documentElement.clientWidth, H = window.innerHeight;
-      const narrow = W < 700;
-      const thMax = narrow ? 9 : Math.min(20, 11 + W * 0.0075);     /* thickness at its fullest */
-      const hang = narrow ? 120 : Math.max(180, Math.min(H * 0.42, 360));
-      const side = thMax * 1.25 + 4;                                   /* x of the two side hangs */
-      let seed = 11;
-      const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-
-      /* thinner and higher in the middle so it stays clear of the nav buttons, fuller toward the corners */
-      const dist = (x) => Math.abs((2 * x) / W - 1);
-      const topY = (x) => narrow ? thMax + 2 : 9 + 14 * dist(x) ** 2;
-      const topK = (x) => narrow ? thMax : thMax * (0.62 + 0.38 * dist(x));
-
-      const step = 4.5;
-      const top = [];
-      for (let x = side; x <= W - side; x += step) top.push({ x, y: topY(x), k: topK(x), d: dist(x) });
-      const mkHang = (x0, dir) => {
-        const xt = dir > 0 ? x0 : W - x0, y0 = topY(xt), k0 = topK(xt), pts = [];
-        for (let y = 0; y <= hang; y += step) {
-          const t = y / hang;
-          pts.push({ x: x0 + 2.4 * Math.sin(t * Math.PI * 1.4) * dir + 6 * t ** 3 * dir, y: y0 + y, k: k0 * (1 - 0.45 * t), d: 1 });
-        }
-        return pts;
-      };
-      const left = mkHang(side, 1), right = mkHang(W - side, -1);
-
-      const greens = ["#0d3a24", "#14502f", "#1c6a3c", "#278049", "#3a9657"];
-      const widths = [2.1, 1.9, 1.7, 1.5, 1.3];
-      const baubleCols = ["#c8232c", "#e2b13c", "#2f6fb5", "#d9dde3", "#c8232c", "#e2b13c"];
-      const d = greens.map(() => "");
-      const lights = [[], [], []];
-      const berries = [], baubles = [], sparkles = [], dangles = [];
-      let rope = "", nLight = 0, nBerry = 0, nBauble = 0, nDangle = 0, nSpark = 0;
-
-      [left, top, right].forEach((pts, si) => {
-        rope += "M" + pts.map((q) => q.x.toFixed(1) + " " + q.y.toFixed(1)).join("L");
-        pts.forEach((q, i) => {
-          const p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(pts.length - 1, i + 1)];
-          const a = Math.atan2(p1.y - p0.y, p1.x - p0.x), nx = Math.cos(a + Math.PI / 2), ny = Math.sin(a + Math.PI / 2);
-          for (let j = 0; j < 10; j++) {
-            const sd = j % 2 ? 1 : -1;
-            const ang = rnd() < 0.22 ? a + (rnd() - 0.5) * 0.9 : a + sd * (0.45 + rnd() * 1.1) + (rnd() - 0.5) * 0.35;
-            const len = q.k * (0.7 + rnd() * 0.7);
-            const off = (rnd() - 0.5) * q.k * 0.5;
-            const sx = q.x + nx * off, sy = q.y + ny * off;
-            const g = Math.min(greens.length - 1, Math.floor(rnd() * rnd() * 1.6 * greens.length * (0.55 + 0.45 * Math.abs(Math.sin(ang - a)))));
-            d[g] += "M" + sx.toFixed(1) + " " + sy.toFixed(1) + "l" + (Math.cos(ang) * len).toFixed(1) + " " + (Math.sin(ang) * len).toFixed(1);
-          }
-          if (++nLight % 4 === 0) {
-            const off = (rnd() - 0.5) * q.k * 0.9;
-            lights[Math.floor(rnd() * 3)].push([q.x + nx * off, q.y + ny * off, q.k]);
-          }
-          if (++nBerry % 21 === 0) berries.push([q.x + (rnd() - 0.5) * q.k, q.y + (rnd() - 0.5) * q.k]);
-          if (++nBauble % 15 === 0) baubles.push([q.x + nx * (rnd() - 0.5) * q.k * 0.6, q.y + ny * (rnd() - 0.5) * q.k * 0.6, Math.max(3, q.k * (0.25 + rnd() * 0.08)), baubleCols[Math.floor(rnd() * baubleCols.length)]]);
-          if (++nSpark % 17 === 0) sparkles.push([q.x + nx * q.k * (rnd() < 0.5 ? 1.05 : -0.2), q.y + ny * q.k * (rnd() < 0.5 ? 1.05 : -0.2), 2.6 + rnd() * 2]);
-          /* baubles dangling on strings from the outer parts of the top strand (never over the nav) */
-          if (!narrow && si === 1 && q.d > 0.55 && ++nDangle % 13 === 0) dangles.push([q.x, q.y + q.k * 0.6, 12 + rnd() * 16, 5.5 + rnd() * 3, baubleCols[Math.floor(rnd() * baubleCols.length)]]);
-        });
-      });
-      /* a larger bauble dangling from the end of each side hang */
-      [left, right].forEach((pts, i) => { const q = pts[pts.length - 1]; dangles.push([q.x, q.y + q.k * 0.5, narrow ? 12 : 20, thMax * (narrow ? 0.5 : 0.42), i ? "#c8232c" : "#e2b13c"]); });
-
-      const bauble = (x, y, r, col) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-1.4" y="${(-r - 2.2).toFixed(1)}" width="2.8" height="2.6" fill="#d8b04a"/>` +
-        `<circle r="${r.toFixed(1)}" fill="${col}" stroke="rgba(0,0,0,.35)" stroke-width=".6"/><circle cx="${(-r * 0.33).toFixed(1)}" cy="${(-r * 0.33).toFixed(1)}" r="${(r * 0.26).toFixed(1)}" fill="#fff" opacity=".6"/></g>`;
-      const bow = (x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(k / 8).toFixed(2)})" fill="#b32a32" stroke="#7a1a20" stroke-width=".8" stroke-linejoin="round">` +
-        `<path d="M-1 1L-7 14L-3.6 12.2L-1.6 15.5L1 2Z"/><path d="M1 1L7 14L3.6 12.2L1.6 15.5L-1 2Z"/>` +
-        `<path d="M0 0C-3-8-12-9-13-2C-13.5 3-5 4 0 0Z"/><path d="M0 0C3-8 12-9 13-2C13.5 3 5 4 0 0Z"/>` +
-        `<circle r="2.6" fill="#e8bd4a" stroke="#9a7420"/></g>`;
-      const sparkle = (x, y, s) => `<path class="tw tw${1 + Math.floor(rnd() * 3)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" d="M0-${s}L${s * 0.25} -${s * 0.25}L${s} 0L${s * 0.25} ${s * 0.25}L0 ${s}L-${s * 0.25} ${s * 0.25}L-${s} 0L-${s * 0.25} -${s * 0.25}Z" fill="#ffe9a8"/>`;
-
-      const gr = Math.max(5.5, thMax * 0.42);
-      const lightSvg = lights.map((g, gi) => `<g class="tw tw${gi + 1}">` + g.map(([x, y]) =>
-        `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${gr.toFixed(1)}" fill="url(#gl)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(thMax * 0.1 + 0.7).toFixed(1)}" fill="#fff0c2"/>`).join("") + "</g>").join("");
-      const berrySvg = berries.map(([x, y]) => [0, 1, 2].map((m) =>
-        `<circle cx="${(x + Math.cos(m * 2.1) * 2.2).toFixed(1)}" cy="${(y + Math.sin(m * 2.1) * 2.2).toFixed(1)}" r="1.8" fill="#b32a32"/>`).join("")).join("");
-      const dangleSvg = dangles.map(([x, y, len, r, col]) => `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y + len).toFixed(1)}" stroke="#d8b04a" stroke-width=".9"/>` + bauble(x, y + len + r + 2, r, col)).join("");
-
-      const bowY = topY(side) + 1;
-      const h = Math.ceil(bowY + hang + thMax * 2 + 50);
-      garland.innerHTML = `<svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" aria-hidden="true">` +
-        `<defs><radialGradient id="gl"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>` +
-        `<path d="${rope}" fill="none" stroke="#0a2517" stroke-width="${(thMax * 1.1).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>` +
-        greens.map((col, i) => `<path d="${d[i]}" fill="none" stroke="${col}" stroke-width="${widths[i]}" stroke-linecap="round"/>`).join("") +
-        berrySvg + baubles.map(([x, y, r, col]) => bauble(x, y, r, col)).join("") + lightSvg + dangleSvg +
-        sparkles.map(([x, y, s]) => sparkle(x, y, s)).join("") +
-        bow(side, bowY, thMax) + bow(W - side, bowY, thMax) +
-        `</svg>`;
-    }
-    buildGarland();
-    let garlandTimer = 0;
-    window.addEventListener("resize", () => { clearTimeout(garlandTimer); garlandTimer = setTimeout(buildGarland, 150); });
 
     document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG") e.preventDefault(); });
 
