@@ -359,7 +359,7 @@ img::selection {
   z-index: 3;   /* in front of the snow */
   right: var(--mascot-right);
   bottom: var(--mascot-bottom);
-  width: calc(var(--pile) * .62);
+  width: calc(var(--pile) * .32);
   container-type: inline-size;
   padding: 0;
   background: none;
