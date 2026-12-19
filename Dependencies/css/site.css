@@ -1,4 +1,4 @@
-/* Spargles homepage: the single stylesheet for index.html. The page itself never scrolls: the logo screen and the about screen swap in place, and the music section scrolls inside the home screen. */
+/* Spargles homepage (index.html): base look, navbar, logo screen, snow piles and the music section. The page itself never scrolls: the music section scrolls inside the home screen. */
 :root {
   --night: #07090d;
   --moon: #eef1ea;
@@ -35,22 +35,6 @@ body::before {
   inset: 0;
   z-index: -1;
   background: linear-gradient(to bottom, rgba(7, 9, 13, .35), rgba(7, 9, 13, .8) 80%), url("/Assets/images/BG.jpg") center / cover no-repeat;
-}
-
-/* extra darkening for the about screen: a full-page layer behind all content, so it never stops at the navbar */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: rgba(0, 0, 0, .3);
-  opacity: 0;
-  transition: opacity .5s ease;
-  pointer-events: none;
-}
-
-body.is-about::after {
-  opacity: 1;
 }
 
 a {
@@ -118,7 +102,7 @@ img::selection {
   border-radius: 6px 6px 0 0;
 }
 
-/* two screens stacked in the same space; body.is-about swaps them with an animation */
+/* the home screen fills the space under the navbar */
 .views {
   position: relative;
   z-index: 1;
@@ -127,16 +111,14 @@ img::selection {
   overflow: hidden;
 }
 
-.home,
-.about {
+.home {
   position: absolute;
   inset: 0;
 }
 
-/* screen 1: scrolls vertically. First the logo (the button that opens screen 2), then the music section */
+/* scrolls vertically: first the logo (it links to the About page), then the music section */
 .home {
   overflow-y: auto;
-  transition: opacity .5s ease, transform .6s cubic-bezier(.5, 0, .75, 0), visibility 0s;
 }
 
 /* themed scrollbar: dark track, pale square thumb, red when grabbed (matches the site's panels and links) */
@@ -239,6 +221,7 @@ h1 {
 }
 
 .logo-btn {
+  color: inherit;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -346,267 +329,6 @@ h1 {
   50% {
     translate: 0 -2px;
   }
-}
-
-/* screen 2: the framed about panel */
-.about {
-  display: grid;
-  place-items: center;
-  padding: clamp(10px, 2.5svh, 28px) 16px;
-  overflow-y: auto;
-  scrollbar-width: none;
-  opacity: 0;
-  transform: scale(.97) translateY(16px);
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .5s ease, transform .6s cubic-bezier(.2, .8, .2, 1), visibility 0s .6s;
-}
-
-.about::-webkit-scrollbar {
-  display: none;
-}
-
-.panel {
-  position: relative;
-  width: min(1040px, 100%);
-  display: grid;
-  grid-template-columns: minmax(240px, 5fr) 7fr;
-  overflow: hidden;
-  border: 1px solid rgba(238, 241, 234, .16);
-  border-radius: 0;
-  background: rgba(7, 9, 13, .82);
-}
-
-.stage {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(8px, 1.6svh, 14px);
-  padding: clamp(16px, 4svh, 44px) clamp(16px, 3vw, 28px);
-  border-right: 1px solid var(--line);
-  background: radial-gradient(ellipse at 50% 55%, rgba(238, 241, 234, .06), transparent 65%);
-}
-
-/* faint dot grid that fades out toward the edges, so the mascot area reads as a lit stage */
-.stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(238, 241, 234, .16) 1px, transparent 1.5px);
-  background-size: 20px 20px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 0%, transparent 72%);
-  mask-image: radial-gradient(ellipse at 50% 55%, #000 0%, transparent 72%);
-}
-
-/* thin corner brackets framing the stage */
-.stage::after {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  pointer-events: none;
-  --b: rgba(238, 241, 234, .28);
-  background:
-    linear-gradient(var(--b), var(--b)) 0 0 / 16px 1px,
-    linear-gradient(var(--b), var(--b)) 0 0 / 1px 16px,
-    linear-gradient(var(--b), var(--b)) 100% 0 / 16px 1px,
-    linear-gradient(var(--b), var(--b)) 100% 0 / 1px 16px,
-    linear-gradient(var(--b), var(--b)) 0 100% / 16px 1px,
-    linear-gradient(var(--b), var(--b)) 0 100% / 1px 16px,
-    linear-gradient(var(--b), var(--b)) 100% 100% / 16px 1px,
-    linear-gradient(var(--b), var(--b)) 100% 100% / 1px 16px;
-  background-repeat: no-repeat;
-}
-
-.copy {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(12px, 2.6svh, 22px);
-  padding: clamp(18px, 5svh, 56px) clamp(18px, 4vw, 56px);
-}
-
-.copy h2 {
-  font-weight: 600;
-  font-size: clamp(1.7rem, 5.5svh, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: -.02em;
-}
-
-.copy p {
-  max-width: 56ch;
-  color: #c3cbd0;
-}
-
-.go {
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
-
-.go li {
-  border-bottom: 1px solid var(--line);
-}
-
-.go a {
-  display: grid;
-  grid-template-columns: 7rem 1fr;
-  gap: 4px 16px;
-  padding: clamp(8px, 1.8svh, 14px) 8px;
-  transition: background .2s;
-}
-
-.go a:hover {
-  background: rgba(255, 255, 255, .05);
-}
-
-.go strong {
-  font-weight: 600;
-}
-
-.go span {
-  color: var(--mute);
-}
-
-.copy .contact {
-  color: var(--mute);
-  font-size: .95rem;
-}
-
-.contact a {
-  color: var(--moon);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* quiet facts strip along the bottom of the panel */
-.facts {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-}
-
-.facts div {
-  padding: clamp(8px, 1.6svh, 14px) clamp(18px, 4vw, 44px);
-}
-
-.facts div + div {
-  border-left: 1px solid var(--line);
-}
-
-.facts dt {
-  color: var(--mute);
-  font-size: .8rem;
-}
-
-.facts dd {
-  font-size: .92rem;
-  font-weight: 500;
-}
-
-.close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 3;
-  padding: 5px 12px;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--mute);
-  font-size: .9rem;
-  cursor: pointer;
-  transition: color .2s, border-color .2s, background .2s;
-}
-
-.close:hover {
-  color: var(--moon);
-  border-color: rgba(238, 241, 234, .4);
-  background: rgba(255, 255, 255, .05);
-}
-
-/* the swap */
-body.is-about .home {
-  opacity: 0;
-  transform: scale(1.3);
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .5s ease, transform .6s cubic-bezier(.5, 0, .75, 0), visibility 0s .6s;
-}
-
-body.is-about .about {
-  opacity: 1;
-  transform: none;
-  visibility: visible;
-  pointer-events: auto;
-  transition: opacity .5s ease .15s, transform .6s cubic-bezier(.2, .8, .2, 1) .15s, visibility 0s;
-}
-
-/* mascot with speech bubble */
-.mascot {
-  position: relative;
-  width: min(100%, 460px, 52svh);
-  container-type: inline-size;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  transition: transform .15s;
-}
-
-.mascot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* nothing in the mascot area can be highlighted, and no box is drawn around it when focused */
-.stage,
-.stage * {
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.stage *::selection {
-  background: transparent;
-}
-
-.mascot:focus-visible {
-  outline: none;
-  transform: scale(1.03);
-}
-
-.mascot.pop {
-  transform: scale(.96);
-}
-
-.mascot-text {
-  position: absolute;
-  left: 6%;
-  top: 11%;
-  width: 42%;
-  height: 34%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #111;
-  font-family: "Jersey 10", sans-serif;
-  font-size: 6cqw;
-  line-height: 1.15;
-  padding: 0 3%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-  pointer-events: none;
-}
-
-/* small counter under the mascot */
-.stage-note {
-  color: var(--mute);
-  font-size: .8rem;
-  font-variant-numeric: tabular-nums;
 }
 
 /* second screen: the music section fills the screen, with the footer at the bottom of it */
@@ -848,36 +570,6 @@ body.is-about .about {
   color: var(--moon);
 }
 
-@media (max-width: 760px) {
-  .panel {
-    grid-template-columns: 1fr;
-  }
-
-  .facts,
-  .stage-note {
-    display: none;
-  }
-
-  .stage {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    padding-block: 12px;
-  }
-
-  .mascot {
-    width: min(70%, 240px, 36svh);
-  }
-
-  .copy {
-    padding-block: 16px 18px;
-  }
-
-  .go a {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-}
-
 @media (max-width: 520px) {
   .top nav {
     width: 100%;
@@ -905,15 +597,4 @@ body.is-about .about {
     scroll-behavior: auto;
   }
 
-  .home,
-  .about,
-  body.is-about .home,
-  body.is-about .about {
-    transform: none;
-    transition: opacity .2s, visibility 0s;
-  }
-
-  .mascot {
-    transition: none;
-  }
 }
