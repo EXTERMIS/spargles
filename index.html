@@ -220,7 +220,13 @@
         video.addEventListener("canplay", () => frame.classList.remove("is-loading"));
         video.addEventListener("waiting", () => frame.classList.add("is-loading"));
         video.addEventListener("pause", () => { frame.classList.remove("is-loading"); setPlaying(false); });
-        video.addEventListener("ended", () => { setPlaying(false); video.currentTime = 0; update(); });
+        video.addEventListener("ended", () => {
+          setPlaying(false);
+          /* load() resets the video, which brings the thumbnail (poster) back */
+          video.load();
+          fill.style.width = "0%";
+          bar.setAttribute("aria-valuenow", "0");
+        });
         video.addEventListener("timeupdate", update);
         video.addEventListener("error", () => frame.replaceChildren(message("Video unavailable")));
 
