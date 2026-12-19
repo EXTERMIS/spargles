@@ -319,3 +319,76 @@ h1 {
     transform: none;
   }
 }
+
+/* footer: sits at the very end of the scrolling home screen, not pinned to the screen */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  text-align: center;
+  padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, .55);
+  color: var(--mute);
+  font-size: .88rem;
+}
+
+.foot a:hover {
+  color: var(--moon);
+}
+
+@media (max-width: 520px) {
+  .top nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .top nav a {
+    padding: 8px 8px;
+    font-size: .95rem;
+  }
+}
+
+/* tiny phones: squeeze the nav so it fits beside the updates bell (these come after the 520px rules on purpose) */
+@media (max-width: 380px) {
+  .top nav {
+    gap: 0;
+  }
+
+  .top nav a {
+    padding: 8px 5px;
+    font-size: .85rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .top {
+    padding-right: 52px;
+  }
+
+  .top nav a {
+    font-size: .8rem;
+  }
+
+  .updates-btn {
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .logo,
+  .logo-hint,
+  .logo-hint::before,
+  .scroll-cue,
+  .scroll-cue::after {
+    animation: none;
+  }
+
+  .home {
+    scroll-behavior: auto;
+  }
+
+}
