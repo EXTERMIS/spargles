@@ -81,6 +81,20 @@ img::selection {
 }
 
 /* navbar */
+/* subtle christmas garland along the very top edge: it never captures clicks and sits behind the nav buttons */
+.garland {
+  --tile: clamp(140px, 18vw, 220px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--tile) * 0.1364);
+  z-index: 1;
+  pointer-events: none;
+  opacity: .6;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 220 30%22 width=%22220%22 height=%2230%22%3E%3Cpath d=%22M0 3 Q110 33 220 3%22 fill=%22none%22 stroke=%22%23173f2a%22 stroke-width=%226.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0 3 Q110 33 220 3%22 fill=%22none%22 stroke=%22%232c7a4a%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-dasharray=%221.6 2.2%22/%3E%3Cpath d=%22M0 2 Q110 31 220 2%22 fill=%22none%22 stroke=%22%234d9b64%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-dasharray=%221 4%22/%3E%3Cg fill=%22%23b3262d%22%3E%3Ccircle cx=%220%22 cy=%224%22 r=%223.4%22/%3E%3Ccircle cx=%22220%22 cy=%224%22 r=%223.4%22/%3E%3Ccircle cx=%2253.5%22 cy=%2215.5%22 r=%221.9%22/%3E%3Ccircle cx=%2257%22 cy=%2214%22 r=%221.9%22/%3E%3Ccircle cx=%2255.5%22 cy=%2217.2%22 r=%221.9%22/%3E%3Ccircle cx=%22163%22 cy=%2214%22 r=%221.9%22/%3E%3Ccircle cx=%22166.5%22 cy=%2215.5%22 r=%221.9%22/%3E%3Ccircle cx=%22164.7%22 cy=%2217.2%22 r=%221.9%22/%3E%3C/g%3E%3Ccircle cx=%22-0.9%22 cy=%222.8%22 r=%221%22 fill=%22%23e8696f%22/%3E%3Ccircle cx=%22219.1%22 cy=%222.8%22 r=%221%22 fill=%22%23e8696f%22/%3E%3Cg%3E%3Ccircle cx=%2227.5%22 cy=%2212.2%22 r=%222.1%22 fill=%22%23ffd36b%22/%3E%3Ccircle cx=%2282.5%22 cy=%2219.6%22 r=%222.1%22 fill=%22%23ff8a8a%22/%3E%3Ccircle cx=%22137.5%22 cy=%2219.6%22 r=%222.1%22 fill=%22%23ffd36b%22/%3E%3Ccircle cx=%22192.5%22 cy=%2212.2%22 r=%222.1%22 fill=%22%23ff8a8a%22/%3E%3Ccircle cx=%22110%22 cy=%2220.6%22 r=%222.1%22 fill=%22%239fd8ff%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0 / var(--tile) auto;
+}
+
 /* the snow from the snow script falls behind the page content (logo, buttons, music) but in front of the background image */
 #embedim--snow {
   z-index: 0 !important;
