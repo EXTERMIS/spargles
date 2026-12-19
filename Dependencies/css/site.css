@@ -413,27 +413,6 @@ img::selection {
   pointer-events: none;
 }
 
-.mascot-text {
-  position: absolute;
-  left: 6%;
-  top: 11%;
-  width: 42%;
-  height: 34%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #111;
-  font-family: "Jersey 10", sans-serif;
-  font-size: 6cqw;
-  line-height: 1.15;
-  padding: 0 3%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-  pointer-events: none;
-}
-
 /* quiet cue at the bottom of the logo screen that scrolls down to the music */
 .scroll-cue {
   position: absolute;

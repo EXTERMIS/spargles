@@ -45,7 +45,6 @@
         <div class="snow-pile right" aria-hidden="true"></div>
         <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
           <img src="Assets/images/Mascot.png" width="1381" height="958" alt="" draggable="false">
-          <span class="mascot-text" id="mascot-text" aria-live="polite">Welcome!</span>
         </button>
         <a class="scroll-cue to-music" href="#music">Music</a>
       </div>
@@ -304,10 +303,9 @@
     document.getElementById("updates-close").addEventListener("click", () => upDialog.close());
     upDialog.addEventListener("click", (e) => { if (e.target === upDialog) upDialog.close(); });   /* click outside the panel */
 
-    /* ---------- Mascot (sits in the right snow pile; click it) ---------- */
-    const mascot = document.getElementById("mascot"), mascotText = document.getElementById("mascot-text");
-    const mascotMessages = ["Yo!", "Hola!", "Hello, human!", "Choose BobTo!", "Find Secrets!", "EST. 2023!", "Green wasn't a good look...", "Moneybags is the BEST!", "Where have you been all this time?", "To find more, you must dig deeper", "Welcome!"];
-    let messageIndex = 0, mascotDragged = false;   /* not named "i": the snow script on this page also uses a global "i" */
+    /* ---------- Mascot (sits in the right snow pile; click it for a ping) ---------- */
+    const mascot = document.getElementById("mascot");
+    let mascotDragged = false;
     mascot.addEventListener("click", () => {
       if (mascotDragged) { mascotDragged = false; return; }
       const ping = new Audio("sound/ping.mp3");
@@ -315,8 +313,6 @@
       ping.play().catch(() => {});
       mascot.classList.add("pop");
       setTimeout(() => mascot.classList.remove("pop"), 200);
-      mascotText.textContent = mascotMessages[messageIndex];
-      messageIndex = (messageIndex + 1) % mascotMessages.length;
     });
 
     /* Move mode: open the page as index.html?move, then drag the mascot where you want it.
