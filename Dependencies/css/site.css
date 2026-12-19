@@ -345,15 +345,20 @@ img::selection {
   background: url("/Assets/images/snow-right.webp") no-repeat bottom right / 100% 100%;
 }
 
-/* mascot with speech bubble, sitting in the right snow pile (it is drawn behind the pile so its bottom is buried in the snow) */
+/* mascot with speech bubble, in front of the right snow pile */
 .hero {
   --pile: clamp(210px, 41vw, 610px);   /* width of the right snow pile */
+  /* where the mascot sits: distance from the right and bottom edges of this screen.
+     To change them, edit these two numbers or open the page as index.html?move and drag the mascot. */
+  --mascot-right: 3%;
+  --mascot-bottom: 1.5%;
 }
 
 .mascot {
   position: absolute;
-  right: calc(var(--pile) * .035);
-  bottom: calc(var(--pile) * .04);
+  z-index: 3;   /* in front of the snow */
+  right: var(--mascot-right);
+  bottom: var(--mascot-bottom);
   width: calc(var(--pile) * .62);
   container-type: inline-size;
   padding: 0;
@@ -378,6 +383,34 @@ img::selection {
 
 .mascot.pop {
   transform: scale(.96);
+}
+
+/* move mode (index.html?move) */
+.mascot.movable {
+  cursor: grab;
+  touch-action: none;
+  outline: 2px dashed rgba(255, 255, 255, .6);
+  outline-offset: 4px;
+}
+
+.mascot.movable:active {
+  cursor: grabbing;
+}
+
+.move-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: calc(100vw - 24px);
+  padding: 10px 14px;
+  background: rgba(7, 9, 13, .92);
+  border: 1px solid var(--line);
+  color: var(--moon);
+  font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  pointer-events: none;
 }
 
 .mascot-text {
