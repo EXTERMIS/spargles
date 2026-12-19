@@ -263,7 +263,41 @@
 
     const home = document.getElementById("home"), musicEl = document.getElementById("music");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const scrollHome = (top) => home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
+
+    /* Snapping between the two screens: scrolling down from the logo screen snaps to the top of the music section,
+       you can scroll freely inside the music section, and scrolling up past its top snaps back to the logo screen. */
+    let snapping = false, snapTimer = 0, settleTimer = 0, held = false, lastY = 0, dir = 0;
+    const aboutOpen = () => document.body.classList.contains("is-about");
+    const scrollHome = (top) => {
+      snapping = true;
+      clearTimeout(snapTimer);
+      home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      snapTimer = setTimeout(() => { snapping = false; }, reduceMotion.matches ? 60 : 900);
+    };
+    /* mouse wheel and trackpad: snap right away */
+    home.addEventListener("wheel", (e) => {
+      if (aboutOpen() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      if (snapping) { e.preventDefault(); return; }
+      const y = home.scrollTop, m = musicEl.offsetTop;
+      if (e.deltaY > 0 && y < m - 2) { e.preventDefault(); scrollHome(m); }
+      else if (e.deltaY < 0 && y > 2 && y <= m + 2) { e.preventDefault(); scrollHome(0); }
+    }, { passive: false });
+    /* touch, keyboard and scrollbar: when scrolling stops between the two screens, snap in the direction it was going */
+    const settle = () => {
+      if (held || snapping || aboutOpen()) return;
+      const y = home.scrollTop, m = musicEl.offsetTop;
+      if (y > 2 && y < m - 2) scrollHome(dir > 0 ? m : 0);
+    };
+    const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); };
+    home.addEventListener("scroll", () => {
+      const y = home.scrollTop;
+      if (y !== lastY) dir = y > lastY ? 1 : -1;
+      lastY = y;
+      if (!snapping) settleSoon();
+    }, { passive: true });
+    ["touchstart", "mousedown"].forEach((t) => home.addEventListener(t, () => { held = true; }, { passive: true }));
+    ["touchend", "touchcancel"].forEach((t) => home.addEventListener(t, () => { held = false; settleSoon(); }, { passive: true }));
+    window.addEventListener("mouseup", () => { if (held) { held = false; settleSoon(); } });
     document.querySelectorAll(".to-music").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       if (document.body.classList.contains("is-about")) go(false);
