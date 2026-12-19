@@ -350,8 +350,8 @@ img::selection {
   --pile: clamp(210px, 41vw, 610px);   /* width of the right snow pile */
   /* where the mascot sits: distance from the right and bottom edges of this screen.
      To change them, edit these two numbers or open the page as index.html?move and drag the mascot. */
-  --mascot-right: 3%;
-  --mascot-bottom: 1.5%;
+  --mascot-right: .5%;
+  --mascot-bottom: .5%;
 }
 
 .mascot {
