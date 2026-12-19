@@ -38,7 +38,13 @@ body::before {
 }
 
 a {
-  color: #ff2222;
+  color: #d31616;
+  text-decoration: none;
+  transition: 0.5s;
+}
+
+a:hover {
+  color: #ff2b2b;
   text-decoration: none;
 }
 
