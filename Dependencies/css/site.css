@@ -102,6 +102,167 @@ img::selection {
   border-radius: 6px 6px 0 0;
 }
 
+/* updates button (top right) and its log */
+.updates-btn {
+  position: absolute;
+  right: 16px;
+  top: max(14px, env(safe-area-inset-top));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(7, 9, 13, .55);
+  color: var(--mute);
+  cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s;
+}
+
+.updates-btn:hover {
+  color: var(--moon);
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(238, 241, 234, .3);
+}
+
+.updates-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff2222;
+  box-shadow: 0 0 0 2px var(--night);
+}
+
+.updates-dot[hidden] {
+  display: none;
+}
+
+.updates {
+  width: min(560px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 13, .97);
+  color: var(--moon);
+  overflow: hidden;
+}
+
+.updates::backdrop {
+  background: rgba(0, 0, 0, .6);
+  backdrop-filter: blur(3px);
+}
+
+.updates-body {
+  max-height: min(80svh, 640px);
+  overflow-y: auto;
+  padding: 22px 24px 26px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 241, 234, .3) transparent;
+}
+
+.updates-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.updates-head h2 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: -.01em;
+}
+
+.updates-close {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+  transition: color .2s, background .2s;
+}
+
+.updates-close:hover {
+  color: var(--moon);
+  background: rgba(255, 255, 255, .08);
+}
+
+.updates-list {
+  list-style: none;
+}
+
+.updates-list > li {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.updates-list > li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.updates-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+  color: var(--mute);
+}
+
+.updates-new {
+  padding: 1px 7px;
+  background: #ff2222;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.updates-list h3 {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.updates-list ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  color: #c3cbd0;
+  font-size: .95rem;
+}
+
+.updates-list ul li + li {
+  margin-top: 3px;
+}
+
+/* small screens: the button becomes just the bell, and the nav makes room for it */
+@media (max-width: 700px) {
+  .top {
+    padding-left: 12px;
+    padding-right: 60px;
+  }
+
+  .top nav a {
+    padding: 8px 9px;
+  }
+
+  .updates-btn {
+    right: 12px;
+    padding: 9px;
+  }
+
+  .updates-label {
+    display: none;
+  }
+}
+
 /* the home screen fills the space under the navbar */
 .views {
   position: relative;
@@ -580,6 +741,32 @@ h1 {
   .top nav a {
     padding: 8px 8px;
     font-size: .95rem;
+  }
+}
+
+/* tiny phones: squeeze the nav so it fits beside the updates bell (these come after the 520px rules on purpose) */
+@media (max-width: 380px) {
+  .top nav {
+    gap: 0;
+  }
+
+  .top nav a {
+    padding: 8px 5px;
+    font-size: .85rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .top {
+    padding-right: 52px;
+  }
+
+  .top nav a {
+    font-size: .8rem;
+  }
+
+  .updates-btn {
+    right: 8px;
   }
 }
 
