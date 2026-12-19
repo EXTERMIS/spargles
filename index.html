@@ -3,106 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Spargles</title>
-  <meta name="description" content="Spargles: games, programs and media.">
+  <title>About | Spargles</title>
+  <meta name="description" content="What is Spargles? A hobby site that started in 2023, with games, programs and music.">
+  <link rel="canonical" href="https://history.spargles.com/">
   <meta name="theme-color" content="#07090d">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Spargles">
-  <meta property="og:description" content="Spargles: games, programs and media.">
-  <meta property="og:image" content="Assets/images/Spargles.png">
-  <link rel="icon" href="Assets/images/Test-Tab-Icon.png">
+  <meta property="og:title" content="About | Spargles">
+  <meta property="og:description" content="What is Spargles? A hobby site that started in 2023, with games, programs and music.">
+  <meta property="og:image" content="https://spargles.com/Assets/images/Spargles.png">
+  <link rel="icon" href="https://spargles.com/Assets/images/Test-Tab-Icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Jersey+10&display=swap">
-  <link rel="stylesheet" href="Dependencies/css/site.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <script src="https://app.embed.im/snow.js" defer></script>
   <header class="top">
     <nav aria-label="Main">
-      <a href="./" aria-current="page" id="home-link">Home</a>
+      <a href="https://spargles.com">Home</a>
+      <a href="./" aria-current="page">About</a>
       <a href="https://games.spargles.com">Games</a>
       <a href="https://programs.spargles.com">Programs</a>
     </nav>
   </header>
 
-  <div class="views">
-    <main class="home" id="home">
-      <div class="hero">
-        <h1>
-          <button class="logo-btn" id="logo-btn" type="button" aria-controls="about" aria-expanded="false" aria-label="Spargles. Click to learn about Spargles">
-            <img class="logo" src="Assets/images/Spargles.png" width="1000" height="300" alt="" draggable="false">
-            <span class="logo-hint" aria-hidden="true">About Spargles</span>
-          </button>
-        </h1>
-        <div class="snow-pile left" aria-hidden="true"></div>
-        <div class="snow-pile right" aria-hidden="true"></div>
-        <a class="scroll-cue to-music" href="#music">Music</a>
+  <main class="about" id="about" aria-labelledby="about-title">
+    <div class="panel">
+      <a class="close" href="https://spargles.com" aria-label="Back to the Spargles home page">Back</a>
+
+      <div class="stage">
+        <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
+          <img src="https://spargles.com/Assets/images/Mascot.png" width="1381" height="958" alt="" draggable="false">
+          <span class="mascot-text" id="mascot-text" aria-live="polite">Welcome!</span>
+        </button>
+        <p class="stage-note" id="stage-note"></p>
       </div>
 
-      <div class="lower">
-      <section class="music" id="music" aria-labelledby="music-title">
-        <div class="music-inner">
-          <div class="music-head">
-            <h2 id="music-title">Music</h2>
-            <p>Music created by those at spargles! All original, and 100% human made!</p>
-          </div>
-          <ul class="song-grid" id="song-grid"></ul>
-        </div>
-      </section>
+      <div class="copy">
+        <h1 id="about-title">What is Spargles?</h1>
+        <p>Spargles was originally created in 2023 as a side project / hobby website. Going through multiple iterations, we finally landed on this design, and plan to add more to the site as time goes on. Spargles is created and updated by <a href="https://www.youtube.com/@TheMrMoneyBags">Mr. Moneybags</a>, and content from the creators of <a href="https://www.youtube.com/@BobToBEAT">Bobto BEAT Interactive</a> is created and updated regularly.</p>
 
-    <footer class="foot">
-      <span>&copy; <span id="year">2026-2027</span> Spargles</span>
-      <span>All rights reserved</span>
-      <a href="terms/">Terms of Service</a>
-      <a href="mailto:contact@spargles.com">Contact</a>
-    </footer>
+        <ul class="go">
+          <li><a href="https://games.spargles.com"><strong>Games</strong><span>Games created by our partner, Bobto BEAT Interactive.</span></a></li>
+          <li><a href="https://programs.spargles.com"><strong>Programs</strong><span>Tools created by Spargles, and our partner Bobto Games.</span></a></li>
+          <li><a href="#"><strong>More to come</strong><span>More will be added to spargles as we start to grow.</span></a></li>
+        </ul>
+
+        <p class="contact">Questions or ideas? <a href="mailto:contact@spargles.com">Get in touch</a>.</p>
       </div>
-    </main>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="panel">
-        <button class="close" id="close" type="button" aria-label="Close about section">Close</button>
+      <dl class="facts">
+        <div><dt>Pages</dt><dd>3</dd></div>
+        <div><dt>Iteration</dt><dd>4</dd></div>
+        <div><dt>Built with</dt><dd>HTML, CSS &amp; JS</dd></div>
+      </dl>
+    </div>
+  </main>
 
-        <div class="stage">
-          <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
-            <img src="Assets/images/Mascot.png" width="1381" height="958" alt="" draggable="false">
-            <span class="mascot-text" id="mascot-text" aria-live="polite">Welcome!</span>
-          </button>
-          <p class="stage-note" id="stage-note"></p>
-        </div>
-
-        <div class="copy">
-          <h2 id="about-title">What is Spargles?</h2>
-          <p>Spargles was originally created in 2023 as a side project / hobby website. Going through multiple iterations, we finally landed on this design, and plan to add more to the site as time goes on. Spargles is created and updated by <a href="https://www.youtube.com/@TheMrMoneyBags">Mr. Moneybags</a>, and content from the creators of <a href="https://www.youtube.com/@BobToBEAT">Bobto BEAT Interactive</a> is created and updated regularly.</p>
-
-          <ul class="go">
-            <li><a href="https://games.spargles.com"><strong>Games</strong><span>Games created by our partner, Bobto BEAT Interactive.</span></a></li>
-            <li><a href="https://programs.spargles.com"><strong>Programs</strong><span>Tools created by Spargles, and our partner Bobto Games.</span></a></li>
-            <li><a href="#"><strong>More to come</strong><span>More will be added to spargles as we start to grow.</span></a></li>
-          </ul>
-
-          <p class="contact">Questions or ideas? <a href="mailto:contact@spargles.com">Get in touch</a>.</p>
-        </div>
-
-        <dl class="facts">
-          <div><dt>Pages</dt><dd>3</dd></div>
-          <div><dt>Iteration</dt><dd>4</dd></div>
-          <div><dt>Built with</dt><dd>HTML, CSS &amp; JS</dd></div>
-        </dl>
-      </div>
-    </section>
-  </div>
   <script>
     const messages = ["Yo!", "Hola!", "Hello, human!", "Choose BobTo!", "Find Secrets!", "EST. 2023!", "Green wasn't a good look...", "Moneybags is the BEST!", "Where have you been all this time?", "To find more, you must dig deeper", "Welcome!"];
     const mascot = document.getElementById("mascot"), text = document.getElementById("mascot-text");
     const note = document.getElementById("stage-note"), seen = new Set([text.textContent]);
     const updateNote = () => { note.textContent = "Messages found: " + seen.size + " / " + messages.length; };
     updateNote();
-    /* not named "i": the snow script on this page also uses a global "i" and used to overwrite it */
     let messageIndex = 0;
     mascot.addEventListener("click", () => {
-      const ping = new Audio("Assets/audio/ping.mp3");
+      const ping = new Audio("https://spargles.com/Assets/audio/ping.mp3");
       ping.volume = 0.2;
       ping.play().catch(() => {});
       mascot.classList.add("pop");
@@ -113,229 +80,9 @@
       messageIndex = (messageIndex + 1) % messages.length;
     });
 
-    const logoBtn = document.getElementById("logo-btn"), closeBtn = document.getElementById("close");
-    function show(on) {
-      document.body.classList.toggle("is-about", on);
-      logoBtn.setAttribute("aria-expanded", String(on));
-    }
-    function go(on) {
-      if (document.body.classList.contains("is-about") === on) return;
-      show(on);
-      history.pushState(null, "", on ? "#about" : location.pathname + location.search);
-      requestAnimationFrame(() => (on ? closeBtn : logoBtn).focus({ preventScroll: true }));
-    }
-    logoBtn.addEventListener("click", () => go(true));
-    closeBtn.addEventListener("click", () => go(false));
-    document.getElementById("home-link").addEventListener("click", (e) => {
-      if (document.body.classList.contains("is-about")) { e.preventDefault(); go(false); }
-      else { e.preventDefault(); home.scrollTo({ top: 0, behavior: "smooth" }); }
-    });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") go(false); });
-    window.addEventListener("popstate", () => show(location.hash === "#about"));
-    if (location.hash === "#about") show(true);
-
-    const songs = [
-      { src: "Assets/videos/The Bulb.mp4", poster: "Assets/images/Album Covers/(A) What is Unseen.png", title: "The Bulb", description: "A song from the album 'What is unseen', created by Mr. Moneybags." },
-      { src: "Assets/videos/The Skinwalker.mp4", poster: "Assets/images/Album Covers/(A) What is Unseen.png", title: "The Skinwalker", description: "A song from the album 'What is unseen', created by Mr. Moneybags." },
-      { src: "Assets/videos/3 - Obtaining the Skull.mp4", poster: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", title: "Obtaining the Skull", description: "A song from the album 'The Crimson Skull', created by Mr. Moneybags." },
-      { src: "Assets/videos/END.mp4", poster: "Assets/images/Album Covers/DREAMSCAPE.png", title: "END", description: "An solo experimental track created by Mr. Moneybags." },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-    ];
-
-    const grid = document.getElementById("song-grid");
-    const videos = [];
-
-    songs.forEach((song) => {
-      const li = document.createElement("li");
-      li.className = "song";
-
-      const frame = document.createElement("div");
-      frame.className = "song-video";
-
-      const message = (text) => {
-        const el = document.createElement("span");
-        el.className = "song-soon";
-        el.textContent = text;
-        return el;
-      };
-
-      if (song.src) {
-        const video = document.createElement("video");
-        video.playsInline = true;
-        video.preload = "metadata";
-        video.setAttribute("aria-label", song.title);
-        video.src = song.src + (song.poster || song.src.includes("#") ? "" : "#t=0.001");
-        if (song.poster) video.poster = song.poster;
-
-        const toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.className = "song-toggle";
-        toggle.setAttribute("aria-label", "Play " + song.title);
-        const icon = document.createElement("span");
-        icon.className = "song-icon";
-        icon.setAttribute("aria-hidden", "true");
-        toggle.append(icon);
-
-        const bar = document.createElement("div");
-        bar.className = "song-bar";
-        bar.tabIndex = 0;
-        bar.setAttribute("role", "slider");
-        bar.setAttribute("aria-label", "Seek " + song.title);
-        bar.setAttribute("aria-valuemin", "0");
-        bar.setAttribute("aria-valuemax", "100");
-        bar.setAttribute("aria-valuenow", "0");
-        const fill = document.createElement("div");
-        fill.className = "song-fill";
-        bar.append(fill);
-
-        frame.append(video, toggle, bar);
-        videos.push(video);
-
-        const setPlaying = (on) => {
-          frame.classList.toggle("is-playing", on);
-          toggle.setAttribute("aria-label", (on ? "Pause " : "Play ") + song.title);
-        };
-        const update = () => {
-          const d = video.duration;
-          if (!isFinite(d) || d <= 0) return;
-          const pct = Math.min(100, (video.currentTime / d) * 100);
-          fill.style.width = pct + "%";
-          bar.setAttribute("aria-valuenow", String(Math.round(pct)));
-        };
-        const seekToX = (x) => {
-          const d = video.duration;
-          if (!isFinite(d) || d <= 0) return;
-          const r = bar.getBoundingClientRect();
-          video.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * d;
-          update();
-        };
-
-        video.addEventListener("play", () => {
-          videos.forEach((v) => { if (v !== video) v.pause(); });
-          frame.classList.add("has-player", "is-loading");
-          setPlaying(true);
-        });
-        video.addEventListener("playing", () => frame.classList.remove("is-loading"));
-        video.addEventListener("canplay", () => frame.classList.remove("is-loading"));
-        video.addEventListener("waiting", () => frame.classList.add("is-loading"));
-        video.addEventListener("pause", () => { frame.classList.remove("is-loading"); setPlaying(false); });
-        video.addEventListener("ended", () => {
-          setPlaying(false);
-          /* load() resets the video, which brings the thumbnail (poster) back */
-          video.load();
-          fill.style.width = "0%";
-          bar.setAttribute("aria-valuenow", "0");
-        });
-        video.addEventListener("timeupdate", update);
-        video.addEventListener("error", () => frame.replaceChildren(message("Video unavailable")));
-
-        toggle.addEventListener("click", () => {
-          if (video.paused) video.play().catch(() => {}); else video.pause();
-        });
-
-        let dragging = false;
-        bar.addEventListener("pointerdown", (e) => { dragging = true; bar.setPointerCapture(e.pointerId); seekToX(e.clientX); });
-        bar.addEventListener("pointermove", (e) => { if (dragging) seekToX(e.clientX); });
-        bar.addEventListener("pointerup", () => { dragging = false; });
-        bar.addEventListener("pointercancel", () => { dragging = false; });
-        bar.addEventListener("keydown", (e) => {
-          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-          e.preventDefault();
-          video.currentTime = Math.max(0, video.currentTime + (e.key === "ArrowRight" ? 5 : -5));
-          update();
-        });
-      } else {
-        frame.append(message("Coming soon"));
-      }
-
-      const info = document.createElement("div");
-      info.className = "song-info";
-      const h3 = document.createElement("h3");
-      h3.textContent = song.title;
-      const p = document.createElement("p");
-      p.textContent = song.description;
-      info.append(h3, p);
-
-      li.append(frame, info);
-      grid.append(li);
-    });
-
-    const home = document.getElementById("home"), musicEl = document.getElementById("music");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    /* Snapping between the two screens: scrolling down from the logo screen snaps to the top of the music section,
-       you can scroll freely inside the music section, and scrolling up past its top snaps back to the logo screen. */
-    let snapping = false, snapTimer = 0, settleTimer = 0, held = false, lastY = 0, dir = 0;
-    const aboutOpen = () => document.body.classList.contains("is-about");
-    const scrollHome = (top) => {
-      snapping = true;
-      clearTimeout(snapTimer);
-      home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
-      snapTimer = setTimeout(() => { snapping = false; }, reduceMotion.matches ? 60 : 900);
-    };
-    /* mouse wheel and trackpad: snap right away */
-    home.addEventListener("wheel", (e) => {
-      if (aboutOpen() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-      if (snapping) { e.preventDefault(); return; }
-      const y = home.scrollTop, m = musicEl.offsetTop;
-      if (e.deltaY > 0 && y < m - 2) { e.preventDefault(); scrollHome(m); }
-      else if (e.deltaY < 0 && y > 2 && y <= m + 2) { e.preventDefault(); scrollHome(0); }
-    }, { passive: false });
-    /* touch, keyboard and scrollbar: when scrolling stops between the two screens, snap in the direction it was going */
-    const settle = () => {
-      if (held || snapping || aboutOpen()) return;
-      const y = home.scrollTop, m = musicEl.offsetTop;
-      if (y > 2 && y < m - 2) scrollHome(dir > 0 ? m : 0);
-    };
-    const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); };
-    home.addEventListener("scroll", () => {
-      const y = home.scrollTop;
-      if (y !== lastY) dir = y > lastY ? 1 : -1;
-      lastY = y;
-      if (!snapping) settleSoon();
-    }, { passive: true });
-    ["touchstart", "mousedown"].forEach((t) => home.addEventListener(t, () => { held = true; }, { passive: true }));
-    ["touchend", "touchcancel"].forEach((t) => home.addEventListener(t, () => { held = false; settleSoon(); }, { passive: true }));
-    window.addEventListener("mouseup", () => { if (held) { held = false; settleSoon(); } });
-    document.querySelectorAll(".to-music").forEach((a) => a.addEventListener("click", (e) => {
-      e.preventDefault();
-      if (document.body.classList.contains("is-about")) go(false);
-      scrollHome(musicEl.offsetTop);
-    }));
-    if (location.hash === "#music") home.scrollTo({ top: musicEl.offsetTop });
-
+    /* Escape goes back to the main site */
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") location.href = "https://spargles.com"; });
     document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG") e.preventDefault(); });
-
-
-
-    /* "To find more, you must dig deeper" */
-    /*  */
-    /*  */
-    /* Extermis is Coming.
-    
-    00110101 00110100 00110110 00111000 00110110 00110101
-    00110111 00110010 00110110 00110101 00110010 00110000
-    00110111 00110111 00110110 00111001 00110110 01000011
-    00110110 01000011 00110010 00110000 00110110 00110011
-    00110110 01000110 00110110 01000100 00110110 00110101
-    00110010 00110000 00110110 00110001 00110010 00110000
-    00110111 00110100 00110110 00111001 00110110 01000100
-    00110110 00110101 00110010 00110000 00110111 00110111
-    00110110 00111000 00110110 00110101 00110111 00110010
-    00110110 00110101 00110010 00110000 00110100 00110101
-    00110111 00111000 00110111 00110100 00110110 00110101
-    00110111 00110010 00110110 01000100 00110110 00111001
-    00110111 00110011 00110010 00110000 00110111 00110111
-    00110110 00111001 00110110 01000011 00110110 01000011
-    00110010 00110000 00110111 00110100 00110110 00110001
-    00110110 01000010 00110110 00110101 00110010 00110000
-    00110110 01000110 00110111 00110110 00110110 00110101
-    00110111 00110010 00110010 01000101
-    
-    */
   </script>
 </body>
 </html>
