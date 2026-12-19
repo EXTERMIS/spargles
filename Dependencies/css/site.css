@@ -359,7 +359,7 @@ img::selection {
   z-index: 3;   /* in front of the snow */
   right: var(--mascot-right);
   bottom: var(--mascot-bottom);
-  width: calc(var(--pile) * .62);
+  width: calc(var(--pile) * .42);
   container-type: inline-size;
   padding: 0;
   background: none;
@@ -372,7 +372,7 @@ img::selection {
 
 .mascot img {
   display: block;
-  width: 50%;
+  width: 100%;
   height: auto;
 }
 
