@@ -41,6 +41,10 @@
             <span class="logo-hint" aria-hidden="true">About Spargles</span>
           </a>
         </h1>
+        <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
+          <img src="Assets/images/Mascot.png" width="1381" height="958" alt="" draggable="false">
+          <span class="mascot-text" id="mascot-text" aria-live="polite">Welcome!</span>
+        </button>
         <div class="snow-pile left" aria-hidden="true"></div>
         <div class="snow-pile right" aria-hidden="true"></div>
         <a class="scroll-cue to-music" href="#music">Music</a>
@@ -299,6 +303,20 @@
     });
     document.getElementById("updates-close").addEventListener("click", () => upDialog.close());
     upDialog.addEventListener("click", (e) => { if (e.target === upDialog) upDialog.close(); });   /* click outside the panel */
+
+    /* ---------- Mascot (sits in the right snow pile; click it) ---------- */
+    const mascot = document.getElementById("mascot"), mascotText = document.getElementById("mascot-text");
+    const mascotMessages = ["Yo!", "Hola!", "Hello, human!", "Choose BobTo!", "Find Secrets!", "EST. 2023!", "Green wasn't a good look...", "Moneybags is the BEST!", "Where have you been all this time?", "To find more, you must dig deeper", "Welcome!"];
+    let messageIndex = 0;   /* not named "i": the snow script on this page also uses a global "i" */
+    mascot.addEventListener("click", () => {
+      const ping = new Audio("sound/ping.mp3");
+      ping.volume = 0.2;
+      ping.play().catch(() => {});
+      mascot.classList.add("pop");
+      setTimeout(() => mascot.classList.remove("pop"), 200);
+      mascotText.textContent = mascotMessages[messageIndex];
+      messageIndex = (messageIndex + 1) % mascotMessages.length;
+    });
 
     document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG") e.preventDefault(); });
 

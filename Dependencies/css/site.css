@@ -38,13 +38,7 @@ body::before {
 }
 
 a {
-  color: #d31616;
-  text-decoration: none;
-  transition: 0.5s;
-}
-
-a:hover {
-  color: #ff2b2b;
+  color: #ff2222;
   text-decoration: none;
 }
 
@@ -349,6 +343,62 @@ img::selection {
   width: clamp(210px, 41vw, 610px);
   aspect-ratio: 1000 / 400;
   background: url("/Assets/images/snow-right.webp") no-repeat bottom right / 100% 100%;
+}
+
+/* mascot with speech bubble, sitting in the right snow pile (it is drawn behind the pile so its bottom is buried in the snow) */
+.hero {
+  --pile: clamp(210px, 41vw, 610px);   /* width of the right snow pile */
+}
+
+.mascot {
+  position: absolute;
+  right: calc(var(--pile) * .035);
+  bottom: calc(var(--pile) * .04);
+  width: calc(var(--pile) * .62);
+  container-type: inline-size;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform .15s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mascot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mascot:focus-visible {
+  outline: none;
+  transform: scale(1.03);
+}
+
+.mascot.pop {
+  transform: scale(.96);
+}
+
+.mascot-text {
+  position: absolute;
+  left: 6%;
+  top: 11%;
+  width: 42%;
+  height: 34%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #111;
+  font-family: "Jersey 10", sans-serif;
+  font-size: 6cqw;
+  line-height: 1.15;
+  padding: 0 3%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  pointer-events: none;
 }
 
 /* quiet cue at the bottom of the logo screen that scrolls down to the music */
