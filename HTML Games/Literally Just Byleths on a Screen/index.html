@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Literally Just Byleths On A Screen™</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+ <section class="panel">
+  <h1>Literally Just Byleths On A Screen™</h1>
+  <div class="row"><h2>byleth collection</h2>
+   <label>Sort: <select id="sort"><option value="hue">Colour</option><option value="new">Newest</option><option value="old">Oldest</option><option value="rare">Rarity</option></select></label>
+   <button id="mute" aria-pressed="false">Sound: on</button></div>
+  <div id="gallery"></div>
+  <div id="snd"></div>
+  <div id="fireWrap"><div id="hell">hell</div><div id="fireBox" role="img" aria-label="Fire. Drag byleths here to burn them."><img id="fire" alt="" src="assets/fire.gif"></div></div>
+  <div class="stats">
+   <div class="r"><span>Clicks: <b id="clicks">0</b></span><span>Time until next drop: <b id="timer">0:30</b></span></div>
+   <div class="r"><span>byleths <span class="sq">sacraficed</span>: <b id="sac">0</b></span></div>
+   <div class="r"><span><img class="coin" alt=""> plinko: <b id="pl">0</b></span><button id="roll">roll for a byleth (10)</button></div>
+   <div class="r saveRow"><span class="saveBtns"><button id="saveBtn" title="Download your progress as a .byleth file">save</button><button id="loadBtn" title="Load a .byleth file (replaces current progress)">load</button></span><input id="loadFile" type="file" accept=".byleth,application/octet-stream" hidden></div>
+   <div id="saveMsg" class="empty" role="status" aria-live="polite"></div>
+   <div>score (you are a loser):<br><b id="score">0</b></div>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="row" style="margin-top:0"><h2>color thingy</h2><span class="empty" id="count"></span></div>
+  <div id="field" aria-label="Grid of every colour, filled in as you collect Byleths. Scroll or pinch to zoom, drag to pan."><div id="info"></div></div>
+ </section>
+</div>
+<div id="pop"></div><div id="tip"></div>
+<div id="rollModal" hidden role="dialog" aria-label="Roll for a byleth"><div class="rbox">
+ <h2 id="rtitle">rolling...</h2>
+ <div id="rview"><div id="rstrip"></div><div id="rmark"></div></div>
+ <div id="rres"></div>
+ <div class="rbtns"><button id="rAgain">roll again (10)</button><button id="rClose">close</button></div>
+</div></div>
+<audio id="girl" src="assets/audio/girl.mp3" preload="auto"></audio>
+<audio id="wow" src="assets/audio/wow.mp3" preload="auto"></audio>
+<script src="script.js"></script>
+</body>
+</html>

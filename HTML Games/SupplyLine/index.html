@@ -80,12 +80,13 @@
         </form>
       </div>
       <ul>
-        <li>Each player can do one action per turn. Two turns (one for each player) make up a round. At the end of a round, score is given based on the value of the largest connected group of supply line segments. Diagonal connections count. The first to 100 score wins.</li>
+        <li>Each player can do one action per turn. Two turns (one for each player) make up a round. At the end of a round, score is given based on the value of the largest connected group of supply line segments. Diagonal connections count. The first to 400 score wins.</li>
         <li>A single supply line segment has a value of 1, unless on a POI tile or reinforced.</li>
         <li>Building creates a new supply line segment.</li>
         <li>Attacking lowers an enemy segment's health by 1. At 0, it is removed from the board.</li>
         <li>After a segment is destroyed, its owner cannot rebuild on that tile for one round. Though the opponent can build there.</li>
         <li>Attacks are unavailable during the first 3 rounds.</li>
+        <li>After attacking, a player cannot attack on their next turn (1 turn cooldown).</li>
         <li>Reinforcing raises a segment's health by 1 and increases its value by 0.5.</li>
         <li>Each board has three City (+1 value), two Logistics (+1.5 value), one Deposit (+2 value), one Refined Resources (+2.5 value), one Industry (+3 value), and one additional random POI.</li>
         <li>POIs stay hidden until a player builds on their tile.</li>

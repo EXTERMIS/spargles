@@ -1,5 +1,5 @@
 const SIZE = 7;
-const WIN_SCORE = 100;
+const WIN_SCORE = 400;
 const GRACE_PERIOD_ROUNDS = 3;
 const NEW_TILE_GRACE_ROUNDS = 1;
 const DIRECTIONS = [
@@ -289,6 +289,7 @@ function openCellMenu(row, column, button, event) {
   const cooldown = getActiveCooldown(row, column);
   const buildGrace = getActiveBuildGrace(row, column);
   const buildBlocked = cooldown?.player === player;
+  const attackOnCooldown = (state.attackCooldowns?.[player] ?? 0) > 0;
   const protectedTarget = Boolean(
     cell &&
     cell.player !== player &&
@@ -304,12 +305,14 @@ function openCellMenu(row, column, button, event) {
     : "Build";
   attackMenuItem.textContent = displayedGraceRounds > 0
     ? `Attack (Grace Period: ${displayedGraceRounds} ${displayedGraceRounds === 1 ? "Round" : "Rounds"})`
-    : "Attack";
-  cellMenu.classList.toggle("grace-period", displayedGraceRounds > 0);
+    : attackOnCooldown
+      ? "Attack (Cooldown: 1 Turn)"
+      : "Attack";
+  cellMenu.classList.toggle("grace-period", displayedGraceRounds > 0 || attackOnCooldown);
   cellMenu.classList.toggle("cooldown", buildBlocked);
   const availableActions = {
     build: canAct && !cell && !buildBlocked,
-    attack: canAct && !protectedTarget && Boolean(cell && cell.player !== player),
+    attack: canAct && !attackOnCooldown && !protectedTarget && Boolean(cell && cell.player !== player),
     reinforce: canAct && Boolean(cell && cell.player === player)
   };
   menuItems.forEach((item) => {
@@ -398,7 +401,12 @@ function performOfflineAction(action, row, column) {
     };
     if (state.bonuses[row][column]) state.revealed[row][column] = true;
   } else if (action === "attack") {
-    if (!cell || cell.player === player || isTileProtectedFromAttack(row, column)) {
+    if (
+      !cell ||
+      cell.player === player ||
+      isTileProtectedFromAttack(row, column) ||
+      state.attackCooldowns[player] > 0
+    ) {
       return;
     }
     if (cell.health === 1) {
@@ -414,6 +422,9 @@ function performOfflineAction(action, row, column) {
   } else {
     cell.health += 1;
   }
+
+  if (state.attackCooldowns[player] > 0) state.attackCooldowns[player] -= 1;
+  if (action === "attack") state.attackCooldowns[player] = 1;
 
   if (player === 0) {
     state.currentPlayer = 1;
@@ -596,6 +607,7 @@ function applyMatchRow(match) {
   if (!Array.isArray(state.buildGrace)) {
     state.buildGrace = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
   }
+  if (!Array.isArray(state.attackCooldowns)) state.attackCooldowns = [0, 0];
   if (match.status === "ended") state.finished = true;
   closeCellMenu();
   matchCodeElement.textContent = match.code;
@@ -635,6 +647,7 @@ function showOfflineMatch() {
     revealed: Array.from({ length: SIZE }, () => Array(SIZE).fill(false)),
     cooldowns: Array.from({ length: SIZE }, () => Array(SIZE).fill(null)),
     buildGrace: Array.from({ length: SIZE }, () => Array(SIZE).fill(null)),
+    attackCooldowns: [0, 0],
     scores: [0, 0],
     currentPlayer: 0,
     round: 1,
