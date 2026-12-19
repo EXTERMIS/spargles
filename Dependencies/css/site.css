@@ -186,7 +186,6 @@ img::selection {
   position: absolute;
   bottom: 0;
   pointer-events: none;
-  filter: drop-shadow(0 -3px 12px rgba(176, 208, 245, .16));
 }
 
 .snow-pile.left {
