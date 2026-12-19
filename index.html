@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#181b20">
   <title>BobTo Games Arcade</title>
   <link rel="stylesheet" href="arcade.css">
   <link
@@ -26,7 +27,7 @@
         <div class="account-message">Accounts Coming Whenever</div>
       </div>
       <button class="settings-toggle" id="settings-toggle" type="button" aria-label="Open site settings"><img src="icons1/settings.png" alt=""></button>
-      <a class="social-toggle" href="https://spargles.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Spargles" style="margin-left: 12px;"><img src="icons1/Tab-Icon.png" alt=""></a>
+      <a class="social-toggle" href="https://spargles.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Spargles" style="margin-left: 0.75rem;"><img src="icons1/Tab-Icon.png" alt=""></a>
       <div class="settings-menu" id="settings-menu" hidden>
         <label class="setting-row">
           <input id="rainbow-toggle" type="checkbox" checked>
@@ -76,8 +77,9 @@
   <h2 class="category-title">New Releases &amp; Newly Updated</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row1">
+      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Literally Just Byleths.png" alt="Literally Just Byleths on a Screen"><div class="game-title">Literally Just Byleths on a Screen</div><div class="game-desc">Waste away your precious life</div><button class="play-btn" onclick="showGame('byleths')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>
-      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
+      <div class="game-card"><span class="new-game-badge">New Stuff</span><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Stuff</span><img src="icons1/Mee Mee Bug Rush.png" alt="Mee Mee Bug Rush"><div class="game-title">Mee Mee Bug Rush</div><div class="game-desc">Rush to collect with Freedom!</div><button class="play-btn" onclick="showGame('bug-rush')">Play</button></div>
     </div>
   </div>
@@ -85,6 +87,7 @@
   <h2 class="category-title">Our Games</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row4">
+      <div class="game-card"><img src="icons1/Literally Just Byleths.png" alt="Literally Just Byleths on a Screen"><div class="game-title">Literally Just Byleths on a Screen</div><div class="game-desc">Waste away your precious life</div><button class="play-btn" onclick="showGame('byleths')">Play</button></div>
       <div class="game-card"><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>
       <div class="game-card"><img src="icons1/Mee Mee Bug Trials.png" alt="Mee Mee Bug Trials"><div class="game-title">Mee Mee Bug Trials</div><div class="game-desc">Bite sized Mee Mee Bug adventures!</div><button class="play-btn" onclick="showGame('bug-trials')">Play</button></div>
       <div class="game-card"><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
@@ -338,17 +341,37 @@
         ],
         src: 'https://flowlab.io/game/embed/3048654?responsive=true'
       },
+      'byleths': {
+        title: 'Literally Just Byleths on a Screen',
+        image: 'icons1/Literally Just Byleths.png',
+        description: 'Waste away your precious life',
+        released: '12/18/26',
+        updated: '12/18/26',
+        updates: [
+          {
+            name: 'V1.0',
+            date: '12/18/26',
+            items: ['Initial public release']
+          }
+        ],
+        src: 'HTML Games/Literally Just Byleths on a Screen/index.html'
+      },
       'supply-line': {
         title: 'Supply Line',
         image: 'icons1/Supply Line.png',
         description: 'Build the strongest supply line.',
-        released: '12/9/26',
-        updated: '12/9/26',
+        released: '12/12/26',
+        updated: '12/18/26',
         updates: [
           {
             name: 'V1.0',
             date: '12/12/26',
             items: ['Initial public release']
+          },
+          {
+            name: 'V1.1',
+            date: '12/18/26',
+            items: ['Increased win score to 400 points', 'Added attack cooldown (1 turn)']
           }
         ],
         src: 'HTML Games/SupplyLine/index.html'
@@ -457,11 +480,18 @@
     }
 
     const newsData = [
+            {
+        name: 'Site Updates and New Games',
+        date: '12/18/26',
+        paragraphs: [
+          'Some changes have been made to the site. Mainly just bug fixes. Supply Line should no go fullscreen on Firefox browsers, text should scale with window size, and the return to <strong style="color: gold;">Spargles</strong> button in the top right now takes up the full button and uses the new logo. <br><br>Recently I found a really stupid game on Steam that frankly is just terrible. its called <strong style="color: gold;">"Literally Just Pixels on a Screen"</strong> and its one of those AFK steam trading games. I found it so poor in concept and execution that I decided to parody it. So here I introduce my totally original game, <strong style="color: gold;">"Literally Just Byleths on a Screen"</strong>. Its not a 1:1 copy of course, in fact Ive actually added some semblances of gameplay. Though at its core it isnt much of a game, so dont expect much (I did what a could... and felt like). <br><br>More serious games are on the way still, just felt like making this since its such a simple idea and I thought itd be funny. Sadly, you cannot sell your Byleths on the Steam Marketplace for 3 cents a piece... I know, big dissapointment.'
+        ]
+      },
       {
         name: 'Site Updates and New Games',
         date: '12/12/26',
         paragraphs: [
-          'Hello everyone, some visual changes have been made to the site to better match the wider changes happening across Spargles right now. Nothing major, just a new background that I think livens the place up and some transparency changes to UI. As for new content, a new game has been listed: <strong style="color: gold;">Supply Line</strong>.<br><br> Supply Line was an idea a friend and I came up with several years ago back in Highschool to pass the time, and honestly it was a really simple concept so it was a perfect idea to execute into a game for here :D Something really cool about it, it is actually supports multiplayer, which was a pain to get working but should mean in the future it`ll be easier to add multiplayer to games. If you have any connection issues or errors please reach out to us. Our contact info, as always, is on the <strong style="color: gold;">Main Page</strong> of Spargles. There`s also out Youtube and Twitter.<br><br> As for other news, <strong style="color: gold;">Mee Mee Mini</strong> is nearing completion finally, despite having been in a nearly-finished limbo for many months now. It`s a personal favorite of mine so I can`t wait to get it out. <strong style="color: gold;">Roman Defense</strong> is also finally in proper development. It`s had a few failed attempts despite having a strong vision but we`ve finally decided to handle it in HTML and JS as opposed to through flowlab. Oh yeah, <strong style="color: gold;">MusicBox: Puzzlebox</strong> has some new festive player cosmetics! See you all next time!'
+          'Hello everyone, some visual changes have been made to the site to better match the wider changes happening across Spargles right now. Nothing major, just a new background that I think livens the place up and some transparency changes to UI. As for new content, a new game has been listed: <strong style="color: gold;">Supply Line</strong>.<br><br> Supply Line was an idea a friend and I came up with several years ago back in Highschool to pass the time, and honestly it was a really simple concept so it was a perfect idea to execute into a game for here :D Something really cool about it, it is actually supports multiplayer, which was a pain to get working but should mean in the future it`ll be easier to add multiplayer to games. If you have any connection issues or errors please reach out to us. Our contact info, as always, is on the <strong style="color: gold;">Main Page</strong> of Spargles. There`s also out Youtube and Twitter.<br><br> As for other news, <strong style="color: gold;">Mee Mee Mini</strong> is nearing completion finally, despite having been in a nearly-finished limbo for many months now. It`s a personal favorite of mine so I can`t wait to get it out. <strong style="color: gold;">Roman Defense</strong> is also finally in proper development. It`s had a few failed attempts despite having a strong vidion but we`ve finally decided to handle it in HTML and JS as opposed to through flowlab. Oh yeah, <strong style="color: gold;">MusicBox: Puzzlebox</strong> has some new festive player cosmetuics! See you all next time!'
         ]
       },
       {
@@ -537,7 +567,8 @@
       e && e.stopPropagation();
       const instruct = document.getElementById('fullscreen-instruct');
 
-      if (window._currentGameId === 'supply-line') {
+      const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+      if (isTouchDevice || ['supply-line', 'byleths'].includes(window._currentGameId)) {
         instruct.style.display = 'none';
         const modal = document.getElementById('game-modal');
         if (document.fullscreenElement) {
@@ -596,6 +627,10 @@
       const bannerPrev = document.getElementById('banner-prev');
       const bannerNext = document.getElementById('banner-next');
       const bannerDots = document.querySelectorAll('.banner-dot');
+      if (!document.documentElement.requestFullscreen && !document.documentElement.webkitRequestFullscreen
+          && window.matchMedia('(pointer: coarse)').matches) {
+        fullscreenButton.style.display = 'none';
+      }
       const settingsStorageKey = 'bobto-arcade-settings';
       const playClickSound = new Audio('sound/click1.mp3');
       const buttonClickSound = new Audio('sound/click2.mp3');
@@ -717,6 +752,26 @@
         scheduleBannerAutoAdvance();
       });
 
+      const bannerViewport = document.querySelector('.featured-banner');
+      let swipeStartX = null;
+      let swipeStartY = null;
+      bannerViewport.addEventListener('touchstart', function(event) {
+        if (event.touches.length !== 1) { swipeStartX = null; return; }
+        swipeStartX = event.touches[0].clientX;
+        swipeStartY = event.touches[0].clientY;
+      }, { passive: true });
+      bannerViewport.addEventListener('touchcancel', function() { swipeStartX = null; }, { passive: true });
+      bannerViewport.addEventListener('touchend', function(event) {
+        if (swipeStartX === null) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - swipeStartX;
+        const dy = touch.clientY - swipeStartY;
+        swipeStartX = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        moveBanner(featuredBannerIndex + (dx < 0 ? 1 : -1));
+        scheduleBannerAutoAdvance();
+      }, { passive: true });
+
       bannerDots.forEach((dot) => {
         dot.addEventListener('click', function() {
           moveToBanner(Number(dot.dataset.bannerIndex));
@@ -749,9 +804,11 @@
       bottomBarToggle.addEventListener('change', playUtilityClick);
       meeMeeModeToggle.addEventListener('change', applySiteSettings);
       meeMeeModeToggle.addEventListener('change', playUtilityClick);
-      sparglesHome.addEventListener('click', function() {
-        window.location.href = 'https://spargles.com/';
-      });
+      if (sparglesHome) {
+        sparglesHome.addEventListener('click', function() {
+          window.location.href = 'https://spargles.com/';
+        });
+      }
 
       document.addEventListener('click', function(event) {
         const clickedButton = event.target.closest('button');
