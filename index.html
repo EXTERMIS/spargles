@@ -51,7 +51,6 @@
 
       <div class="lower">
         <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-          <!-- turns the solid title into a clean outline (overlapping letter parts don't show inner lines) -->
           <filter id="title-outline" x="-5%" y="-10%" width="110%" height="120%">
             <feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="inner"/>
             <feComposite in="SourceGraphic" in2="inner" operator="out"/>
@@ -62,7 +61,7 @@
         <div class="music-inner">
           <div class="music-head">
             <h2 id="more-title">More Spargles</h2>
-            <p>Posts, videos and pictures from around Spargles.</p>
+            <p>Posts, videos, and pictures from around Spargles.</p>
           </div>
           <ul class="more-links" id="more-links"></ul>
           <ul class="more-grid" id="more-grid"></ul>
@@ -115,7 +114,6 @@
   </dialog>
   <script src="Dependencies/js/updates.js"></script>
   <script>
-    /* the About page lives at history.spargles.com now: send old #about links there */
     if (location.hash === "#about") location.replace("https://history.spargles.com");
 
     const songs = [
@@ -247,12 +245,11 @@
       grid.append(li);
     });
 
-    /* ---------- More Spargles (the section above the music) ----------
-       Add an entry to this list to add a card. kind:
-         "link"    a social media post, channel or any page (these show as wide horizontal cards in the row under the heading): { kind, platform, title, description, url, image? (a picture for the card, e.g. "Assets/images/Links/my-channel.png"; until that file exists the card just shows the platform name), fit? ("contain" shows the whole picture) }
+    /*   "link"    a social media post, channel or any page (these show as wide horizontal cards in the row under the heading): { kind, platform, title, description, url, image? (a picture for the card, e.g. "Assets/images/Links/my-channel.png"; until that file exists the card just shows the platform name), fit? ("contain" shows the whole picture) }
          "image"   a picture; clicking it opens the full size: { kind, title, description, src, alt?, fit? ("contain" shows the whole picture) }
          "youtube" a video that loads when played: { kind, id (the part after v= in the link), title, description }
-         "soon"    a "Coming Soon" placeholder: { kind: "soon" }                                                    */
+         "soon"    a "Coming Soon" placeholder: { kind: "soon" }                                                    
+    */
     const media = [
       { kind: "link", platform: "YouTube", title: "Mr. Moneybags", description: "Videos from Mr. Moneybags, who creates and updates Spargles.", url: "https://www.youtube.com/@TheMrMoneyBags", image: "Assets/images/MrMb.png" },
       { kind: "link", platform: "YouTube", title: "Bobto BEAT Interactive", description: "Content from our partner, Bobto BEAT Interactive.", url: "https://www.youtube.com/@BobToBEAT", image: "Assets/images/bob.jpg" },
@@ -262,7 +259,6 @@
       { kind: "soon" },
     ];
 
-    /* images open in a viewer on this page (use the arrows or arrow keys to flip through them; Esc or a click outside closes it) */
     const images = media.filter((m) => m.kind === "image");
     const viewer = document.getElementById("viewer"), viewerImg = document.getElementById("viewer-img");
     const viewerTitle = document.getElementById("viewer-title"), viewerDesc = document.getElementById("viewer-desc");
@@ -297,7 +293,6 @@
         card.href = m.kind === "image" ? m.src : m.url;
         card.target = "_blank";
         card.rel = "noopener noreferrer";
-        /* a normal click opens the picture here; ctrl/cmd/shift-click still opens it in a new tab */
         if (m.kind === "image") card.addEventListener("click", (e) => {
           if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
@@ -322,7 +317,6 @@
         frame.append(picture(m.src, m.alt || m.title, m.fit === "contain"));
         tagText = "Image";
       } else if (m.kind === "link") {
-        /* shows the platform's name on a plain panel (used when there is no picture, or the picture can't be found) */
         const textPanel = () => {
           frame.classList.add("is-text");
           const name = document.createElement("span");
@@ -380,19 +374,16 @@
 
       card.append(frame, info);
       li.append(card);
-      /* links (YouTube channels, social pages) go in the smaller row right under the heading; everything else goes in the grid below */
       (m.kind === "link" ? moreLinks : moreGrid).append(li);
     });
     moreLinks.hidden = !moreLinks.children.length;
     moreGrid.hidden = !moreGrid.children.length;
 
-    /* ---------- Music: only the first two rows show until "Show more" is pressed ---------- */
     const musicRows = 2;
     const songItems = Array.from(grid.children);
     const moreBtn = document.getElementById("music-more"), moreLabel = document.getElementById("music-more-label");
     let musicOpen = false;
     const applyMusicRows = () => {
-      /* the grid has 4, 2 or 1 columns depending on the screen, so count them instead of assuming */
       const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
       const limit = cols * musicRows;
       const needsButton = songItems.length > limit;
@@ -420,9 +411,6 @@
     });
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    /* Snapping between three screens: the logo, More Spargles and the music (each fills the screen).
-       Scrolling down from one snaps to the top of the next, scrolling up snaps back to the one above,
-       and a screen taller than the window (like the music with lots of rows) scrolls freely until its end. */
     let snapping = false, snapTimer = 0, settleTimer = 0, held = false, lastY = 0, dir = 0;
     const scrollHome = (top) => {
       snapping = true;
@@ -430,7 +418,6 @@
       home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
       snapTimer = setTimeout(() => { snapping = false; }, reduceMotion.matches ? 60 : 900);
     };
-    /* each screen's top, and "free": the furthest you can scroll while that screen still fills the window */
     const screens = () => {
       const vh = home.clientHeight, max = home.scrollHeight - vh;
       const tops = [0, moreEl.offsetTop, musicScreen.offsetTop];
@@ -440,7 +427,6 @@
       });
     };
     const screenAt = (list, y) => list.reduce((k, sc, i) => (y >= sc.top - 2 ? i : k), 0);
-    /* mouse wheel and trackpad: snap right away */
     home.addEventListener("wheel", (e) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
       if (snapping) { e.preventDefault(); return; }
@@ -448,7 +434,6 @@
       if (e.deltaY > 0 && k < list.length - 1 && y >= sc.free - 2) { e.preventDefault(); scrollHome(list[k + 1].top); }
       else if (e.deltaY < 0 && k > 0 && y <= sc.top + 2) { e.preventDefault(); scrollHome(list[k - 1].free); }
     }, { passive: false });
-    /* touch, keyboard and scrollbar: when scrolling stops between two screens, snap in the direction it was going */
     const settle = () => {
       if (held || snapping) return;
       const list = screens(), y = home.scrollTop, k = screenAt(list, y), sc = list[k];
@@ -471,8 +456,6 @@
     if (location.hash === "#music") home.scrollTo({ top: musicScreen.offsetTop });
     if (location.hash === "#more") home.scrollTo({ top: moreEl.offsetTop });
 
-    /* ---------- Updates log (the "Updates" button in the top right) ----------
-       The entries come from Dependencies/js/updates.js. The button works even if that file is missing. */
     const updates = Array.isArray(window.SPARGLES_UPDATES) ? window.SPARGLES_UPDATES : [];
     const upBtn = document.getElementById("updates-btn"), upDot = document.getElementById("updates-dot");
     const upDialog = document.getElementById("updates"), upList = document.getElementById("updates-list");
@@ -480,7 +463,7 @@
     const upId = (u) => u.date + "|" + u.title;
     const upGet = () => { try { return localStorage.getItem(upKey); } catch (e) { return null; } };
     const seenAt = updates.findIndex((u) => upId(u) === upGet());
-    const newCount = !updates.length ? 0 : seenAt === -1 ? 1 : seenAt;   /* how many entries get a "New" tag */
+    const newCount = !updates.length ? 0 : seenAt === -1 ? 1 : seenAt;
 
     updates.forEach((u, idx) => {
       const li = document.createElement("li");
@@ -513,9 +496,7 @@
       try { if (updates.length) localStorage.setItem(upKey, upId(updates[0])); } catch (e) {}
     });
     document.getElementById("updates-close").addEventListener("click", () => upDialog.close());
-    upDialog.addEventListener("click", (e) => { if (e.target === upDialog) upDialog.close(); });   /* click outside the panel */
-
-    /* ---------- Mascot (sits in the right snow pile; click it for a ping) ---------- */
+    upDialog.addEventListener("click", (e) => { if (e.target === upDialog) upDialog.close(); });   
     const mascot = document.getElementById("mascot");
     let mascotDragged = false;
     mascot.addEventListener("click", () => {
@@ -527,8 +508,7 @@
       setTimeout(() => mascot.classList.remove("pop"), 200);
     });
 
-    /* Move mode: open the page as index.html?move, then drag the mascot where you want it.
-       The two numbers it shows (and copies) go into site.css, in the ".hero" rule (--mascot-right / --mascot-bottom). */
+    
     if (new URLSearchParams(location.search).has("move")) {
       const hero = document.querySelector(".hero");
       const toast = document.createElement("pre");
