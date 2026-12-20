@@ -925,7 +925,7 @@ a.more-card:focus-visible {
 }
 
 /* the row of link cards (YouTube channels and other pages) right under the More Spargles heading:
-   each card is 2/3 as wide as the picture cards in the grid below it */
+   wide horizontal cards (picture on the left, text on the right), two per row to line up with the grid below */
 .more-links {
   --gap: clamp(16px, 2.2vw, 36px);
   --cols: 4;
@@ -939,7 +939,27 @@ a.more-card:focus-visible {
 
 .more-links > li {
   display: flex;
-  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 2 / 3);
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 2 + var(--gap));
+}
+
+.more-links .more-card {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+/* picture on the left: a fixed share of the card, wide like a video thumbnail */
+.more-links .more-media {
+  flex: none;
+  width: 44%;
+  align-self: flex-start;
+}
+
+.more-links .song-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .more-links[hidden],
@@ -952,14 +972,14 @@ a.more-card:focus-visible {
 }
 
 @media (max-width: 1000px) {
-  .more-links {
-    --cols: 2;
+  .more-links > li {
+    width: 100%;
   }
 }
 
 @media (max-width: 560px) {
-  .more-links {
-    --cols: 1;
+  .more-links .more-media {
+    width: 40%;
   }
 }
 
