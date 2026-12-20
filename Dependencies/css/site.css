@@ -564,16 +564,24 @@ h1 {
   }
 }
 
-/* second screen: More Spargles, then the music section (which fills the rest of the screen), with the footer at the bottom */
+/* the lower part holds two more full screens: More Spargles, then the music (with the footer at the bottom of it) */
 .lower {
+  display: contents;
+}
+
+/* More Spargles: social posts, videos and pictures. A full screen of its own, same header and width as the music section */
+.more {
   min-height: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  padding: clamp(40px, 8svh, 96px) clamp(16px, 4vw, 64px) clamp(32px, 6svh, 72px);
 }
 
-/* More Spargles: social posts, videos and pictures. Same header and width as the music section, no extra space below it */
-.more {
-  padding: clamp(40px, 8svh, 96px) clamp(16px, 4vw, 64px) 0;
+.music-screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 /* music section: a grid of videos, 4 per row, wrapping onto new rows */
@@ -944,6 +952,119 @@ a.more-card:focus-visible {
 }
 
 /* footer: sits at the very end of the scrolling home screen, not pinned to the screen */
+/* image viewer: pictures from More Spargles open here instead of in a new browser tab */
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(4, 6, 9, .94);
+  color: var(--moon);
+}
+
+.viewer[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 24px);
+  padding: 56px clamp(8px, 2vw, 24px) 24px;
+}
+
+.viewer::backdrop {
+  background: rgba(0, 0, 0, .7);
+}
+
+.viewer-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  max-width: min(100%, 1500px);
+}
+
+.viewer-fig img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 190px);
+  object-fit: contain;
+}
+
+.viewer-fig figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  max-width: 70ch;
+}
+
+.viewer-fig figcaption strong {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.viewer-fig figcaption span {
+  color: #c3cbd0;
+  font-size: .95rem;
+}
+
+.viewer-close {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(7, 9, 13, .7);
+  color: var(--mute);
+  cursor: pointer;
+  transition: color .2s, background .2s;
+}
+
+.viewer-nav {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(7, 9, 13, .7);
+  color: var(--moon);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.viewer-nav[hidden] {
+  display: none;
+}
+
+.viewer-close:hover,
+.viewer-nav:hover {
+  color: var(--moon);
+  background: rgba(255, 255, 255, .12);
+}
+
+@media (max-width: 560px) {
+  .viewer-nav {
+    position: absolute;
+    bottom: 18px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .viewer-nav.prev {
+    left: 18px;
+  }
+
+  .viewer-nav.next {
+    right: 18px;
+  }
+}
+
 .foot {
   display: flex;
   align-items: center;
