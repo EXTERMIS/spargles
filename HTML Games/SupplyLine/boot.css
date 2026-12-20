@@ -1,0 +1,50 @@
+/* ===== Boot screen ===== */
+
+/* scoped so it can't affect the game underneath */
+.boot, .boot *, .boot *::before, .boot *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.boot {
+  /* --u is the height of the two circle images. Everything scales from it. */
+  --u: clamp(40px, 8.5vw, 120px);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 0.35);
+  background: #fff;
+  z-index: 2147483647;
+  font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  transition: opacity 0.8s ease;
+}
+.boot.is-leaving { opacity: 0; pointer-events: none; }
+
+/* Row: BobTo circle | BobTo | B.E.A.T | headphones circle */
+.boot__brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.15);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.boot__circle { height: var(--u); width: auto; display: block; }
+.boot__word   {
+  height: calc(var(--u) * 0.88);
+  width: auto;
+  display: block;
+  /* the source PNGs have built-in white padding; pull it in so spacing matches the mockup */
+  margin-inline: calc(var(--u) * -0.12);
+}
+
+.boot__interactive {
+  display: block;
+  height: calc(var(--u) * 0.72);
+  width: auto;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.boot__brand.is-visible,
+.boot__interactive.is-visible { opacity: 1; }
+

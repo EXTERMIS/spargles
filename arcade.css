@@ -354,6 +354,7 @@ html {
 
 body.menu-open .navbar,
 body.menu-open .navbar-title,
+body.menu-open .site-tabs,
 body.menu-open .bottom-bar {
   opacity: 0.38;
 }
@@ -595,6 +596,27 @@ body.menu-open .bottom-bar {
   padding: 0;
   margin: 0;
   display: block;
+}
+/* Larger game window for local HTML games (Flowlab embeds keep the small 640x360 window).
+   Desktop only: the mobile layout below already goes edge to edge. */
+@media (min-width: 901px) {
+  .game-modal.html-game {
+    /* 16:9 window as large as fits: capped at 1280px wide and by viewport height */
+    width: min(1280px, 94vw, calc((100vh - 110px) * 16 / 9));
+    max-width: none;
+    max-height: none;
+  }
+  .game-modal.html-game .game-modal-content {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-width: none;
+    max-height: none;
+    margin: 64px 0 24px 0;
+  }
+  .game-modal.html-game .game-embed {
+    max-width: none;
+  }
 }
 @font-face {
   font-family: 'RasterForge';
@@ -1655,3 +1677,59 @@ body.rainbow-disabled .bottom-bar-title {
 @media (prefers-reduced-motion: reduce) {
   .arcade-container.slider { scroll-behavior: auto; }
   .featured-banner-track { transition-duration: 0.01ms; }
+}
+
+/* Site tabs (Home / About / Programs / Games): copied from spargles.com, sits between the navbar and the banner */
+.site-tabs {
+  --moon: #eef1ea;
+  --mute: #9aa5b1;
+  display: flex;
+  justify-content: center;
+  padding: 14px 16px 0;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.site-tabs nav {
+  display: flex;
+  gap: clamp(4px, 1.5vw, 20px);
+}
+
+.site-tabs nav a {
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: var(--mute);
+  text-decoration: none;
+  transition: color .2s, background .2s;
+}
+
+.site-tabs nav a:hover {
+  color: var(--moon);
+  background: rgba(255, 255, 255, .08);
+}
+
+.site-tabs nav a[aria-current] {
+  color: var(--moon);
+  box-shadow: inset 0 -2px 0 var(--moon);
+  border-radius: 6px 6px 0 0;
+}
+
+@media (max-width: 700px) {
+  .site-tabs { padding-left: 12px; padding-right: 12px; }
+  .site-tabs nav a { padding: 8px 9px; }
+}
+
+@media (max-width: 520px) {
+  .site-tabs nav { width: 100%; justify-content: space-between; gap: 0; }
+  .site-tabs nav a { padding: 8px 8px; font-size: .95rem; }
+}
+
+@media (max-width: 380px) {
+  .site-tabs nav { gap: 0; }
+  .site-tabs nav a { padding: 8px 5px; font-size: .85rem; }
+}
+
+@media (max-width: 340px) {
+  .site-tabs nav a { font-size: .8rem; }
+}

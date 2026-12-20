@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#171a1d">
     <title>Supply Line</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="boot.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="supabase-config.js" defer></script>
     <script src="script.js" defer></script>
@@ -101,5 +102,17 @@
       <button class="menu-item" type="button" role="menuitem" data-action="attack">Attack</button>
       <button class="menu-item" type="button" role="menuitem" data-action="reinforce">Reinforce</button>
     </div>
-  </body>
+  <!-- BobTo B.E.A.T intro: plays on load, then fades away -->
+<div id="boot" class="boot">
+  <div class="boot__brand" id="bootBrand">
+    <img class="boot__circle" src="assets/boot/bobto-logo.png" alt="">
+    <img class="boot__word"   src="assets/boot/bobto-text.png" alt="BobTo">
+    <img class="boot__word"   src="assets/boot/beat-text.png"  alt="B.E.A.T">
+    <img class="boot__circle" src="assets/boot/beat-logo.png"  alt="">
+  </div>
+  <img class="boot__interactive" id="bootInteractive" src="assets/boot/interactive.png" alt="INTERACTIVE™">
+</div>
+<audio id="bootJingle" src="assets/boot/boot-jingle.mp3" preload="auto"></audio>
+<script src="boot.js"></script>
+</body>
 </html>

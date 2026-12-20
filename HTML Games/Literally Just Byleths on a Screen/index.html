@@ -5,6 +5,7 @@
 <title>Literally Just Byleths On A Screen™</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="boot.css">
 </head>
 <body>
 <div id="app">
@@ -12,13 +13,14 @@
   <h1>Literally Just Byleths On A Screen™</h1>
   <div class="row"><h2>byleth collection</h2>
    <label>Sort: <select id="sort"><option value="hue">Colour</option><option value="new">Newest</option><option value="old">Oldest</option><option value="rare">Rarity</option></select></label>
-   <button id="mute" aria-pressed="false">Sound: on</button></div>
+   <button id="mute" aria-pressed="false">Sound: on</button><button id="settingsBtn" title="Volume and other settings">Settings</button></div>
   <div id="gallery"></div>
+  <div id="selInfo" class="empty"></div>
   <div id="snd"></div>
   <div id="fireWrap"><div id="hell">hell</div><div id="fireBox" role="img" aria-label="Fire. Drag byleths here to burn them."><img id="fire" alt="" src="assets/fire.gif"></div></div>
   <div class="stats">
    <div class="r"><span>Clicks: <b id="clicks">0</b></span><span>Time until next drop: <b id="timer">0:30</b></span></div>
-   <div class="r"><span>byleths <span class="sq">sacraficed</span>: <b id="sac">0</b></span></div>
+   <div class="r"><span>byleths <span class="sq">sacraficed</span>: <b id="sac">0</b></span><button id="autoSell" disabled>auto sell duplicates</button></div>
    <div class="r"><span><img class="coin" alt=""> plinko: <b id="pl">0</b></span><button id="roll">roll for a byleth (10)</button></div>
    <div class="r saveRow"><span class="saveBtns"><button id="saveBtn" title="Download your progress as a .byleth file">save</button><button id="loadBtn" title="Load a .byleth file (replaces current progress)">load</button></span><input id="loadFile" type="file" accept=".byleth,application/octet-stream" hidden></div>
    <div id="saveMsg" class="empty" role="status" aria-live="polite"></div>
@@ -26,7 +28,7 @@
   </div>
  </section>
  <section class="panel">
-  <div class="row" style="margin-top:0"><h2>color thingy</h2><span class="empty" id="count"></span></div>
+  <div class="row" style="margin-top:0"><h2>color thingy</h2><label>Sort: <select id="fsort"><option value="hue">Colour</option><option value="rare">Rarity</option></select></label><span class="empty" id="count"></span></div>
   <div id="field" aria-label="Grid of every colour, filled in as you collect Byleths. Scroll or pinch to zoom, drag to pan."><div id="info"></div></div>
  </section>
 </div>
@@ -37,8 +39,31 @@
  <div id="rres"></div>
  <div class="rbtns"><button id="rAgain">roll again (10)</button><button id="rClose">close</button></div>
 </div></div>
+<div id="setModal" hidden role="dialog" aria-label="Settings"><div class="rbox sbox">
+ <h2>settings</h2>
+ <label class="srow"><span>Volume</span><input id="vol" type="range" min="0" max="100" step="1" value="50"><b id="volVal">50%</b></label>
+ <div class="tpack">
+  <div class="tprow"><span>Texture pack</span><span class="saveBtns"><button id="packLoad" title="Load a texture pack (.zip)">load</button><button id="packReset" title="Go back to the default textures" disabled>reset</button></span></div>
+  <input id="packFile" type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+  <div id="packStatus" class="empty" role="status" aria-live="polite">Using the default textures.</div>
+  <div id="packGuide" class="guide"><b>Texture pack guide</b><p>To create a texture pack, place two png images in a folder (one named male, the other named female) and zip the folder. For best effect, convert images to black and white or greyscale before using them.</p></div>
+ </div>
+ <div class="rbtns"><button id="setClose">close</button></div>
+</div></div>
 <audio id="girl" src="assets/audio/girl.mp3" preload="auto"></audio>
 <audio id="wow" src="assets/audio/wow.mp3" preload="auto"></audio>
 <script src="script.js"></script>
+<!-- BobTo B.E.A.T intro: plays on load, then fades away -->
+<div id="boot" class="boot">
+  <div class="boot__brand" id="bootBrand">
+    <img class="boot__circle" src="assets/boot/bobto-logo.png" alt="">
+    <img class="boot__word"   src="assets/boot/bobto-text.png" alt="BobTo">
+    <img class="boot__word"   src="assets/boot/beat-text.png"  alt="B.E.A.T">
+    <img class="boot__circle" src="assets/boot/beat-logo.png"  alt="">
+  </div>
+  <img class="boot__interactive" id="bootInteractive" src="assets/boot/interactive.png" alt="INTERACTIVE™">
+</div>
+<audio id="bootJingle" src="assets/boot/boot-jingle.mp3" preload="auto"></audio>
+<script src="boot.js"></script>
 </body>
 </html>

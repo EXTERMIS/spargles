@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#181b20">
   <title>BobTo Games Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
   <link rel="stylesheet" href="arcade.css">
   <link
       rel="icon"
@@ -13,7 +16,6 @@
   <script type="text/javascript" src="main.js"></script>
 </head>
 <body>
-    <script src="https://app.embed.im/snow.js" defer></script>
    <div class="popup" style="display: none;">
     <img alt="Popup Image" src="images/popup.png" onclick="closePopup()"/>
   </div>
@@ -28,7 +30,6 @@
         <div class="account-message">Accounts Coming Whenever</div>
       </div>
       <button class="settings-toggle" id="settings-toggle" type="button" aria-label="Open site settings"><img src="icons1/settings.png" alt=""></button>
-      <a class="social-toggle" href="https://spargles.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Spargles" style="margin-left: 0.75rem;"><img src="icons1/Tab-Icon.png" alt=""></a>
       <div class="settings-menu" id="settings-menu" hidden>
         <label class="setting-row">
           <input id="rainbow-toggle" type="checkbox" checked>
@@ -52,6 +53,14 @@
         </label>
       </div>
     </div>
+  </div>
+  <div class="site-tabs">
+    <nav aria-label="Main">
+      <a href="https://spargles.com">Home</a>
+      <a href="https://about.spargles.com">About</a>
+      <a href="https://programs.spargles.com">Programs</a>
+      <a href="https://games.spargles.com" aria-current="page">Games</a>
+    </nav>
   </div>
   <div class="featured-banner-carousel">
     <button class="banner-nav-button" id="banner-prev" type="button" aria-label="Previous banner">
@@ -78,36 +87,37 @@
   <h2 class="category-title">New Releases &amp; Newly Updated</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row1">
-      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Literally Just Byleths.png" alt="Literally Just Byleths on a Screen"><div class="game-title">Literally Just Byleths on a Screen</div><div class="game-desc">Waste away your precious life</div><button class="play-btn" onclick="showGame('byleths')">Play</button></div>
+      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Mee Mee Mini.png" alt="Mee Mee Bug Mini"><div class="game-title">Mee Mee Bug Mini</div><div class="game-desc">Mee Mee Bugs but mini.</div><button class="play-btn" onclick="showGame('bug-mini')">Play</button></div>
+      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Literally Just Byleths.png" alt="Literally Just Byleths on a Screen"><div class="game-title">Literally Just Byleths on a Screen</div><div class="game-desc">Fritter away your precious life.</div><button class="play-btn" onclick="showGame('byleths')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Stuff</span><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
-      <div class="game-card"><span class="new-game-badge">New Stuff</span><img src="icons1/Mee Mee Bug Rush.png" alt="Mee Mee Bug Rush"><div class="game-title">Mee Mee Bug Rush</div><div class="game-desc">Rush to collect with Freedom!</div><button class="play-btn" onclick="showGame('bug-rush')">Play</button></div>
     </div>
   </div>
 
   <h2 class="category-title">Our Games</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row4">
-      <div class="game-card"><img src="icons1/Literally Just Byleths.png" alt="Literally Just Byleths on a Screen"><div class="game-title">Literally Just Byleths on a Screen</div><div class="game-desc">Waste away your precious life</div><button class="play-btn" onclick="showGame('byleths')">Play</button></div>
-      <div class="game-card"><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>
       <div class="game-card"><img src="icons1/Mee Mee Bug Trials.png" alt="Mee Mee Bug Trials"><div class="game-title">Mee Mee Bug Trials</div><div class="game-desc">Bite sized Mee Mee Bug adventures!</div><button class="play-btn" onclick="showGame('bug-trials')">Play</button></div>
-      <div class="game-card"><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
+      <div class="game-card"><img src="icons1/Mee Mee Bug Rush.png" alt="Mee Mee Bug Rush"><div class="game-title">Mee Mee Bug Rush</div><div class="game-desc">Rush to collect with Freedom!</div><button class="play-btn" onclick="showGame('bug-rush')">Play</button></div>      
+      <div class="game-card"><img src="icons1/Mee Mee Mini.png" alt="Mee Mee Bug Mini"><div class="game-title">Mee Mee Bug Mini</div><div class="game-desc"> Mee Mee Bugs but mini.</div><button class="play-btn" onclick="showGame('bug-mini')">Play</button></div>
       <div class="game-card"><img src="icons1/Runno Origins.png" alt="Runno Origins"><div class="game-title">Runno Origins</div><div class="game-desc">Revisit the origins of Runno!</div><button class="play-btn" onclick="showGame('runno-origins')">Play</button></div>
-      <div class="game-card"><img src="icons1/Mee Mee Bug Rush.png" alt="Mee Mee Bug Rush"><div class="game-title">Mee Mee Bug Rush</div><div class="game-desc">Rush to collect with Freedom!</div><button class="play-btn" onclick="showGame('bug-rush')">Play</button></div>
+      <div class="game-card"><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
+      <div class="game-card"><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>    
+     <div class="game-card"><img src="icons1/Literally Just Byleths.png" alt="Literally Just Byleths on a Screen"><div class="game-title">Literally Just Byleths on a Screen</div><div class="game-desc">Fritter away your precious life.</div><button class="play-btn" onclick="showGame('byleths')">Play</button></div>
     </div>
   </div>
 
   <h2 class="category-title">Coming Soon</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row5">
-      <div class="game-card coming-soon"><img src="icons1/Mee Mee Mini.png" alt="Mee Mee Bug Mini"><div class="game-title">Mee Mee Bug Mini</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
       <div class="game-card coming-soon"><img src="icons1/Gel-ly Jump.png" alt="Gel-ly Jump"><div class="game-title">Gel-ly Jump!</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
       <div class="game-card coming-soon"><img src="icons1/Roman Defense.png" alt="Roman Defense"><div class="game-title">Roman Defense</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
-      <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Runno Adventures IV blank cover"><div class="game-title">Runno Adventures IV</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
+      <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Bob's Box Opening Simulator 2.0 blank cover"><div class="game-title">Bob's Box Opening Simulator 2.0</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
+      <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Buzzy Bee Washing Sim blank cover"><div class="game-title">Buzzy Bee Washing Sim</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
     </div>
   </div>
 
-  <h2 class="category-title">Expected Projects</h2>
+  <h2 class="category-title">Future Projects</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row6">
       <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="MusicBox Sub-Zero blank cover"><div class="game-title">MusicBox: Sub-Zero</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
@@ -292,13 +302,33 @@
         ],
         src: 'https://flowlab.io/game/embed/3030512?responsive=true'
       },
+      'bug-mini': {
+        title: 'Mee Mee Bug Mini',
+        image: 'icons1/Mee Mee Mini.png',
+        description: 'Mee Mee Bugs but mini.',
+        released: '12/20/26',
+        updated: '12/20/26',
+        updates: [
+          {
+            name: 'V1.0',
+            date: '12/20/26',
+            items: ['Initial public release']
+          }
+        ],
+        src: 'https://flowlab.io/game/embed/3052952?responsive=true'
+      },
       'bug-rush': {
         title: 'Mee Mee Bug Rush',
         image: 'icons1/Mee Mee Bug Rush.png',
         description: 'Rush to collect with Freedom!',
         released: '4/3/26',
-        updated: '9/6/26',
+        updated: '12/20/26',
         updates: [
+          {
+            name: 'V2.1',
+            date: '12/20/26',
+            items: ['Changed the colored outlines of various text and UI from purple to more thematic colors']
+          },          
           {
             name: 'V2.0',
             date: '9/7/26',
@@ -345,7 +375,7 @@
       'byleths': {
         title: 'Literally Just Byleths on a Screen',
         image: 'icons1/Literally Just Byleths.png',
-        description: 'Waste away your precious life',
+        description: 'Fritter away your precious life.',
         released: '12/18/26',
         updated: '12/18/26',
         updates: [
@@ -353,6 +383,11 @@
             name: 'V1.0',
             date: '12/18/26',
             items: ['Initial public release']
+          },
+          {
+            name: 'V1.1',
+            date: '12/19/26',
+            items: ['Normalized audio to make voice lines louder and the gambling wheel quieter', 'Added volume controls in settings', 'Rolling for a Byleth now never gives duplicates, unless every Byleth is owned—secret variants not included', 'Added quicksell for duplicates', 'Multiple Byleths can now be grabbed with ctrl and sold at once', '"Color thingy" can now be sorted by rarity', 'Added support for texture packs: see guide in-game']
           }
         ],
         src: 'HTML Games/Literally Just Byleths on a Screen/index.html'
@@ -481,11 +516,18 @@
     }
 
     const newsData = [
-            {
+        {
+        name: 'Site Updates and New Games',
+        date: '12/20/26',
+        paragraphs: [
+          '<strong style="color: gold;">MEE MEE BUG MINI</strong> IS OUT NOW GO PLAY!!! Also, <strong style="color: gold;">Byleths on a Screen</strong> has been updated and HTML-based games now have a much larger display when not full screen (Flowlab games are sadly still limited to their original display size). BUT GO PLAY <strong style="color: gold;">MEE MEE BUG MINI</strong> NOW!!!'
+        ]
+      },      
+      {
         name: 'Site Updates and New Games',
         date: '12/18/26',
         paragraphs: [
-          'Some changes have been made to the site. Mainly just bug fixes. Supply Line should no go fullscreen on Firefox browsers, text should scale with window size, and the return to <strong style="color: gold;">Spargles</strong> button in the top right now takes up the full button and uses the new logo. <br><br>Recently I found a really stupid game on Steam that frankly is just terrible. its called <strong style="color: gold;">"Literally Just Pixels on a Screen"</strong> and its one of those AFK steam trading games. I found it so poor in concept and execution that I decided to parody it. So here I introduce my totally original game, <strong style="color: gold;">"Literally Just Byleths on a Screen"</strong>. Its not a 1:1 copy of course, in fact Ive actually added some semblances of gameplay. Though at its core it isnt much of a game, so dont expect much (I did what a could... and felt like). <br><br>More serious games are on the way still, just felt like making this since its such a simple idea and I thought itd be funny. Sadly, you cannot sell your Byleths on the Steam Marketplace for 3 cents a piece... I know, big dissapointment.'
+          'Some changes have been made to the site. Mainly just bug fixes. Supply Line should now go fullscreen on Firefox browsers, text should scale with window size, and the return to <strong style="color: gold;">Spargles</strong> button in the top right now takes up the full button and uses the new logo. <br><br>Recently I found a really stupid game on Steam that frankly is just terrible. its called <strong style="color: gold;">"Literally Just Pixels on a Screen"</strong> and its one of those AFK steam trading games. I found it so poor in concept and execution that I decided to parody it. So here I introduce my totally original game, <strong style="color: gold;">"Literally Just Byleths on a Screen"</strong>. Its not a 1:1 copy of course, in fact Ive actually added some semblances of gameplay. Though at its core it isnt much of a game, so dont expect much (I did what a could... and felt like). <br><br>More serious games are on the way still, just felt like making this since its such a simple idea and I thought itd be funny. Sadly, you cannot sell your Byleths on the Steam Marketplace for 3 cents a piece... I know, big dissapointment.'
         ]
       },
       {
@@ -543,6 +585,10 @@
       const game = gameData[gameId];
       if (!game || !game.src) return;
 
+      // Local HTML games get a larger window; external Flowlab embeds keep the small one
+      const isHtmlGame = !/^https?:\/\//i.test(game.src);
+      document.getElementById('game-modal').classList.toggle('html-game', isHtmlGame);
+
       const outer = document.createElement('div');
       outer.className = 'game-embed active';
       const iframe = document.createElement('iframe');
@@ -559,7 +605,7 @@
 
     function closeGameModal(e) {
       e && e.stopPropagation();
-      document.getElementById('game-modal').classList.remove('supply-line-fullscreen');
+      document.getElementById('game-modal').classList.remove('supply-line-fullscreen', 'html-game');
       document.getElementById('game-modal-overlay').style.display = 'none';
       document.getElementById('game-modal-content').innerHTML = '';
     }
@@ -623,7 +669,6 @@
       const fullscreenButton = document.getElementById('fullscreen-btn');
       const closeGameButton = document.getElementById('close-btn');
       const bottomBarToggle = document.getElementById('bottom-bar-toggle');
-      const sparglesHome = document.getElementById('spargles-home');
       const featuredBannerTrack = document.getElementById('featured-banner-track');
       const bannerPrev = document.getElementById('banner-prev');
       const bannerNext = document.getElementById('banner-next');
@@ -805,11 +850,6 @@
       bottomBarToggle.addEventListener('change', playUtilityClick);
       meeMeeModeToggle.addEventListener('change', applySiteSettings);
       meeMeeModeToggle.addEventListener('change', playUtilityClick);
-      if (sparglesHome) {
-        sparglesHome.addEventListener('click', function() {
-          window.location.href = 'https://spargles.com/';
-        });
-      }
 
       document.addEventListener('click', function(event) {
         const clickedButton = event.target.closest('button');
