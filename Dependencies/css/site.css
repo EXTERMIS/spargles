@@ -564,11 +564,16 @@ h1 {
   }
 }
 
-/* second screen: the music section fills the screen, with the footer at the bottom of it */
+/* second screen: More Spargles, then the music section (which fills the rest of the screen), with the footer at the bottom */
 .lower {
   min-height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+/* More Spargles: social posts, videos and pictures. Same header and width as the music section, no extra space below it */
+.more {
+  padding: clamp(40px, 8svh, 96px) clamp(16px, 4vw, 64px) 0;
 }
 
 /* music section: a grid of videos, 4 per row, wrapping onto new rows */
@@ -620,7 +625,8 @@ h1 {
   font-size: clamp(.95rem, 1.25vw, 1.05rem);
 }
 
-.song-grid {
+.song-grid,
+.more-grid {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -795,15 +801,146 @@ h1 {
 }
 
 @media (max-width: 1000px) {
-  .song-grid {
+  .song-grid,
+  .more-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
-  .song-grid {
+  .song-grid,
+  .more-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* songs past the second row stay hidden until "Show more" is pressed (display:flex on .song would otherwise beat the hidden attribute) */
+.song[hidden] {
+  display: none;
+}
+
+.music-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(20px, 3.5svh, 36px);
+}
+
+.more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(7, 9, 13, .7);
+  color: var(--moon);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.more-btn[hidden] {
+  display: none;
+}
+
+/* little chevron that flips when the list is open */
+.more-btn::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform .25s, margin .25s;
+}
+
+.more-btn[aria-expanded="true"]::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.more-btn:hover,
+.more-btn:focus-visible {
+  background: #ff2222;
+  border-color: #ff2222;
+}
+
+/* More Spargles cards */
+.more-grid > li {
+  display: flex;
+}
+
+.more-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 13, .82);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .2s, transform .2s;
+}
+
+a.more-card:hover,
+a.more-card:focus-visible {
+  border-color: rgba(255, 34, 34, .75);
+  transform: translateY(-3px);
+}
+
+.more-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #000;
+}
+
+.more-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.more-media img.is-contain {
+  object-fit: contain;
+  padding: 6%;
+}
+
+.more-media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* links without a picture get a panel with the platform's name */
+.more-media.is-text {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 34, 34, .22), transparent 70%), #0b0e13;
+}
+
+.more-platform {
+  color: var(--moon);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  letter-spacing: -.02em;
+}
+
+.more-tag {
+  margin-bottom: 6px;
+  color: #ff5a5a;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.more-tag.is-external::after {
+  content: " \2197";
 }
 
 /* footer: sits at the very end of the scrolling home screen, not pinned to the screen */
