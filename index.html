@@ -53,11 +53,13 @@
       <section class="music" id="music" aria-labelledby="music-title">
         <div class="music-inner">
           <div class="music-head">
-            <div class="music-eyebrow">
-              <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="eyebrow-idle">Press play</span>
-              <span class="eyebrow-live">Now playing</span>
-            </div>
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+              <!-- turns the solid title into a clean outline (overlapping letter parts don't show inner lines) -->
+              <filter id="title-outline" x="-5%" y="-10%" width="110%" height="120%">
+                <feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="inner"/>
+                <feComposite in="SourceGraphic" in2="inner" operator="out"/>
+              </filter>
+            </svg>
             <h2 id="music-title">Music</h2>
             <p>Music created by those at Spargles, from both albums and solo tracks. <sub>(No AI was used to create the music or images related to spargles)</sub></p>
           </div>
