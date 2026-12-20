@@ -68,6 +68,7 @@
         </div>
       </section>
 
+      <div class="music-screen" id="music-screen">
       <section class="music" id="music" aria-labelledby="music-title">
         <div class="music-inner">
           <div class="music-head">
@@ -88,8 +89,19 @@
       <a href="mailto:contact@spargles.com">Contact</a>
     </footer>
       </div>
+      </div>
     </main>
   </div>
+
+  <dialog class="viewer" id="viewer" aria-label="Image viewer">
+    <button class="viewer-close" id="viewer-close" type="button" aria-label="Close image">Close</button>
+    <button class="viewer-nav prev" id="viewer-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <figure class="viewer-fig">
+      <img id="viewer-img" alt="" draggable="false">
+      <figcaption><strong id="viewer-title"></strong><span id="viewer-desc"></span></figcaption>
+    </figure>
+    <button class="viewer-nav next" id="viewer-next" type="button" aria-label="Next image">&#8250;</button>
+  </dialog>
 
   <dialog class="updates" id="updates" aria-labelledby="updates-title">
     <div class="updates-body">
@@ -249,6 +261,31 @@
       { kind: "soon" },
     ];
 
+    /* images open in a viewer on this page (use the arrows or arrow keys to flip through them; Esc or a click outside closes it) */
+    const images = media.filter((m) => m.kind === "image");
+    const viewer = document.getElementById("viewer"), viewerImg = document.getElementById("viewer-img");
+    const viewerTitle = document.getElementById("viewer-title"), viewerDesc = document.getElementById("viewer-desc");
+    const viewerPrev = document.getElementById("viewer-prev"), viewerNext = document.getElementById("viewer-next");
+    let viewerAt = 0;
+    const showImage = (n) => {
+      viewerAt = (n + images.length) % images.length;
+      const m = images[viewerAt];
+      viewerImg.src = m.src;
+      viewerImg.alt = m.alt || m.title;
+      viewerTitle.textContent = m.title;
+      viewerDesc.textContent = m.description || "";
+      viewerPrev.hidden = viewerNext.hidden = images.length < 2;
+    };
+    const openViewer = (n) => { showImage(n); if (!viewer.open) viewer.showModal(); };
+    viewerPrev.addEventListener("click", () => showImage(viewerAt - 1));
+    viewerNext.addEventListener("click", () => showImage(viewerAt + 1));
+    document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+    viewer.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") showImage(viewerAt - 1);
+      else if (e.key === "ArrowRight") showImage(viewerAt + 1);
+    });
+
     const moreGrid = document.getElementById("more-grid");
     media.forEach((m) => {
       const li = document.createElement("li");
@@ -259,6 +296,12 @@
         card.href = m.kind === "image" ? m.src : m.url;
         card.target = "_blank";
         card.rel = "noopener noreferrer";
+        /* a normal click opens the picture here; ctrl/cmd/shift-click still opens it in a new tab */
+        if (m.kind === "image") card.addEventListener("click", (e) => {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          openViewer(images.indexOf(m));
+        });
       }
 
       const frame = document.createElement("div");
@@ -360,15 +403,16 @@
     window.addEventListener("resize", applyMusicRows);
     applyMusicRows();
 
-    const home = document.getElementById("home"), musicEl = document.getElementById("music"), lowerEl = home.querySelector(".lower");
+    const home = document.getElementById("home"), moreEl = document.getElementById("more"), musicScreen = document.getElementById("music-screen");
     document.getElementById("home-link").addEventListener("click", (e) => {
       e.preventDefault();
       home.scrollTo({ top: 0, behavior: "smooth" });
     });
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    /* Snapping between the two screens: scrolling down from the logo screen snaps to the top of the lower part (More Spargles, then the music),
-       you can scroll freely inside it, and scrolling up past its top snaps back to the logo screen. */
+    /* Snapping between three screens: the logo, More Spargles and the music (each fills the screen).
+       Scrolling down from one snaps to the top of the next, scrolling up snaps back to the one above,
+       and a screen taller than the window (like the music with lots of rows) scrolls freely until its end. */
     let snapping = false, snapTimer = 0, settleTimer = 0, held = false, lastY = 0, dir = 0;
     const scrollHome = (top) => {
       snapping = true;
@@ -376,19 +420,29 @@
       home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
       snapTimer = setTimeout(() => { snapping = false; }, reduceMotion.matches ? 60 : 900);
     };
+    /* each screen's top, and "free": the furthest you can scroll while that screen still fills the window */
+    const screens = () => {
+      const vh = home.clientHeight, max = home.scrollHeight - vh;
+      const tops = [0, moreEl.offsetTop, musicScreen.offsetTop];
+      return tops.map((top, i) => {
+        const bottom = i < tops.length - 1 ? tops[i + 1] : home.scrollHeight;
+        return { top, free: Math.min(max, Math.max(top, bottom - vh)) };
+      });
+    };
+    const screenAt = (list, y) => list.reduce((k, sc, i) => (y >= sc.top - 2 ? i : k), 0);
     /* mouse wheel and trackpad: snap right away */
     home.addEventListener("wheel", (e) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
       if (snapping) { e.preventDefault(); return; }
-      const y = home.scrollTop, m = lowerEl.offsetTop;
-      if (e.deltaY > 0 && y < m - 2) { e.preventDefault(); scrollHome(m); }
-      else if (e.deltaY < 0 && y > 2 && y <= m + 2) { e.preventDefault(); scrollHome(0); }
+      const list = screens(), y = home.scrollTop, k = screenAt(list, y), sc = list[k];
+      if (e.deltaY > 0 && k < list.length - 1 && y >= sc.free - 2) { e.preventDefault(); scrollHome(list[k + 1].top); }
+      else if (e.deltaY < 0 && k > 0 && y <= sc.top + 2) { e.preventDefault(); scrollHome(list[k - 1].free); }
     }, { passive: false });
-    /* touch, keyboard and scrollbar: when scrolling stops between the two screens, snap in the direction it was going */
+    /* touch, keyboard and scrollbar: when scrolling stops between two screens, snap in the direction it was going */
     const settle = () => {
       if (held || snapping) return;
-      const y = home.scrollTop, m = lowerEl.offsetTop;
-      if (y > 2 && y < m - 2) scrollHome(dir > 0 ? m : 0);
+      const list = screens(), y = home.scrollTop, k = screenAt(list, y), sc = list[k];
+      if (k < list.length - 1 && y > sc.free + 2) scrollHome(dir > 0 ? list[k + 1].top : sc.free);
     };
     const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); };
     home.addEventListener("scroll", () => {
@@ -402,10 +456,10 @@
     window.addEventListener("mouseup", () => { if (held) { held = false; settleSoon(); } });
     document.querySelectorAll(".to-lower").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
-      scrollHome(lowerEl.offsetTop);
+      scrollHome(moreEl.offsetTop);
     }));
-    if (location.hash === "#music") home.scrollTo({ top: musicEl.offsetTop });
-    if (location.hash === "#more") home.scrollTo({ top: lowerEl.offsetTop });
+    if (location.hash === "#music") home.scrollTo({ top: musicScreen.offsetTop });
+    if (location.hash === "#more") home.scrollTo({ top: moreEl.offsetTop });
 
     /* ---------- Updates log (the "Updates" button in the top right) ----------
        The entries come from Dependencies/js/updates.js. The button works even if that file is missing. */
