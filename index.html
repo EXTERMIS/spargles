@@ -46,24 +46,38 @@
         <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
           <img src="Assets/images/Mascot-Glow.png" width="1381" height="958" alt="" draggable="false">
         </button>
-        <a class="scroll-cue to-music" href="#music">Music</a>
+        <a class="scroll-cue to-lower" href="#more">More Spargles</a>
       </div>
 
       <div class="lower">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <!-- turns the solid title into a clean outline (overlapping letter parts don't show inner lines) -->
+          <filter id="title-outline" x="-5%" y="-10%" width="110%" height="120%">
+            <feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="inner"/>
+            <feComposite in="SourceGraphic" in2="inner" operator="out"/>
+          </filter>
+        </svg>
+
+      <section class="more" id="more" aria-labelledby="more-title">
+        <div class="music-inner">
+          <div class="music-head">
+            <h2 id="more-title">More Spargles</h2>
+            <p>Posts, videos and pictures from around Spargles.</p>
+          </div>
+          <ul class="more-grid" id="more-grid"></ul>
+        </div>
+      </section>
+
       <section class="music" id="music" aria-labelledby="music-title">
         <div class="music-inner">
           <div class="music-head">
-            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-              <!-- turns the solid title into a clean outline (overlapping letter parts don't show inner lines) -->
-              <filter id="title-outline" x="-5%" y="-10%" width="110%" height="120%">
-                <feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="inner"/>
-                <feComposite in="SourceGraphic" in2="inner" operator="out"/>
-              </filter>
-            </svg>
             <h2 id="music-title">Music</h2>
             <p>Music created by those at Spargles, from both albums and solo tracks. <sub>(No AI was used to create the music or images related to spargles)</sub></p>
           </div>
           <ul class="song-grid" id="song-grid"></ul>
+          <div class="music-more">
+            <button class="more-btn" id="music-more" type="button" aria-expanded="false" aria-controls="song-grid" hidden><span id="music-more-label">Show more</span></button>
+          </div>
         </div>
       </section>
 
@@ -220,15 +234,141 @@
       grid.append(li);
     });
 
-    const home = document.getElementById("home"), musicEl = document.getElementById("music");
+    /* ---------- More Spargles (the section above the music) ----------
+       Add an entry to this list to add a card. kind:
+         "link"    a social media post, channel or any page: { kind, platform, title, description, url, image? }
+         "image"   a picture; clicking it opens the full size: { kind, title, description, src, alt?, fit? ("contain" shows the whole picture) }
+         "youtube" a video that loads when played: { kind, id (the part after v= in the link), title, description }
+         "soon"    a "Coming Soon" placeholder: { kind: "soon" }                                                    */
+    const media = [
+      { kind: "link", platform: "YouTube", title: "Mr. Moneybags", description: "Videos from Mr. Moneybags, who creates and updates Spargles.", url: "https://www.youtube.com/@TheMrMoneyBags" },
+      { kind: "link", platform: "YouTube", title: "Bobto BEAT Interactive", description: "Content from our partner, Bobto BEAT Interactive.", url: "https://www.youtube.com/@BobToBEAT" },
+      { kind: "image", title: "The Crimson Skull", description: "Cover art for the album 'The Crimson Skull'.", src: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", fit: "contain" },
+      { kind: "image", title: "Meet the mascot", description: "The Spargles mascot.", src: "Assets/images/Mascot-Glow.png", fit: "contain" },
+      { kind: "soon" },
+      { kind: "soon" },
+    ];
+
+    const moreGrid = document.getElementById("more-grid");
+    media.forEach((m) => {
+      const li = document.createElement("li");
+      const isLink = m.kind === "link" || m.kind === "image";
+      const card = document.createElement(isLink ? "a" : "div");
+      card.className = "more-card";
+      if (isLink) {
+        card.href = m.kind === "image" ? m.src : m.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+      }
+
+      const frame = document.createElement("div");
+      frame.className = "more-media";
+      const picture = (src, alt, contain) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = alt;
+        img.loading = "lazy";
+        img.draggable = false;
+        if (contain) img.className = "is-contain";
+        return img;
+      };
+
+      let tagText = "";
+      if (m.kind === "image") {
+        frame.append(picture(m.src, m.alt || m.title, m.fit === "contain"));
+        tagText = "Image";
+      } else if (m.kind === "link") {
+        if (m.image) frame.append(picture(m.image, "", m.fit === "contain"));
+        else {
+          frame.classList.add("is-text");
+          const name = document.createElement("span");
+          name.className = "more-platform";
+          name.textContent = m.platform;
+          frame.append(name);
+        }
+        tagText = m.platform;
+      } else if (m.kind === "youtube") {
+        frame.append(picture(m.image || "https://i.ytimg.com/vi/" + m.id + "/hqdefault.jpg", "", false));
+        const play = document.createElement("button");
+        play.type = "button";
+        play.className = "song-toggle";
+        play.setAttribute("aria-label", "Play " + m.title);
+        const icon = document.createElement("span");
+        icon.className = "song-icon";
+        icon.setAttribute("aria-hidden", "true");
+        play.append(icon);
+        play.addEventListener("click", () => {
+          const iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(m.id) + "?autoplay=1&rel=0";
+          iframe.title = m.title;
+          iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          iframe.allowFullscreen = true;
+          frame.replaceChildren(iframe);
+        });
+        frame.append(play);
+        tagText = "Video";
+      } else {
+        const soon = document.createElement("span");
+        soon.className = "song-soon";
+        soon.textContent = "Coming soon";
+        frame.append(soon);
+      }
+
+      const info = document.createElement("div");
+      info.className = "song-info";
+      if (tagText) {
+        const tag = document.createElement("div");
+        tag.className = "more-tag" + (isLink && m.kind === "link" ? " is-external" : "");
+        tag.textContent = tagText;
+        info.append(tag);
+      }
+      const h3 = document.createElement("h3");
+      h3.textContent = m.kind === "soon" ? "Coming Soon" : m.title;
+      const p = document.createElement("p");
+      p.textContent = m.kind === "soon" ? "More posts, videos and images are on the way." : m.description;
+      info.append(h3, p);
+
+      card.append(frame, info);
+      li.append(card);
+      moreGrid.append(li);
+    });
+
+    /* ---------- Music: only the first two rows show until "Show more" is pressed ---------- */
+    const musicRows = 2;
+    const songItems = Array.from(grid.children);
+    const moreBtn = document.getElementById("music-more"), moreLabel = document.getElementById("music-more-label");
+    let musicOpen = false;
+    const applyMusicRows = () => {
+      /* the grid has 4, 2 or 1 columns depending on the screen, so count them instead of assuming */
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+      const limit = cols * musicRows;
+      const needsButton = songItems.length > limit;
+      songItems.forEach((li, i) => {
+        const hide = needsButton && !musicOpen && i >= limit;
+        li.hidden = hide;
+        if (hide) { const v = li.querySelector("video"); if (v && !v.paused) v.pause(); }
+      });
+      moreBtn.hidden = !needsButton;
+      moreBtn.setAttribute("aria-expanded", String(musicOpen));
+      moreLabel.textContent = musicOpen ? "Show less" : "Show more";
+    };
+    moreBtn.addEventListener("click", () => {
+      musicOpen = !musicOpen;
+      applyMusicRows();
+      if (!musicOpen) moreBtn.scrollIntoView({ block: "nearest" });
+    });
+    window.addEventListener("resize", applyMusicRows);
+    applyMusicRows();
+
+    const home = document.getElementById("home"), musicEl = document.getElementById("music"), lowerEl = home.querySelector(".lower");
     document.getElementById("home-link").addEventListener("click", (e) => {
       e.preventDefault();
       home.scrollTo({ top: 0, behavior: "smooth" });
     });
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    /* Snapping between the two screens: scrolling down from the logo screen snaps to the top of the music section,
-       you can scroll freely inside the music section, and scrolling up past its top snaps back to the logo screen. */
+    /* Snapping between the two screens: scrolling down from the logo screen snaps to the top of the lower part (More Spargles, then the music),
+       you can scroll freely inside it, and scrolling up past its top snaps back to the logo screen. */
     let snapping = false, snapTimer = 0, settleTimer = 0, held = false, lastY = 0, dir = 0;
     const scrollHome = (top) => {
       snapping = true;
@@ -240,14 +380,14 @@
     home.addEventListener("wheel", (e) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
       if (snapping) { e.preventDefault(); return; }
-      const y = home.scrollTop, m = musicEl.offsetTop;
+      const y = home.scrollTop, m = lowerEl.offsetTop;
       if (e.deltaY > 0 && y < m - 2) { e.preventDefault(); scrollHome(m); }
       else if (e.deltaY < 0 && y > 2 && y <= m + 2) { e.preventDefault(); scrollHome(0); }
     }, { passive: false });
     /* touch, keyboard and scrollbar: when scrolling stops between the two screens, snap in the direction it was going */
     const settle = () => {
       if (held || snapping) return;
-      const y = home.scrollTop, m = musicEl.offsetTop;
+      const y = home.scrollTop, m = lowerEl.offsetTop;
       if (y > 2 && y < m - 2) scrollHome(dir > 0 ? m : 0);
     };
     const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); };
@@ -260,11 +400,12 @@
     ["touchstart", "mousedown"].forEach((t) => home.addEventListener(t, () => { held = true; }, { passive: true }));
     ["touchend", "touchcancel"].forEach((t) => home.addEventListener(t, () => { held = false; settleSoon(); }, { passive: true }));
     window.addEventListener("mouseup", () => { if (held) { held = false; settleSoon(); } });
-    document.querySelectorAll(".to-music").forEach((a) => a.addEventListener("click", (e) => {
+    document.querySelectorAll(".to-lower").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
-      scrollHome(musicEl.offsetTop);
+      scrollHome(lowerEl.offsetTop);
     }));
     if (location.hash === "#music") home.scrollTo({ top: musicEl.offsetTop });
+    if (location.hash === "#more") home.scrollTo({ top: lowerEl.offsetTop });
 
     /* ---------- Updates log (the "Updates" button in the top right) ----------
        The entries come from Dependencies/js/updates.js. The button works even if that file is missing. */
