@@ -418,9 +418,10 @@
       home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
       snapTimer = setTimeout(() => { snapping = false; }, reduceMotion.matches ? 60 : 900);
     };
+    /* Only two snap screens now: the logo, then More Spargles + Music together as one free-scrolling screen (no snapping between More Spargles and Music) */
     const screens = () => {
       const vh = home.clientHeight, max = home.scrollHeight - vh;
-      const tops = [0, moreEl.offsetTop, musicScreen.offsetTop];
+      const tops = [0, moreEl.offsetTop];
       return tops.map((top, i) => {
         const bottom = i < tops.length - 1 ? tops[i + 1] : home.scrollHeight;
         return { top, free: Math.min(max, Math.max(top, bottom - vh)) };
