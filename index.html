@@ -59,13 +59,7 @@
               <span class="eyebrow-live">Now playing</span>
             </div>
             <h2 id="music-title">Music</h2>
-            <div class="music-wave" aria-hidden="true"></div>
             <p>Music created by those at Spargles, from both albums and solo tracks. <sub>(No AI was used to create the music or images related to spargles)</sub></p>
-            <ul class="music-meta" aria-label="Catalog">
-              <li><b id="count-out">0</b> tracks out</li>
-              <li><b id="count-soon">0</b> coming soon</li>
-              <li>Albums &amp; solo tracks</li>
-            </ul>
           </div>
           <ul class="song-grid" id="song-grid"></ul>
         </div>
@@ -105,11 +99,6 @@
       { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
       { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
     ];
-
-    /* the counts in the music header come from the list above, so they stay right as songs are added */
-    const released = songs.filter((s) => s.src).length;
-    document.getElementById("count-out").textContent = released;
-    document.getElementById("count-soon").textContent = songs.length - released;
 
     const grid = document.getElementById("song-grid");
     const videos = [];
