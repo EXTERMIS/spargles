@@ -585,18 +585,184 @@ h1 {
   margin: 0 auto;
 }
 
-.music-head h2 {
+/* music header: eyebrow with a live equalizer, big title, drifting waveform, short intro and catalog pills.
+   Everything "wakes up" while any song is playing (the .music:has(...) rules). */
+.music-head {
+  position: relative;
+  isolation: isolate;
+}
+
+/* faint outlined watermark behind the title */
+.music-head::before {
+  content: "MUSIC";
+  content: "MUSIC" / "";
+  position: absolute;
+  top: -.28em;
+  right: 0;
+  z-index: -1;
+  font-weight: 700;
+  font-size: clamp(5rem, 15vw, 13rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(238, 241, 234, .07);
+  pointer-events: none;
+  user-select: none;
+}
+
+.music-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #ff5a5a;
+  font-size: .8rem;
   font-weight: 600;
-  font-size: clamp(2rem, 5.5vw, 3.4rem);
-  line-height: 1.1;
-  letter-spacing: -.02em;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.eyebrow-live {
+  display: none;
+}
+
+.music:has(.song-video.is-playing) .eyebrow-idle {
+  display: none;
+}
+
+.music:has(.song-video.is-playing) .eyebrow-live {
+  display: inline;
+}
+
+/* five little bars; they freeze at different heights when nothing plays and bounce while something does */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.eq i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #ff2222;
+  transform-origin: bottom;
+  animation: eq-bounce 1s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.eq i:nth-child(1) { animation-duration: .9s; animation-delay: -.2s; }
+.eq i:nth-child(2) { animation-duration: .7s; animation-delay: -.5s; }
+.eq i:nth-child(3) { animation-duration: 1.1s; animation-delay: -.1s; }
+.eq i:nth-child(4) { animation-duration: .8s; animation-delay: -.7s; }
+.eq i:nth-child(5) { animation-duration: 1s; animation-delay: -.4s; }
+
+.music:has(.song-video.is-playing) .eq i,
+.music:has(.song-video.is-playing) .music-wave {
+  animation-play-state: running;
+}
+
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(.25);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.music-head h2 {
+  display: block;
+  width: fit-content;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 8vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: -.035em;
+  background: linear-gradient(180deg, #ffffff 25%, #8e99a6 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* a strip of audio bars that fades out to the right and slowly drifts while music plays */
+.music-wave {
+  height: 34px;
+  margin: clamp(10px, 1.6vw, 18px) 0 clamp(12px, 2vw, 20px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='34' viewBox='0 0 240 34'%3E%3Crect x='1' y='9.5' width='3' height='15' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='7' y='6.5' width='3' height='21' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='13' y='4.0' width='3' height='26' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='19' y='1.5' width='3' height='31' rx='1.5' fill='%23ff2222' fill-opacity='.85'/%3E%3Crect x='25' y='2.5' width='3' height='29' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='31' y='2.0' width='3' height='30' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='37' y='9.5' width='3' height='15' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='43' y='8.0' width='3' height='18' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='49' y='6.5' width='3' height='21' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='55' y='8.5' width='3' height='17' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='61' y='6.0' width='3' height='22' rx='1.5' fill='%23ff2222' fill-opacity='.85'/%3E%3Crect x='67' y='11.0' width='3' height='12' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='73' y='9.0' width='3' height='16' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='79' y='11.0' width='3' height='12' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='85' y='10.0' width='3' height='14' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='91' y='9.5' width='3' height='15' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='97' y='13.0' width='3' height='8' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='103' y='12.0' width='3' height='10' rx='1.5' fill='%23ff2222' fill-opacity='.85'/%3E%3Crect x='109' y='11.0' width='3' height='12' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='115' y='5.0' width='3' height='24' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='121' y='5.0' width='3' height='24' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='127' y='8.0' width='3' height='18' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='133' y='3.5' width='3' height='27' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='139' y='8.5' width='3' height='17' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='145' y='6.5' width='3' height='21' rx='1.5' fill='%23ff2222' fill-opacity='.85'/%3E%3Crect x='151' y='12.0' width='3' height='10' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='157' y='12.5' width='3' height='9' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='163' y='4.5' width='3' height='25' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='169' y='7.0' width='3' height='20' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='175' y='6.0' width='3' height='22' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='181' y='0.5' width='3' height='33' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='187' y='2.0' width='3' height='30' rx='1.5' fill='%23ff2222' fill-opacity='.85'/%3E%3Crect x='193' y='7.5' width='3' height='19' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='199' y='5.0' width='3' height='24' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='205' y='10.0' width='3' height='14' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='211' y='7.0' width='3' height='20' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='217' y='9.0' width='3' height='16' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='223' y='3.5' width='3' height='27' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3Crect x='229' y='5.5' width='3' height='23' rx='1.5' fill='%23ff2222' fill-opacity='.85'/%3E%3Crect x='235' y='4.5' width='3' height='25' rx='1.5' fill='%23eef1ea' fill-opacity='.30'/%3E%3C/svg%3E") repeat-x left center / 240px 34px;
+  opacity: .55;
+  -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent);
+  mask-image: linear-gradient(90deg, #000 35%, transparent);
+  animation: wave-drift 16s linear infinite;
+  animation-play-state: paused;
+  transition: opacity .6s;
+}
+
+.music:has(.song-video.is-playing) .music-wave {
+  opacity: 1;
+}
+
+@keyframes wave-drift {
+  to {
+    background-position-x: -240px;
+  }
 }
 
 .music-head p {
-  margin-top: 10px;
+  margin-top: 0;
   max-width: 56ch;
   color: #c3cbd0;
   font-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+
+.music-head sub {
+  display: block;
+  margin-top: 6px;
+  vertical-align: baseline;
+  color: var(--mute);
+  font-size: .8rem;
+}
+
+.music-meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.music-meta li {
+  padding: 5px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(7, 9, 13, .6);
+  color: var(--mute);
+  font-size: .85rem;
+}
+
+.music-meta b {
+  color: var(--moon);
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .music-head::before {
+    display: none;
+  }
+
+  .music-wave {
+    height: 26px;
+    background-size: 180px 26px;
+  }
+
+  @keyframes wave-drift {
+    to {
+      background-position-x: -180px;
+    }
+  }
 }
 
 .song-grid {
@@ -848,7 +1014,9 @@ h1 {
   .logo-hint,
   .logo-hint::before,
   .scroll-cue,
-  .scroll-cue::after {
+  .scroll-cue::after,
+  .eq i,
+  .music-wave {
     animation: none;
   }
 
