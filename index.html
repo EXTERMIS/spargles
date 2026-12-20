@@ -249,13 +249,13 @@
 
     /* ---------- More Spargles (the section above the music) ----------
        Add an entry to this list to add a card. kind:
-         "link"    a social media post, channel or any page (these show in the small row under the heading): { kind, platform, title, description, url, image? }
+         "link"    a social media post, channel or any page (these show as wide horizontal cards in the row under the heading): { kind, platform, title, description, url, image? (a picture for the card, e.g. "Assets/images/Links/my-channel.png"; until that file exists the card just shows the platform name), fit? ("contain" shows the whole picture) }
          "image"   a picture; clicking it opens the full size: { kind, title, description, src, alt?, fit? ("contain" shows the whole picture) }
          "youtube" a video that loads when played: { kind, id (the part after v= in the link), title, description }
          "soon"    a "Coming Soon" placeholder: { kind: "soon" }                                                    */
     const media = [
-      { kind: "link", platform: "YouTube", title: "Mr. Moneybags", description: "Videos from Mr. Moneybags, who creates and updates Spargles.", url: "https://www.youtube.com/@TheMrMoneyBags" },
-      { kind: "link", platform: "YouTube", title: "Bobto BEAT Interactive", description: "Content from our partner, Bobto BEAT Interactive.", url: "https://www.youtube.com/@BobToBEAT" },
+      { kind: "link", platform: "YouTube", title: "Mr. Moneybags", description: "Videos from Mr. Moneybags, who creates and updates Spargles.", url: "https://www.youtube.com/@TheMrMoneyBags", image: "Assets/images/Links/mr-moneybags.png" },
+      { kind: "link", platform: "YouTube", title: "Bobto BEAT Interactive", description: "Content from our partner, Bobto BEAT Interactive.", url: "https://www.youtube.com/@BobToBEAT", image: "Assets/images/Links/bobto-beat.png" },
       { kind: "image", title: "The Crimson Skull", description: "Cover art for the album 'The Crimson Skull'.", src: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", fit: "contain" },
       { kind: "image", title: "Meet the mascot", description: "The Spargles mascot.", src: "Assets/images/Mascot-Glow.png", fit: "contain" },
       { kind: "soon" },
@@ -322,14 +322,20 @@
         frame.append(picture(m.src, m.alt || m.title, m.fit === "contain"));
         tagText = "Image";
       } else if (m.kind === "link") {
-        if (m.image) frame.append(picture(m.image, "", m.fit === "contain"));
-        else {
+        /* shows the platform's name on a plain panel (used when there is no picture, or the picture can't be found) */
+        const textPanel = () => {
           frame.classList.add("is-text");
           const name = document.createElement("span");
           name.className = "more-platform";
           name.textContent = m.platform;
-          frame.append(name);
-        }
+          frame.replaceChildren(name);
+        };
+        if (m.image) {
+          const img = picture(m.image, "", m.fit === "contain");
+          img.loading = "eager";
+          img.addEventListener("error", textPanel);
+          frame.append(img);
+        } else textPanel();
         tagText = m.platform;
       } else if (m.kind === "youtube") {
         frame.append(picture(m.image || "https://i.ytimg.com/vi/" + m.id + "/hqdefault.jpg", "", false));
