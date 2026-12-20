@@ -253,8 +253,9 @@
     const media = [
       { kind: "link", platform: "YouTube", title: "Mr. Moneybags", description: "Videos from Mr. Moneybags, who creates and updates Spargles.", url: "https://www.youtube.com/@TheMrMoneyBags", image: "Assets/images/MrMb.png" },
       { kind: "link", platform: "YouTube", title: "Bobto BEAT Interactive", description: "Content from our partner, Bobto BEAT Interactive.", url: "https://www.youtube.com/@BobToBEAT", image: "Assets/images/bob.jpg" },
+      { kind: "image", title: "Our Mascot", description: "Our main mascot currently used for Spargles!.", src: "Assets/images/Mascot-Glow.png", fit: "contain" },
       { kind: "image", title: "The Crimson Skull", description: "Cover art for the album 'The Crimson Skull'.", src: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", fit: "contain" },
-      { kind: "image", title: "Meet the mascot", description: "The Spargles mascot.", src: "Assets/images/Mascot-Glow.png", fit: "contain" },
+      { kind: "image", title: "What is Unseen", description: "Cover art for the album 'What is Unseen'.", src: "Assets/images/Album Covers/(A) What is Unseen.png", fit: "contain" },
       { kind: "soon" },
       { kind: "soon" },
     ];
@@ -418,7 +419,6 @@
       home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
       snapTimer = setTimeout(() => { snapping = false; }, reduceMotion.matches ? 60 : 900);
     };
-    /* Only two snap screens now: the logo, then More Spargles + Music together as one free-scrolling screen (no snapping between More Spargles and Music) */
     const screens = () => {
       const vh = home.clientHeight, max = home.scrollHeight - vh;
       const tops = [0, moreEl.offsetTop];
