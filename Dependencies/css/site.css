@@ -924,6 +924,45 @@ a.more-card:focus-visible {
   border: 0;
 }
 
+/* the row of link cards (YouTube channels and other pages) right under the More Spargles heading:
+   each card is 2/3 as wide as the picture cards in the grid below it */
+.more-links {
+  --gap: clamp(16px, 2.2vw, 36px);
+  --cols: 4;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin-top: clamp(22px, 4svh, 44px);
+}
+
+.more-links > li {
+  display: flex;
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 2 / 3);
+}
+
+.more-links[hidden],
+.more-grid[hidden] {
+  display: none;
+}
+
+.more-links + .more-grid {
+  margin-top: clamp(16px, 2.2vw, 36px);
+}
+
+@media (max-width: 1000px) {
+  .more-links {
+    --cols: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .more-links {
+    --cols: 1;
+  }
+}
+
 /* links without a picture get a panel with the platform's name */
 .more-media.is-text {
   display: grid;
