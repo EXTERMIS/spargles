@@ -64,6 +64,7 @@
             <h2 id="more-title">More Spargles</h2>
             <p>Posts, videos and pictures from around Spargles.</p>
           </div>
+          <ul class="more-links" id="more-links"></ul>
           <ul class="more-grid" id="more-grid"></ul>
         </div>
       </section>
@@ -122,10 +123,6 @@
       { src: "Assets/videos/The Skinwalker.mp4", poster: "Assets/images/Album Covers/(A) What is Unseen.png", title: "The Skinwalker", description: "A song from the album 'What is unseen', created by Mr. Moneybags." },
       { src: "Assets/videos/3 - Obtaining the Skull.mp4", poster: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", title: "Obtaining the Skull", description: "A song from the album 'The Crimson Skull', created by Mr. Moneybags." },
       { src: "Assets/videos/END.mp4", poster: "Assets/images/Album Covers/DREAMSCAPE.png", title: "END", description: "An solo experimental track created by Mr. Moneybags." },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
       { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
       { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
       { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
@@ -252,7 +249,7 @@
 
     /* ---------- More Spargles (the section above the music) ----------
        Add an entry to this list to add a card. kind:
-         "link"    a social media post, channel or any page: { kind, platform, title, description, url, image? }
+         "link"    a social media post, channel or any page (these show in the small row under the heading): { kind, platform, title, description, url, image? }
          "image"   a picture; clicking it opens the full size: { kind, title, description, src, alt?, fit? ("contain" shows the whole picture) }
          "youtube" a video that loads when played: { kind, id (the part after v= in the link), title, description }
          "soon"    a "Coming Soon" placeholder: { kind: "soon" }                                                    */
@@ -290,7 +287,7 @@
       else if (e.key === "ArrowRight") showImage(viewerAt + 1);
     });
 
-    const moreGrid = document.getElementById("more-grid");
+    const moreGrid = document.getElementById("more-grid"), moreLinks = document.getElementById("more-links");
     media.forEach((m) => {
       const li = document.createElement("li");
       const isLink = m.kind === "link" || m.kind === "image";
@@ -377,8 +374,11 @@
 
       card.append(frame, info);
       li.append(card);
-      moreGrid.append(li);
+      /* links (YouTube channels, social pages) go in the smaller row right under the heading; everything else goes in the grid below */
+      (m.kind === "link" ? moreLinks : moreGrid).append(li);
     });
+    moreLinks.hidden = !moreLinks.children.length;
+    moreGrid.hidden = !moreGrid.children.length;
 
     /* ---------- Music: only the first two rows show until "Show more" is pressed ---------- */
     const musicRows = 2;
