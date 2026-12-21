@@ -124,21 +124,21 @@ h1 {
   font-size: 1.05rem;
 }
 
-/* ---- program showcases ---- */
-.program {
-  --c: var(--eden);
+/* ---- program grid: up to 4 per row, then wraps ---- */
+.grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 4vw, 48px);
-  padding: clamp(16px, 2.5vw, 28px);
-  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
-  border-radius: 18px;
-  background: linear-gradient(115deg, color-mix(in srgb, var(--c) 11%, #0b0e14), #0b0e14 60%);
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 20px;
 }
 
-.program + .program {
-  margin-top: 28px;
+.program {
+  --c: var(--eden);
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-radius: 14px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 11%, #0b0e14), #0b0e14 60%);
 }
 
 .spargl {
@@ -148,7 +148,7 @@ h1 {
 .shot {
   display: block;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, .14);
   aspect-ratio: 16 / 10;
 }
@@ -166,19 +166,16 @@ h1 {
   transform: scale(1.03);
 }
 
-/* EDEN sits mirrored so the page zigzags */
-.eden .shot {
-  order: 2;
-}
-
-.eden {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  background: linear-gradient(245deg, color-mix(in srgb, var(--c) 11%, #0b0e14), #0b0e14 60%);
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 4px 4px;
 }
 
 h2 {
   font-family: "Orbitron", sans-serif;
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-size: 1.7rem;
   line-height: 1;
   color: var(--c);
 }
@@ -220,10 +217,11 @@ h2 {
 
 .row {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 24px;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
 }
 
 a.btn,
@@ -243,16 +241,6 @@ a.btn:hover {
 .meta {
   color: var(--mute);
   font-size: .92rem;
-}
-
-@media (max-width: 800px) {
-  .program {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .eden .shot {
-    order: 0;
-  }
 }
 
 /* ---- navbar on small screens ---- */
