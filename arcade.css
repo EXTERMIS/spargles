@@ -1734,23 +1734,31 @@ body.rainbow-disabled .bottom-bar-title {
   .site-tabs nav a { font-size: .8rem; }
 }
 
-/* Footer: copied from the Spargles Terms page */
-.site-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin-top: 32px;
-  padding: 14px 16px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #9aa5b1;
-  font: 0.88rem "Instrument Sans", system-ui, sans-serif;
-  font-size: 14px;
-  text-align: center;
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 18px;
+    flex-wrap: wrap;
+    padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--mute);
+    text-align: center;
 }
-.site-footer a { color: rgb(255, 34, 34); text-decoration: none; }
-.site-footer a:hover { color: #eef1ea; }
+
+.footer a,
+.footer span {
+    color: var(--mute);
+    font-size: 0.88rem;
+}
+
+.footer a {
+    color: rgb(255, 34, 34);
+}
+
+.footer a:hover {
+    color: var(--moon);
+}
 
 /* Tabs centered in the header: equal side columns keep them in the middle */
 @media (min-width: 901px) {
