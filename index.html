@@ -21,28 +21,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Jersey+10&display=swap">
   <link rel="stylesheet" href="Dependencies/css/site.css">
-  <style>
-    /* More Spargles fits one screen on desktop: the card pictures are sized from the window height (svh) so the
-       heading, the link row and one full row of cards are all visible when the page snaps down to it.
-       Raise or lower the svh numbers to make the pictures bigger or smaller. */
-    @media (min-width: 1001px) {
-      .more {
-        padding-top: clamp(56px, 7svh, 80px);
-        padding-bottom: clamp(16px, 3svh, 40px);
-      }
-      .more .music-head h2 { font-size: clamp(2.6rem, 8svh, 5rem); }
-      .more-links, .more-links + .more-grid { margin-top: clamp(12px, 2.4svh, 28px); }
-      .more-links .more-media {
-        width: auto;
-        height: clamp(90px, 18svh, 240px);
-        aspect-ratio: 16 / 10;
-      }
-      .more-grid .more-media {
-        height: clamp(90px, 19svh, 260px);
-        aspect-ratio: auto;
-      }
-    }
-  </style>
 </head>
 <body>
   <script src="https://app.embed.im/snow.js" defer></script>

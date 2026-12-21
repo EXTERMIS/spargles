@@ -1195,3 +1195,21 @@ a.more-card:focus-visible {
   }
 
 }
+
+@media (min-width: 1001px) {
+      .more {
+        padding-top: clamp(56px, 7svh, 80px);
+        padding-bottom: clamp(16px, 3svh, 40px);
+      }
+      .more .music-head h2 { font-size: clamp(2.6rem, 8svh, 5rem); }
+      .more-links, .more-links + .more-grid { margin-top: clamp(12px, 2.4svh, 28px); }
+      .more-links .more-media {
+        width: auto;
+        height: clamp(90px, 18svh, 240px);
+        aspect-ratio: 16 / 10;
+      }
+      .more-grid .more-media {
+        height: clamp(90px, 19svh, 260px);
+        aspect-ratio: auto;
+      }
+    }
