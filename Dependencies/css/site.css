@@ -103,6 +103,259 @@ img::selection {
   border-radius: 6px 6px 0 0;
 }
 
+/* account button (top left) and its sign in / sign up dialog */
+.account-btn {
+  position: absolute;
+  left: 16px;
+  top: max(14px, env(safe-area-inset-top));
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(7, 9, 13, .55);
+  color: var(--mute);
+  cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s;
+}
+
+.account-btn:hover {
+  color: var(--moon);
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(238, 241, 234, .3);
+}
+
+/* signed in: the icon becomes the first letter of their name, with a red ring */
+.account-btn.is-signed-in {
+  color: var(--moon);
+  border-color: rgba(255, 34, 34, .8);
+  background: rgba(255, 34, 34, .16);
+}
+
+.account-btn.is-signed-in .account-icon {
+  display: none;
+}
+
+.account-initial {
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.account {
+  width: min(420px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 13, .97);
+  color: var(--moon);
+  overflow: hidden;
+}
+
+.account::backdrop {
+  background: rgba(0, 0, 0, .6);
+  backdrop-filter: blur(3px);
+}
+
+.account-body {
+  max-height: 90svh;
+  overflow-y: auto;
+  padding: 22px 24px 26px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(238, 241, 234, .3) transparent;
+}
+
+.account-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.account-head h2 {
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.account-close {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+  transition: color .2s, background .2s;
+}
+
+.account-close:hover,
+.account-close:focus-visible {
+  color: var(--moon);
+  background: rgba(255, 255, 255, .08);
+}
+
+/* status line: red for errors, green for good news, grey for info */
+.account-msg {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .05);
+  color: #d5dbe0;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+
+.account-msg[data-kind="error"] {
+  border-color: rgba(255, 34, 34, .6);
+  background: rgba(255, 34, 34, .12);
+  color: #ffb3b3;
+}
+
+.account-msg[data-kind="ok"] {
+  border-color: rgba(80, 200, 120, .55);
+  background: rgba(80, 200, 120, .12);
+  color: #bdf0cd;
+}
+
+.account-form {
+  display: grid;
+  gap: 14px;
+}
+
+.account-form[hidden],
+.account-msg[hidden],
+.account-initial[hidden] {
+  display: none;
+}
+
+.account-field {
+  display: grid;
+  gap: 6px;
+  color: #c3cbd0;
+  font-size: .92rem;
+}
+
+.account-opt,
+.account-hint {
+  color: var(--mute);
+  font-size: .82rem;
+}
+
+.account-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .05);
+  color: var(--moon);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.account-field input:focus {
+  outline: 2px solid rgba(255, 34, 34, .85);
+  outline-offset: 1px;
+}
+
+.account-primary,
+.account-secondary {
+  padding: 11px 16px;
+  border: 1px solid #ff2222;
+  border-radius: 6px;
+  background: #ff2222;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, opacity .2s;
+}
+
+.account-primary:hover,
+.account-primary:focus-visible {
+  background: #ff4a4a;
+  border-color: #ff4a4a;
+}
+
+.account-primary:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.account-secondary {
+  border-color: var(--line);
+  background: none;
+  color: var(--moon);
+  font-weight: 500;
+}
+
+.account-secondary:hover,
+.account-secondary:focus-visible {
+  background: rgba(255, 255, 255, .08);
+}
+
+.account-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.account-link {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.account-link:hover,
+.account-link:focus-visible {
+  color: var(--moon);
+}
+
+.account-text {
+  color: #c3cbd0;
+  line-height: 1.5;
+}
+
+.account-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 8px;
+}
+
+.account-avatar {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 34, 34, .8);
+  border-radius: 50%;
+  background: rgba(255, 34, 34, .16);
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.account-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.account-mail {
+  color: var(--mute);
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
 /* updates button (top right) and its log */
 .updates-btn {
   position: absolute;
@@ -243,11 +496,17 @@ img::selection {
   margin-top: 3px;
 }
 
-/* small screens: the button becomes just the bell, and the nav makes room for it */
+/* small screens: the updates button becomes just the bell, the account button shrinks, and the nav makes room for both */
 @media (max-width: 700px) {
   .top {
-    padding-left: 12px;
+    padding-left: 60px;
     padding-right: 60px;
+  }
+
+  .account-btn {
+    left: 12px;
+    width: 36px;
+    height: 36px;
   }
 
   .top nav a {
@@ -1168,7 +1427,12 @@ a.more-card:focus-visible {
 
 @media (max-width: 340px) {
   .top {
+    padding-left: 52px;
     padding-right: 52px;
+  }
+
+  .account-btn {
+    left: 8px;
   }
 
   .top nav a {
