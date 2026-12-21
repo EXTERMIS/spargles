@@ -19,7 +19,7 @@
 
   <canvas id="minimap" aria-label="Map showing your position"></canvas>
 
-  <button id="menu-btn" type="button" hidden>Menu</button>
+  <button id="menu-btn" type="button" hidden>Menu (u will die)</button>
 
   <div id="start-screen" class="overlay">
     <div class="death-card menu-card">
@@ -31,9 +31,12 @@
       <input id="name-input" type="text" maxlength="12" placeholder="Freedom" autocomplete="off" spellcheck="false">
       <p id="name-error" role="alert" hidden>Pick a different name.</p>
 
-      <button id="skins-btn" class="skins-btn" type="button">
-        <canvas id="skin-preview" aria-hidden="true"></canvas> Skins
-      </button>
+      <div class="menu-tools">
+        <button id="skins-btn" class="skins-btn" type="button">
+          <canvas id="skin-preview" aria-hidden="true"></canvas> Skins
+        </button>
+        <button id="settings-btn" class="skins-btn" type="button">Settings</button>
+      </div>
 
       <h2 id="mode-label">Game mode</h2>
       <div id="mode-list" class="choices" role="group" aria-labelledby="mode-label">
@@ -55,6 +58,15 @@
       <div id="skin-list" class="choices" role="group" aria-labelledby="skin-label"></div>
       <p id="skin-message" role="status"></p>
       <button id="skins-back-btn" class="skins-btn" type="button">Back</button>
+    </div>
+  </div>
+
+  <div id="settings-screen" class="overlay" hidden>
+    <div class="death-card menu-card">
+      <h1 id="settings-label">Settings</h1>
+      <label for="volume-input">Music volume <strong id="volume-value">50%</strong></label>
+      <input id="volume-input" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50%">
+      <button id="settings-back-btn" class="skins-btn" type="button">Back</button>
     </div>
   </div>
 

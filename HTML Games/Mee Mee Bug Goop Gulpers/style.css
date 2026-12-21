@@ -208,5 +208,23 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
 .death-card h1.game-title { font-family: 'TitleFont', 'PixelFont', monospace; font-size: clamp(36px, 11vw, 56px); line-height: 1.1; }
 
 .skins-btn[hidden], #notice[hidden] { display: none; }
+.menu-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+.menu-tools .skins-btn { margin-top: 0; }
+
+#volume-input {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; height: 28px; margin: 6px 0 0; padding: 0;
+  background: transparent; cursor: pointer;
+}
+#volume-input::-webkit-slider-runnable-track { height: 14px; background: #25222e; border: 4px solid #000; }
+#volume-input::-moz-range-track { height: 6px; background: #25222e; border: 4px solid #000; }
+#volume-input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 28px; margin-top: -11px;
+  background: #fdf300; border: 4px solid #000; border-radius: 0;
+}
+#volume-input::-moz-range-thumb { width: 12px; height: 20px; background: #fdf300; border: 4px solid #000; border-radius: 0; }
+#volume-input:focus-visible { outline: 3px solid #fdf300; outline-offset: 4px; }
+#volume-value { margin-left: 8px; }
 #notice { margin-top: 14px; }
 #timer:not([hidden]) ~ #menu-btn { top: 84px; }

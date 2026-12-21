@@ -13,8 +13,10 @@ Menu: set your name, pick a skin and a mode. Dying returns you to the menu.
 
 Names: swears and slurs are blocked (filter.js; add words to EXTRA_BLOCKED).
 Coins: 1 per 10 goop when a run ends, plus 100 / 50 / 25 for 1st / 2nd / 3rd.
-Skins: Yellow is free; colors cost 10, Classic 20, Nay Nay 25, Extreme and Music Box 35,
-Bee and 404 50, Corrupt Voyager 100 (SKINS in game.js).
+Skins: Yellow is free; colors cost 30, Classic 60, Nay Nay 75, Extreme and Music Box 105,
+Bee and 404 150, Corrupt Voyager 300 (SKINS in game.js).
+Music: assets/music/Coconut_Phase.mp3 loops in the background. Menu > Settings has a music volume slider
+(saved as settings.volume). Browsers only allow audio after the first click or key press.
 Banunu: appears rarely and is worth 50 goop.
 
 The intro (boot.js, boot.css, assets/boot/) comes from Roman Defense.

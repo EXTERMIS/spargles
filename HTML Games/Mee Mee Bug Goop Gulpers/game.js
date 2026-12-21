@@ -56,18 +56,18 @@ function loadImages(paths) {
 
 const SKINS = [
   { name: 'Yellow', price: 0 },
-  { name: 'Green', price: 10, art: 'green' },  { name: 'Blue', price: 10, art: 'blue' },
-  { name: 'Red', price: 10, art: 'red' },    { name: 'Pink', price: 10, art: 'pink' },
-  { name: 'Orange', price: 10, art: 'orange' }, { name: 'Purple', price: 10, art: 'purple' },
-  { name: 'Cyan', price: 10, art: 'cyan' },   { name: 'Lime', price: 10, art: 'lime' },
-  { name: 'Brown', price: 10, art: 'brown' },  { name: 'White', price: 10, art: 'white' },
-  { name: 'Classic', price: 20, art: 'classic' },
-  { name: 'Nay Nay', price: 25, art: 'naynay' },
-  { name: 'Extreme', price: 35, art: 'extreme' },
-  { name: 'Music Box', price: 35, art: 'musicbox' },
-  { name: 'Bee', price: 50, art: 'bee' },
-  { name: '404', price: 50, art: '404' },
-  { name: 'Corrupt Voyager', price: 100, art: 'voyager' },
+  { name: 'Green', price: 30, art: 'green' },  { name: 'Blue', price: 30, art: 'blue' },
+  { name: 'Red', price: 30, art: 'red' },    { name: 'Pink', price: 30, art: 'pink' },
+  { name: 'Orange', price: 30, art: 'orange' }, { name: 'Purple', price: 30, art: 'purple' },
+  { name: 'Cyan', price: 30, art: 'cyan' },   { name: 'Lime', price: 30, art: 'lime' },
+  { name: 'Brown', price: 30, art: 'brown' },  { name: 'White', price: 30, art: 'white' },
+  { name: 'Classic', price: 60, art: 'classic' },
+  { name: 'Nay Nay', price: 75, art: 'naynay' },
+  { name: 'Extreme', price: 105, art: 'extreme' },
+  { name: 'Music Box', price: 105, art: 'musicbox' },
+  { name: 'Bee', price: 150, art: 'bee' },
+  { name: '404', price: 150, art: '404' },
+  { name: 'Corrupt Voyager', price: 300, art: 'voyager' },
 ];
 const settings = { name: '', skin: 'Yellow', mode: 'timed3', coins: 0, owned: [] };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('goopSettings'))); } catch (e) {}
@@ -247,7 +247,7 @@ function botAi(s, bot) {
 }
 
 function randomSkin() {
-  const weight = (s) => 1 / (s.price || 5);
+  const weight = (s) => 1 / (s.price || 15);
   let roll = Math.random() * SKINS.reduce((sum, s) => sum + weight(s), 0);
   return (SKINS.find(s => (roll -= weight(s)) <= 0) || SKINS[0]).name;
 }
@@ -580,6 +580,7 @@ function showMenu() {
   if (net) return netQuitRound();
   if (state === 'playing') cashOut(player.goop);
   skinScreen.hidden = true;
+  settingsScreen.hidden = true;
   state = 'title';
   menuShownAt = performance.now();
   resultsScreen.hidden = menuBtn.hidden = true;
@@ -833,6 +834,7 @@ const skinList = document.getElementById('skin-list');
 const modeButtons = [...document.querySelectorAll('#mode-list button')];
 const menuBtn = document.getElementById('menu-btn');
 const skinScreen = document.getElementById('skin-screen');
+const settingsScreen = document.getElementById('settings-screen');
 const coinTotal = document.getElementById('coin-total');
 const coinEarned = document.getElementById('coin-earned');
 const roundCoins = document.getElementById('round-coins');
@@ -923,7 +925,7 @@ function buildSkins(images) {
 
 const booting = () => !!document.getElementById('boot');
 function pressStart() {
-  if (net || startBtn.disabled || state !== 'title' || !gameImages || booting() || !skinScreen.hidden || startScreen.hidden) return;
+  if (net || startBtn.disabled || state !== 'title' || !gameImages || booting() || !skinScreen.hidden || !settingsScreen.hidden || startScreen.hidden) return;
   if (!checkName()) return;
   if (performance.now() - menuShownAt < 500) return;
   nameInput.blur();
@@ -933,13 +935,48 @@ startBtn.addEventListener('click', pressStart);
 const openSkins = (open) => { buying = null; skinMessage(''); skinScreen.hidden = !open; startScreen.hidden = open; };
 document.getElementById('skins-btn').addEventListener('click', () => openSkins(true));
 document.getElementById('skins-back-btn').addEventListener('click', () => openSkins(false));
+const openSettings = (open) => { settingsScreen.hidden = !open; startScreen.hidden = open; };
+document.getElementById('settings-btn').addEventListener('click', () => openSettings(true));
+document.getElementById('settings-back-btn').addEventListener('click', () => openSettings(false));
+
+// Background music (loops forever). Volume is saved in settings.volume (0-100).
+const music = new Audio('assets/music/Coconut_Phase.mp3');
+music.loop = true;
+music.preload = 'auto';
+const volumeInput = document.getElementById('volume-input');
+const volumeValue = document.getElementById('volume-value');
+if (typeof settings.volume !== 'number' || !isFinite(settings.volume)) settings.volume = 50;
+settings.volume = Math.max(0, Math.min(100, Math.round(settings.volume)));
+
+function applyVolume() {
+  music.volume = (settings.volume / 100) ** 2;
+  volumeInput.value = settings.volume;
+  volumeValue.textContent = `${settings.volume}%`;
+  volumeInput.setAttribute('aria-valuetext', `${settings.volume}%`);
+}
+function startMusic() {
+  if (!music.paused || settings.volume === 0 || document.getElementById('boot')) return;
+  music.play().catch(() => {});
+}
+volumeInput.addEventListener('input', () => {
+  settings.volume = +volumeInput.value;
+  applyVolume();
+  saveSettings();
+  startMusic();
+});
+applyVolume();
+// Browsers block autoplay until the player interacts, so retry on the first click/key/tap.
+document.addEventListener('boot:complete', startMusic);
+for (const type of ['pointerdown', 'keydown']) window.addEventListener(type, startMusic);
+startMusic();
+
 showCoins();
 menuBtn.addEventListener('click', showMenu);
 document.getElementById('results-menu-btn').addEventListener('click', showMenu);
 window.addEventListener('keydown', e => {
   if (e.code === 'Escape') {
     if (net && state === 'title') return netQuitRound();
-    if (state !== 'title') showMenu(); else if (!skinScreen.hidden) openSkins(false);
+    if (state !== 'title') showMenu(); else if (!skinScreen.hidden) openSkins(false); else if (!settingsScreen.hidden) openSettings(false);
     return;
   }
   const free = e.target === document.body;
