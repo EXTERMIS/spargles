@@ -155,7 +155,6 @@ img::selection {
 
 .account::backdrop {
   background: rgba(0, 0, 0, .6);
-  backdrop-filter: blur(3px);
 }
 
 .account-body {
@@ -406,7 +405,6 @@ img::selection {
 
 .updates::backdrop {
   background: rgba(0, 0, 0, .6);
-  backdrop-filter: blur(3px);
 }
 
 .updates-body {
