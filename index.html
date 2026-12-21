@@ -643,7 +643,10 @@
       const instruct = document.getElementById('fullscreen-instruct');
 
       const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
-      if (isTouchDevice || ['supply-line', 'byleths'].includes(window._currentGameId)) {
+      // Local HTML games (anything not a Flowlab embed) go fullscreen directly
+      const currentGame = gameData[window._currentGameId];
+      const isLocalHtmlGame = !!(currentGame && currentGame.src && !/^https?:\/\//i.test(currentGame.src));
+      if (isTouchDevice || isLocalHtmlGame || ['supply-line', 'byleths'].includes(window._currentGameId)) {
         instruct.style.display = 'none';
         const modal = document.getElementById('game-modal');
         if (document.fullscreenElement) {
