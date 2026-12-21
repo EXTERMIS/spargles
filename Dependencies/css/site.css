@@ -380,27 +380,30 @@ a {
   letter-spacing: .16em;
 }
 
-.site-footer {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 18px;
-  flex-wrap: wrap;
-  text-align: center;
-  padding: 14px 16px max(14px, env(safe-area-inset-bottom));
-  background: rgba(0, 0, 0, 0.55);
-  color: var(--mute);
-  font-size: 0.88rem;
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 18px;
+    flex-wrap: wrap;
+    padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--mute);
+    text-align: center;
 }
 
-.site-footer a {
-  color: rgb(255, 34, 34);
-  text-decoration: none;
+.footer a,
+.footer span {
+    color: var(--mute);
+    font-size: 0.88rem;
 }
 
-.site-footer a:hover {
-  color: var(--moon);
+.footer a {
+    color: rgb(255, 34, 34);
+}
+
+.footer a:hover {
+    color: var(--moon);
 }
 
 @keyframes panel-in {
@@ -639,7 +642,7 @@ a {
     font-size: 1.2rem;
   }
 
-  .site-footer {
+  .footer {
     gap: 8px 18px;
     font-size: 0.88rem;
   }
