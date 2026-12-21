@@ -14,7 +14,13 @@
   "use strict";
 
   const SUPABASE_URL = "https://wzglbwbxbbwwqtulwmah.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_K81NtF6IW4zXX34tE9-5Hg_mAjZroqW";   /* the long "anon" / publishable key */
+  const SUPABASE_ANON_KEY = "sb_publishable_K81NtF6IW4zXX34tE9-5Hg_mAjZroqW";
+
+  /* Set to false to close sign-ups on the site: the "Create an account" option disappears and a short note shows instead.
+     People who already have accounts can still sign in, reset their password and so on.
+     To make this really airtight, also switch off "Allow new users to sign up" in Supabase
+     (Authentication > Sign In / Providers), because this setting only changes what the page shows. */
+  const SIGNUPS_OPEN = false;
 
   const $ = (id) => document.getElementById(id);
   const btn = $("account-btn"), initialEl = $("account-initial"), dlg = $("account");
@@ -39,6 +45,7 @@
   };
 
   const setView = (name, text, kind) => {
+    if (name === "signup" && !SIGNUPS_OPEN) name = "signin";
     current = name;
     Object.entries(views).forEach(([key, v]) => { v.el.hidden = key !== name; });
     titleEl.textContent = views[name].title;
@@ -122,6 +129,14 @@
     focusFirst();
   }));
 
+  if (!SIGNUPS_OPEN) {   /* sign-ups closed: no way to reach the sign-up form, and a note on the sign-in form */
+    dlg.querySelectorAll('[data-go="signup"]').forEach((b) => b.remove());
+    const note = document.createElement("p");
+    note.className = "account-hint";
+    note.textContent = "New accounts aren't open right now. If you already have an account, you can sign in as usual.";
+    views.signin.el.append(note);
+  }
+
   if (!configured || !libraryReady) return;   /* nothing else to wire up */
 
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -141,6 +156,7 @@
 
   $("acc-signup").addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!SIGNUPS_OPEN) return;
     busy(e.target, async () => {
       const username = $("up-name").value.trim();
       const { data, error } = await sb.auth.signUp({
