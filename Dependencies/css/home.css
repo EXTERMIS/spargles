@@ -57,8 +57,8 @@ a:hover {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
-  padding: 14px clamp(16px, 4vw, 56px);
-  padding-top: max(14px, env(safe-area-inset-top));
+  padding: 6px clamp(16px, 4vw, 56px);
+  padding-top: max(6px, env(safe-area-inset-top));
 }
 
 .brand {
@@ -67,7 +67,7 @@ a:hover {
 
 .brand img {
   display: block;
-  height: clamp(56px, 6.5vw, 92px);
+  height: clamp(40px, 4vw, 52px);
   width: auto;
 }
 
@@ -282,6 +282,20 @@ a.btn:hover {
   font-size: .92rem;
 }
 
+/* ---- coming soon cards ---- */
+.soon {
+  --c: var(--mute);
+  border-style: dashed;
+}
+
+.soon .shot {
+  display: grid;
+  place-items: center;
+  font: 700 3rem "Orbitron", sans-serif;
+  color: var(--mute);
+  border-style: dashed;
+}
+
 /* ---- navbar on small screens ---- */
 @media (max-width: 520px) {
   .top {
@@ -305,7 +319,7 @@ a.btn:hover {
 
 @media (max-height: 680px) {
   .brand img {
-    height: 48px;
+    height: 40px;
   }
 }
 
