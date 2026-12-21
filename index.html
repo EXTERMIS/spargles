@@ -25,6 +25,10 @@
 <body>
   <script src="https://app.embed.im/snow.js" defer></script>
   <header class="top">
+    <button class="account-btn" id="account-btn" type="button" aria-haspopup="dialog" aria-label="Account: sign in">
+      <svg class="account-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+      <span class="account-initial" id="account-initial" aria-hidden="true" hidden></span>
+    </button>
     <nav aria-label="Main">
       <a href="./" aria-current="page" id="home-link">Home</a>
       <a href="https://about.spargles.com">About</a>
@@ -109,6 +113,85 @@
     <button class="viewer-nav next" id="viewer-next" type="button" aria-label="Next image">&#8250;</button>
   </dialog>
 
+  <dialog class="account" id="account" aria-labelledby="account-title">
+    <div class="account-body">
+      <div class="account-head">
+        <h2 id="account-title">Sign in</h2>
+        <button class="account-close" id="account-close" type="button" aria-label="Close account">Close</button>
+      </div>
+      <p class="account-msg" id="account-msg" role="status" aria-live="polite" hidden></p>
+
+      <form class="account-form" id="acc-signin">
+        <label class="account-field">Email
+          <input id="in-email" type="email" autocomplete="email" required>
+        </label>
+        <label class="account-field">Password
+          <input id="in-password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="account-primary" type="submit">Sign in</button>
+        <div class="account-links">
+          <button class="account-link" type="button" data-go="reset">Forgot password?</button>
+          <button class="account-link" type="button" data-go="signup">Create an account</button>
+        </div>
+      </form>
+
+      <form class="account-form" id="acc-signup" hidden>
+        <label class="account-field">Username <span class="account-opt">(optional)</span>
+          <input id="up-name" type="text" autocomplete="nickname" maxlength="30">
+        </label>
+        <label class="account-field">Email
+          <input id="up-email" type="email" autocomplete="email" required>
+        </label>
+        <label class="account-field">Password
+          <input id="up-password" type="password" autocomplete="new-password" minlength="8" required>
+          <span class="account-hint">At least 8 characters.</span>
+        </label>
+        <button class="account-primary" type="submit">Create account</button>
+        <div class="account-links">
+          <button class="account-link" type="button" data-go="signin">I already have an account</button>
+        </div>
+      </form>
+
+      <form class="account-form" id="acc-reset" hidden>
+        <p class="account-text">Enter your email and we'll send you a link to choose a new password.</p>
+        <label class="account-field">Email
+          <input id="rs-email" type="email" autocomplete="email" required>
+        </label>
+        <button class="account-primary" type="submit">Send reset link</button>
+        <div class="account-links">
+          <button class="account-link" type="button" data-go="signin">Back to sign in</button>
+        </div>
+      </form>
+
+      <form class="account-form" id="acc-password" hidden>
+        <label class="account-field">New password
+          <input id="pw-new" type="password" autocomplete="new-password" minlength="8" required>
+          <span class="account-hint">At least 8 characters.</span>
+        </label>
+        <button class="account-primary" type="submit">Update password</button>
+        <div class="account-links">
+          <button class="account-link" id="acc-password-cancel" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <div class="account-form" id="acc-profile" hidden>
+        <div class="account-who">
+          <span class="account-avatar" id="acc-avatar" aria-hidden="true"></span>
+          <div>
+            <div class="account-name" id="acc-name"></div>
+            <div class="account-mail" id="acc-email"></div>
+          </div>
+        </div>
+        <button class="account-secondary" id="acc-change" type="button">Change password</button>
+        <button class="account-primary" id="acc-signout" type="button">Sign out</button>
+      </div>
+
+      <div class="account-form" id="acc-setup" hidden>
+        <p class="account-text" id="acc-setup-text"></p>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="updates" id="updates" aria-labelledby="updates-title">
     <div class="updates-body">
       <div class="updates-head">
@@ -118,6 +201,8 @@
       <ol class="updates-list" id="updates-list"></ol>
     </div>
   </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script src="Dependencies/js/account.js"></script>
   <script src="Dependencies/js/updates.js"></script>
   <script>
     if (location.hash === "#about") location.replace("https://history.spargles.com");
