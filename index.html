@@ -134,6 +134,7 @@
           <button class="account-link" type="button" data-go="reset">Forgot password?</button>
           <button class="account-link" type="button" data-go="signup">Create an account</button>
         </div>
+        <p class="account-hint">Learn how we handle your information in our <a href="privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
       </form>
 
       <form class="account-form" id="acc-signup" hidden>
@@ -151,6 +152,7 @@
         <div class="account-links">
           <button class="account-link" type="button" data-go="signin">I already have an account</button>
         </div>
+        <p class="account-hint">Learn how we handle your information in our <a href="privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
       </form>
 
       <form class="account-form" id="acc-reset" hidden>
@@ -298,7 +300,6 @@
         video.addEventListener("pause", () => { frame.classList.remove("is-loading"); setPlaying(false); });
         video.addEventListener("ended", () => {
           setPlaying(false);
-          /* load() resets the video, which brings the thumbnail (poster) back */
           video.load();
           fill.style.width = "0%";
           bar.setAttribute("aria-valuenow", "0");
@@ -510,7 +511,6 @@
       home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
       snapTimer = setTimeout(() => { snapping = false; }, reduceMotion.matches ? 60 : 900);
     };
-    /* Only two snap screens now: the logo, then More Spargles + Music together as one free-scrolling screen (no snapping between More Spargles and Music) */
     const screens = () => {
       const vh = home.clientHeight, max = home.scrollHeight - vh;
       const tops = [0, moreEl.offsetTop];
