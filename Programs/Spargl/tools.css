@@ -289,20 +289,30 @@ h1 span {
   line-height: 1.7;
 }
 
-.foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 18px clamp(16px, 4vw, 56px) max(18px, env(safe-area-inset-bottom));
-  background: rgba(0, 0, 0, .55);
-  color: var(--mute);
-  font-size: .9rem;
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 18px;
+    flex-wrap: wrap;
+    padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--mute);
+    text-align: center;
 }
 
-.foot a:hover {
-  color: var(--moon);
+.footer a,
+.footer span {
+    color: var(--mute);
+    font-size: 0.88rem;
+}
+
+.footer a {
+    color: rgb(255, 34, 34);
+}
+
+.footer a:hover {
+    color: var(--moon);
 }
 
 @media (max-width: 520px) {
@@ -322,6 +332,10 @@ h1 span {
   .top nav a {
     padding: 8px 6px;
     font-size: .95rem;
+  }
+
+  .footer {
+    flex-wrap: wrap;
   }
 }
 
