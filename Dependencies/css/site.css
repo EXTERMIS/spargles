@@ -17,6 +17,36 @@ html {
   scroll-behavior: smooth;
 }
 
+html::-webkit-scrollbar {
+  width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: rgba(7, 9, 13, .7);
+  border-left: 1px solid var(--line);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: rgba(238, 241, 234, .28);
+  border: 3px solid rgba(7, 9, 13, .7);
+  border-radius: 0;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 241, 234, .55);
+}
+
+html::-webkit-scrollbar-thumb:active {
+  background: #ff2222;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(238, 241, 234, .4) rgba(7, 9, 13, .7);
+  }
+}
+
 body {
   min-height: 100vh;
   display: flex;
