@@ -20,7 +20,15 @@
     <img alt="Popup Image" src="images/popup.png" onclick="closePopup()"/>
   </div>
   <div class="navbar">
-    <span class="navbar-title">BobTo Games Arcade - Spargles Games</span>
+    <span class="navbar-title">BobTo Games Arcade</span>
+    <div class="site-tabs">
+      <nav aria-label="Main">
+        <a href="https://spargles.com">Home</a>
+        <a href="https://about.spargles.com">About</a>
+        <a href="https://programs.spargles.com">Programs</a>
+        <a href="https://games.spargles.com" aria-current="page">Games</a>
+      </nav>
+    </div>
     <div class="navbar-right">
       <button class="news-toggle" id="news-toggle" type="button" aria-label="Open news"><img src="icons1/news.png" alt=""></button>
       <a class="social-toggle" href="https://www.youtube.com/@BobToBEAT/featured" target="_blank" rel="noopener noreferrer" aria-label="Visit BobToBEAT on YouTube"><img src="icons1/youtube.png" alt=""></a>
@@ -54,14 +62,6 @@
       </div>
     </div>
   </div>
-  <div class="site-tabs">
-    <nav aria-label="Main">
-      <a href="https://spargles.com">Home</a>
-      <a href="https://about.spargles.com">About</a>
-      <a href="https://programs.spargles.com">Programs</a>
-      <a href="https://games.spargles.com" aria-current="page">Games</a>
-    </nav>
-  </div>
   <div class="featured-banner-carousel">
     <button class="banner-nav-button" id="banner-prev" type="button" aria-label="Previous banner">
       <img src="icons1/left_arrow.png" alt="">
@@ -88,7 +88,8 @@
   <div class="slider-row">
     <div class="arcade-container slider" id="row1">
       <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Mee Mee Mini.png" alt="Mee Mee Bug Mini"><div class="game-title">Mee Mee Bug Mini</div><div class="game-desc">Mee Mee Bugs but mini.</div><button class="play-btn" onclick="showGame('bug-mini')">Play</button></div>
-      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Literally Just Byleths.png" alt="Literally Just Byleths on a Screen"><div class="game-title">Literally Just Byleths on a Screen</div><div class="game-desc">Fritter away your precious life.</div><button class="play-btn" onclick="showGame('byleths')">Play</button></div>
+      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Mee Mee Bug Goop Gulpers.png" alt="Mee Mee Bug Goop Gulpers"><div class="game-title">Mee Mee Bug Goop Gulpers</div><div class="game-desc">Gulp goop and grow.</div><button class="play-btn" onclick="showGame('goop-gulpers')">Play</button></div>
+      <div class="game-card"><span class="new-game-badge">New Stuff</span><img src="icons1/Literally Just Byleths.png" alt="Literally Just Byleths on a Screen"><div class="game-title">Literally Just Byleths on a Screen</div><div class="game-desc">Fritter away your precious life.</div><button class="play-btn" onclick="showGame('byleths')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Stuff</span><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
     </div>
@@ -100,6 +101,7 @@
       <div class="game-card"><img src="icons1/Mee Mee Bug Trials.png" alt="Mee Mee Bug Trials"><div class="game-title">Mee Mee Bug Trials</div><div class="game-desc">Bite sized Mee Mee Bug adventures!</div><button class="play-btn" onclick="showGame('bug-trials')">Play</button></div>
       <div class="game-card"><img src="icons1/Mee Mee Bug Rush.png" alt="Mee Mee Bug Rush"><div class="game-title">Mee Mee Bug Rush</div><div class="game-desc">Rush to collect with Freedom!</div><button class="play-btn" onclick="showGame('bug-rush')">Play</button></div>      
       <div class="game-card"><img src="icons1/Mee Mee Mini.png" alt="Mee Mee Bug Mini"><div class="game-title">Mee Mee Bug Mini</div><div class="game-desc"> Mee Mee Bugs but mini.</div><button class="play-btn" onclick="showGame('bug-mini')">Play</button></div>
+      <div class="game-card"><img src="icons1/Mee Mee Bug Goop Gulpers.png" alt="Mee Mee Bug Goop Gulpers"><div class="game-title">Mee Mee Bug Goop Gulpers</div><div class="game-desc">Gulp goop and grow.</div><button class="play-btn" onclick="showGame('goop-gulpers')">Play</button></div>      
       <div class="game-card"><img src="icons1/Runno Origins.png" alt="Runno Origins"><div class="game-title">Runno Origins</div><div class="game-desc">Revisit the origins of Runno!</div><button class="play-btn" onclick="showGame('runno-origins')">Play</button></div>
       <div class="game-card"><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
       <div class="game-card"><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>    
@@ -122,7 +124,6 @@
     <div class="arcade-container slider" id="row6">
       <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="MusicBox Sub-Zero blank cover"><div class="game-title">MusicBox: Sub-Zero</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
       <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Mee Mee Bug Islands blank cover"><div class="game-title">Mee Mee Bug Islands</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
-      <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Mee Mee Bug Goop Gulpers blank cover"><div class="game-title">Mee Mee Bug Goop Gulpers</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
       <div class="game-card coming-soon"><img class="mystery-cover" src="icons1/Blank Cover.svg" alt="Mee Mee Bug Bounce blank cover"><div class="game-title">Mee Mee Bug Bounce</div><div class="game-desc">Coming Soon</div><button class="play-btn" disabled>Play</button></div>
     </div>
   </div>
@@ -173,6 +174,13 @@
       </div>
     </div>
   </div>
+  <footer class="site-footer">
+    <span>© 2026-2027 Spargles</span>
+    <span>All rights reserved</span>
+    <a href="https://spargles.com/terms/" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+    <a href="mailto:contact@spargles.com">Contact</a>
+  </footer>
+
   <div id="game-menu-overlay" class="game-menu-overlay" style="display:none;">
     <div class="game-menu" role="dialog" aria-modal="true">
       <div class="game-menu-left">
@@ -302,6 +310,21 @@
         ],
         src: 'https://flowlab.io/game/embed/3030512?responsive=true'
       },
+      'goop-gulpers': {
+        title: 'Mee Mee Bug Goop Gulpers',
+        image: 'icons1/Mee Mee Bug Goop Gulpers.png',
+        description: 'Gulp goop, grow long, and outlast the other bugs.',
+        released: '12/20/26',
+        updated: '12/20/26',
+        updates: [
+          {
+            name: 'V1.0',
+            date: '12/20/26',
+            items: ['Initial public release']
+          }
+        ],
+        src: 'HTML Games/Mee Mee Bug Goop Gulpers/index.html'
+      },
       'bug-mini': {
         title: 'Mee Mee Bug Mini',
         image: 'icons1/Mee Mee Mini.png',
@@ -309,6 +332,11 @@
         released: '12/20/26',
         updated: '12/20/26',
         updates: [
+          {
+            name: 'V1.1',
+            date: '12/20/26',
+            items: ['Swapped Green-o for large Mee Mee balls in final boss fight', 'Fixed several bugs and timing issues', 'Tweaked level designs to be less impossible for 99% of players', 'Added Game Finish screen', 'Added checkpoints every 2 levels']
+          },          
           {
             name: 'V1.0',
             date: '12/20/26',
@@ -520,7 +548,7 @@
         name: 'Site Updates and New Games',
         date: '12/20/26',
         paragraphs: [
-          '<strong style="color: gold;">MEE MEE BUG MINI</strong> IS OUT NOW GO PLAY!!! Also, <strong style="color: gold;">Byleths on a Screen</strong> has been updated and HTML-based games now have a much larger display when not full screen (Flowlab games are sadly still limited to their original display size). BUT GO PLAY <strong style="color: gold;">MEE MEE BUG MINI</strong> NOW!!!'
+          '<strong style="color: gold;">MEE MEE BUG MINI</strong> IS OUT NOW GO PLAY!!! Also, <strong style="color: gold;">Byleths on a Screen</strong> has been updated and HTML-based games now have a much larger display when not full screen (Flowlab games are sadly still limited to their original display size). BUT GO PLAY <strong style="color: gold;">MEE MEE BUG MINI</strong> NOW!!! <strong style="color: gold;">Mee Mee Bug Goop Gulpers</strong> is also out FYI.'
         ]
       },      
       {
@@ -916,8 +944,8 @@
 </body>
   <div class="bottom-bar">
     <span class="bottom-bar-title">
-      <span class="marquee-text">Welcome to the BobTo Games Arcade! - New Games Whenever - Mee mee mee mee mee! - Go to www.freemeemeecoins.com for free mee mee coin! - I wonder what mee mee bugs taste like... - Have you saved the world yet? - They yearn for the glaggle mines - </span>
-      <span class="marquee-text">Welcome to the BobTo Games Arcade! - New Games Whenever - Mee mee mee mee mee! - Go to www.freemeemeecoins.com for free mee mee coin! - I wonder what mee mee bugs taste like... - Have you saved the world yet? - They yearn for the glaggle mines - </span>
+      <span class="marquee-text">Welcome to the BobTo Games Arcade! - New Games Whenever - Mee mee mee mee mee! - Go to www.freemeemeecoins.com for free mee mee coin! - I wonder what mee mee bugs taste like... - Have you saved the world yet? - They yearn for the glaggle mines - Buy Stinky Tech! - I played Byleths on a Screen for 80 hours and all I got was this stupid secret rare - Please tell your friends - Bob hasn't uploaded in like 2 months - </span>
+      <span class="marquee-text">Welcome to the BobTo Games Arcade! - New Games Whenever - Mee mee mee mee mee! - Go to www.freemeemeecoins.com for free mee mee coin! - I wonder what mee mee bugs taste like... - Have you saved the world yet? - They yearn for the glaggle mines - Buy Stinky Tech! - I played Byleths on a Screen for 80 hours and all I got was this stupid secret rare - Please tell your friends - Bob hasn't uploaded in like 2 months -</span>
     </span>
   </div>
 </html>

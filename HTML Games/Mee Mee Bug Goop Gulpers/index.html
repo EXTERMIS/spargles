@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Mee Mee Bug Goop Gulpers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="boot.css">
+</head>
+<body class="in-menu">
+  <canvas id="game"></canvas>
+
+  <div id="timer" role="timer" aria-label="Time left">3:00</div>
+
+  <aside id="leaderboard" aria-label="Leaderboard">
+    <h2>Leaderboard</h2>
+    <ol id="lb-list"></ol>
+  </aside>
+
+  <canvas id="minimap" aria-label="Map showing your position"></canvas>
+
+  <button id="menu-btn" type="button" hidden>Menu</button>
+
+  <div id="start-screen" class="overlay">
+    <div class="death-card menu-card">
+      <h1 class="game-title">Mee Mee Bug Goop Gulpers</h1>
+
+      <p class="coins"><img src="assets/coin.png" alt="Coins:"> <span id="coin-total">0</span> <strong id="coin-earned"></strong></p>
+
+      <label for="name-input">Name</label>
+      <input id="name-input" type="text" maxlength="12" placeholder="Freedom" autocomplete="off" spellcheck="false">
+      <p id="name-error" role="alert" hidden>Pick a different name.</p>
+
+      <button id="skins-btn" class="skins-btn" type="button">
+        <canvas id="skin-preview" aria-hidden="true"></canvas> Skins
+      </button>
+
+      <h2 id="mode-label">Game mode</h2>
+      <div id="mode-list" class="choices" role="group" aria-labelledby="mode-label">
+        <button type="button" data-mode="timed1">Timed 1:00</button>
+        <button type="button" data-mode="timed3">Timed 3:00</button>
+        <button type="button" data-mode="timed5">Timed 5:00</button>
+        <button type="button" data-mode="endless">Endless</button>
+      </div>
+
+      <button id="start-btn" type="button" disabled>Start</button>
+      <p id="notice" role="status" hidden></p>
+    </div>
+  </div>
+
+  <div id="skin-screen" class="overlay" hidden>
+    <div class="death-card menu-card">
+      <h1 id="skin-label">Skins</h1>
+      <p class="coins"><img src="assets/coin.png" alt="Coins:"> <span id="shop-coins">0</span></p>
+      <div id="skin-list" class="choices" role="group" aria-labelledby="skin-label"></div>
+      <p id="skin-message" role="status"></p>
+      <button id="skins-back-btn" class="skins-btn" type="button">Back</button>
+    </div>
+  </div>
+
+  <div id="results-screen" class="overlay" hidden>
+    <div class="death-card results-card">
+      <h1>Time's up!</h1>
+      <ol id="podium"></ol>
+      <p class="coins"><img src="assets/coin.png" alt="Coins:"> <strong id="round-coins">+0</strong></p>
+      <p>Next round in <strong id="next-round">10</strong></p>
+      <button id="results-menu-btn" type="button">Main menu</button>
+    </div>
+  </div>
+
+  <script src="filter.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="game.js"></script>
+  <script src="net.js"></script>
+
+<div id="boot" class="boot">
+  <div class="boot__brand" id="bootBrand">
+    <img class="boot__circle" src="assets/boot/bobto-logo.png" alt="">
+    <img class="boot__word"   src="assets/boot/bobto-text.png" alt="BobTo">
+    <img class="boot__word"   src="assets/boot/beat-text.png"  alt="B.E.A.T">
+    <img class="boot__circle" src="assets/boot/beat-logo.png"  alt="">
+  </div>
+  <img class="boot__interactive" id="bootInteractive" src="assets/boot/interactive.png" alt="INTERACTIVE™">
+</div>
+<audio id="bootJingle" src="assets/boot/boot-jingle.mp3" preload="auto"></audio>
+<script src="boot.js"></script>
+</body>
+</html>
