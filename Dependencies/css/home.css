@@ -13,12 +13,9 @@
   box-sizing: border-box;
 }
 
-html {
-  scrollbar-gutter: stable;
-}
-
 body {
-  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   font-family: "Instrument Sans", system-ui, sans-serif;
@@ -98,8 +95,50 @@ a:hover {
 }
 
 /* ---- intro ---- */
-main {
+/* only this area scrolls, so the scrollbar starts below the header */
+.scroll {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll:focus {
+  outline: none;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 12px;
+}
+
+.scroll::-webkit-scrollbar-track {
+  background: rgba(7, 9, 13, .7);
+  border-left: 1px solid rgba(255, 255, 255, .12);
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background: rgba(238, 241, 234, .28);
+  border: 3px solid rgba(7, 9, 13, .7);
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 241, 234, .55);
+}
+
+.scroll::-webkit-scrollbar-thumb:active {
+  background: var(--eden);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(238, 241, 234, .4) rgba(7, 9, 13, .7);
+  }
+}
+
+main {
+  flex: 1 0 auto;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
