@@ -14,7 +14,7 @@
   "use strict";
 
   const SUPABASE_URL = "https://wzglbwbxbbwwqtulwmah.supabase.co";
-  const SUPABASE_ANON_KEY = "";   /* the long "anon" / publishable key */
+  const SUPABASE_ANON_KEY = "sb_publishable_K81NtF6IW4zXX34tE9-5Hg_mAjZroqW";   /* the long "anon" / publishable key */
 
   const $ = (id) => document.getElementById(id);
   const btn = $("account-btn"), initialEl = $("account-initial"), dlg = $("account");
