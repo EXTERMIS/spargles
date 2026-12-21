@@ -3,671 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Spargles</title>
-  <meta name="description" content="Spargles Homepage.">
+  <title>The Lounge | Spargles</title>
+  <meta name="description" content="Hang out in The Lounge, the Spargles community: games, programs, art, and more.">
+  <link rel="canonical" href="https://forums.spargles.com/">
   <meta name="theme-color" content="#07090d">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Spargles">
-  <meta property="og:description" content="Spargles Homepage.">
-  <meta property="og:site_name" content="Spargles">
-  <meta property="og:url" content="https://spargles.com/">
-  <meta property="og:image" content="https://spargles.com/Assets/images/Test-Tab-Icon.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="The Spargles icon">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="Assets/images/Test-Tab-Icon.png">
+  <meta property="og:title" content="The Lounge | Spargles">
+  <meta property="og:description" content="The community lounge of Spargles.">
+  <meta property="og:image" content="https://spargles.com/Assets/images/Spargles.png">
+  <link rel="icon" href="https://spargles.com/Assets/images/Test-Tab-Icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Jersey+10&display=swap">
-  <link rel="stylesheet" href="Dependencies/css/site.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forums.css">
 </head>
 <body>
   <script src="https://app.embed.im/snow.js" defer></script>
   <header class="top">
-    <button class="account-btn" id="account-btn" type="button" aria-haspopup="dialog" aria-label="Account: sign in">
-      <svg class="account-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
-      <span class="account-initial" id="account-initial" aria-hidden="true" hidden></span>
-    </button>
     <nav aria-label="Main">
-      <a href="./" aria-current="page" id="home-link">Home</a>
-      <a href="https://about.spargles.com">About</a>
-      <a href="https://programs.spargles.com">Programs</a>
+      <a href="https://spargles.com">Home</a>
+      <a href="https://about.spargles.com/">About</a>
       <a href="https://games.spargles.com">Games</a>
+      <a href="https://programs.spargles.com">Programs</a>
+      <a href="https://forums.spargles.com/" aria-current="page">Lounge</a>
     </nav>
-    <button class="updates-btn" id="updates-btn" type="button" aria-haspopup="dialog" aria-label="Updates">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-      <span class="updates-label">Updates</span>
-      <span class="updates-dot" id="updates-dot" hidden></span>
-    </button>
   </header>
 
-  <div class="views">
-    <main class="home" id="home">
-      <div class="hero">
-        <h1>
-          <a class="logo-btn" id="logo-btn" href="https://about.spargles.com" aria-label="Spargles. Click to learn about Spargles History">
-            <img class="logo" src="Assets/images/Spargles.png" width="1000" height="300" alt="" draggable="false">
-            <span class="logo-hint" aria-hidden="true">Spargles History</span>
-          </a>
-        </h1>
-        <div class="snow-pile left" aria-hidden="true"></div>
-        <div class="snow-pile right" aria-hidden="true"></div>
-        <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
-          <img src="Assets/images/Mascot-Glow.png" width="1381" height="958" alt="" draggable="false">
+  <main class="history forums" id="forums">
+    <section class="intro" aria-labelledby="forums-title">
+      <h1 id="forums-title" class="forums-title">
+        <img src="assets/Spargles.png" alt="Spargles">
+        <span class="forums-word">THE LOUNGE</span>
+      </h1>
+      <p class="intro-text">Welcome to the Spargles community. Talk about our games and programs, share your art, and help shape what we build next.</p>
+      <div class="forum-stats" aria-label="Forum statistics">
+        <div><b id="statThreads">0</b><span>THREADS</span></div>
+        <div><b id="statPosts">0</b><span>POSTS</span></div>
+        <div><b>6</b><span>BOARDS</span></div>
+      </div>
+    </section>
+
+    <div class="forum-wrap">
+      <section class="forum-section" aria-labelledby="boards-title">
+        <h2 class="section-label" id="boards-title">BOARDS</h2>
+        <div class="board-grid">
+        <button class="board-card" type="button" data-filter="general-site">
+          <span class="board-name">General Site</span>
+          <span class="board-desc">Questions, suggestions, and discussion about the Spargles website.</span>
+          <span class="board-count" data-count="general-site">0 THREADS</span>
         </button>
-        <a class="scroll-cue to-lower" href="#more">More Spargles</a>
-      </div>
-
-      <div class="lower">
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-          <filter id="title-outline" x="-5%" y="-10%" width="110%" height="120%">
-            <feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="inner"/>
-            <feComposite in="SourceGraphic" in2="inner" operator="out"/>
-          </filter>
-        </svg>
-
-      <section class="more" id="more" aria-labelledby="more-title">
-        <div class="music-inner">
-          <div class="music-head">
-            <h2 id="more-title">More Spargles</h2>
-            <p>Posts, videos, and pictures from around Spargles.</p>
-          </div>
-          <ul class="more-links" id="more-links"></ul>
-          <ul class="more-grid" id="more-grid"></ul>
+        <button class="board-card" type="button" data-filter="bobto-games">
+          <span class="board-name">BobTo Games</span>
+          <span class="board-desc">Talk about BobTo and the games hosted on Spargles.</span>
+          <span class="board-count" data-count="bobto-games">0 THREADS</span>
+        </button>
+        <button class="board-card" type="button" data-filter="spargles-programs">
+          <span class="board-name">Spargles Programs</span>
+          <span class="board-desc">Tools and programs from Spargles, feedback, and requests.</span>
+          <span class="board-count" data-count="spargles-programs">0 THREADS</span>
+        </button>
+        <button class="board-card" type="button" data-filter="world-news">
+          <span class="board-name">World News</span>
+          <span class="board-desc">News and current events from around the world.</span>
+          <span class="board-count" data-count="world-news">0 THREADS</span>
+        </button>
+        <button class="board-card" type="button" data-filter="general">
+          <span class="board-name">General</span>
+          <span class="board-desc">Off-topic chat and anything that does not fit elsewhere.</span>
+          <span class="board-count" data-count="general">0 THREADS</span>
+        </button>
+        <button class="board-card" type="button" data-filter="art">
+          <span class="board-name">Art</span>
+          <span class="board-desc">Share artwork, sketches, designs, and works in progress.</span>
+          <span class="board-count" data-count="art">0 THREADS</span>
+        </button>
         </div>
       </section>
 
-      <div class="music-screen" id="music-screen">
-      <section class="music" id="music" aria-labelledby="music-title">
-        <div class="music-inner">
-          <div class="music-head">
-            <h2 id="music-title">Music</h2>
-            <p>Music created by those at Spargles, from both albums and solo tracks. <sub>(No AI was used to create the music or images related to spargles)</sub></p>
+      <section class="forum-section" aria-labelledby="threads-title">
+        <h2 class="section-label" id="threads-title">THREADS</h2>
+        <div class="forum-panel">
+          <div class="account-bar">
+            <p class="account-text" id="accountText">Loading…</p>
+            <div class="account-actions">
+              <button class="btn ghost" id="signInBtn" type="button" hidden>Sign in</button>
+              <button class="btn ghost" id="signOutBtn" type="button" hidden>Sign out</button>
+            </div>
           </div>
-          <ul class="song-grid" id="song-grid"></ul>
-          <div class="music-more">
-            <button class="more-btn" id="music-more" type="button" aria-expanded="false" aria-controls="song-grid" hidden><span id="music-more-label">Show more</span></button>
+          <p class="retention">Threads are deleted automatically 14 days after they are posted.</p>
+          <div class="forum-toolbar">
+            <label class="search"><span class="sr-only">Search threads</span><input id="search" type="search" placeholder="Search threads" autocomplete="off"></label>
+            <button class="btn" id="newThreadBtn" type="button" aria-expanded="false" aria-controls="newThread">New thread</button>
           </div>
+          <div class="pills" role="group" aria-label="Filter by board"><button class="pill is-active" type="button" data-filter="all">All</button><button class="pill" type="button" data-filter="general-site">General Site</button><button class="pill" type="button" data-filter="bobto-games">BobTo Games</button><button class="pill" type="button" data-filter="spargles-programs">Spargles Programs</button><button class="pill" type="button" data-filter="world-news">World News</button><button class="pill" type="button" data-filter="general">General</button><button class="pill" type="button" data-filter="art">Art</button></div>
+
+          <form class="new-thread" id="newThread" hidden>
+            <p class="section-label">NEW THREAD</p>
+            <div class="form-row">
+              <div class="posting-as">Posting as <b id="ntAs">…</b></div>
+              <div class="dropdown" id="ntBoardDrop">
+                <input type="hidden" id="ntBoard" value="general-site">
+                <button class="dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Board">
+                  <span class="dropdown-label">General Site</span>
+                  <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <ul class="dropdown-list" role="listbox" hidden><li role="option" data-value="general-site" tabindex="-1">General Site</li><li role="option" data-value="bobto-games" tabindex="-1">BobTo Games</li><li role="option" data-value="spargles-programs" tabindex="-1">Spargles Programs</li><li role="option" data-value="world-news" tabindex="-1">World News</li><li role="option" data-value="general" tabindex="-1">General</li><li role="option" data-value="art" tabindex="-1">Art</li></ul>
+              </div>
+            </div>
+            <input id="ntTitle" type="text" maxlength="90" placeholder="Thread title" required>
+            <textarea id="ntBody" rows="4" maxlength="1500" placeholder="Write your first post" required></textarea>
+            <p class="form-error" id="ntError" role="alert" hidden></p>
+            <div class="form-actions">
+              <button class="btn" id="ntSubmit" type="submit">Post thread</button>
+              <button class="btn ghost" id="ntCancel" type="button">Cancel</button>
+            </div>
+          </form>
+
+          <div class="thread-list" id="threadList"></div>
+          <p class="empty" id="emptyAll">Loading threads…</p>
+          <p class="empty" id="empty" hidden>No threads match your search.</p>
         </div>
       </section>
-
-    <footer class="foot">
-      <span>&copy; <span id="year">2026-2027</span> Spargles</span>
-      <span>All rights reserved</span>
-      <a href="terms/">Terms of Service</a>
-      <a href="mailto:contact@spargles.com">Contact</a>
-    </footer>
-      </div>
-      </div>
-    </main>
-  </div>
-
-  <dialog class="viewer" id="viewer" aria-label="Image viewer">
-    <button class="viewer-close" id="viewer-close" type="button" aria-label="Close image">Close</button>
-    <button class="viewer-nav prev" id="viewer-prev" type="button" aria-label="Previous image">&#8249;</button>
-    <figure class="viewer-fig">
-      <img id="viewer-img" alt="" draggable="false">
-      <figcaption><strong id="viewer-title"></strong><span id="viewer-desc"></span></figcaption>
-    </figure>
-    <button class="viewer-nav next" id="viewer-next" type="button" aria-label="Next image">&#8250;</button>
-  </dialog>
-
-  <dialog class="account" id="account" aria-labelledby="account-title">
-    <div class="account-body">
-      <div class="account-head">
-        <h2 id="account-title">Sign in</h2>
-        <button class="account-close" id="account-close" type="button" aria-label="Close account">Close</button>
-      </div>
-      <p class="account-msg" id="account-msg" role="status" aria-live="polite" hidden></p>
-
-      <form class="account-form" id="acc-signin">
-        <label class="account-field">Email
-          <input id="in-email" type="email" autocomplete="email" required>
-        </label>
-        <label class="account-field">Password
-          <input id="in-password" type="password" autocomplete="current-password" required>
-        </label>
-        <button class="account-primary" type="submit">Sign in</button>
-        <div class="account-links">
-          <button class="account-link" type="button" data-go="reset">Forgot password?</button>
-          <button class="account-link" type="button" data-go="signup">Create an account</button>
-        </div>
-      </form>
-
-      <form class="account-form" id="acc-signup" hidden>
-        <label class="account-field">Username <span class="account-opt">(optional)</span>
-          <input id="up-name" type="text" autocomplete="nickname" maxlength="30">
-        </label>
-        <label class="account-field">Email
-          <input id="up-email" type="email" autocomplete="email" required>
-        </label>
-        <label class="account-field">Password
-          <input id="up-password" type="password" autocomplete="new-password" minlength="8" required>
-          <span class="account-hint">At least 8 characters.</span>
-        </label>
-        <button class="account-primary" type="submit">Create account</button>
-        <div class="account-links">
-          <button class="account-link" type="button" data-go="signin">I already have an account</button>
-        </div>
-      </form>
-
-      <form class="account-form" id="acc-reset" hidden>
-        <p class="account-text">Enter your email and we'll send you a link to choose a new password.</p>
-        <label class="account-field">Email
-          <input id="rs-email" type="email" autocomplete="email" required>
-        </label>
-        <button class="account-primary" type="submit">Send reset link</button>
-        <div class="account-links">
-          <button class="account-link" type="button" data-go="signin">Back to sign in</button>
-        </div>
-      </form>
-
-      <form class="account-form" id="acc-password" hidden>
-        <label class="account-field">New password
-          <input id="pw-new" type="password" autocomplete="new-password" minlength="8" required>
-          <span class="account-hint">At least 8 characters.</span>
-        </label>
-        <button class="account-primary" type="submit">Update password</button>
-        <div class="account-links">
-          <button class="account-link" id="acc-password-cancel" type="button">Cancel</button>
-        </div>
-      </form>
-
-      <div class="account-form" id="acc-profile" hidden>
-        <div class="account-who">
-          <span class="account-avatar" id="acc-avatar" aria-hidden="true"></span>
-          <div>
-            <div class="account-name" id="acc-name"></div>
-            <div class="account-mail" id="acc-email"></div>
-          </div>
-        </div>
-        <button class="account-secondary" id="acc-change" type="button">Change password</button>
-        <button class="account-primary" id="acc-signout" type="button">Sign out</button>
-      </div>
-
-      <div class="account-form" id="acc-setup" hidden>
-        <p class="account-text" id="acc-setup-text"></p>
-      </div>
     </div>
-  </dialog>
+  </main>
 
-  <dialog class="updates" id="updates" aria-labelledby="updates-title">
-    <div class="updates-body">
-      <div class="updates-head">
-        <h2 id="updates-title">Updates</h2>
-        <button class="updates-close" id="updates-close" type="button" aria-label="Close updates">Close</button>
+  <dialog class="auth" id="authDialog" aria-labelledby="authTitle">
+    <form class="auth-body" id="authForm">
+      <h2 id="authTitle">Sign in</h2>
+      <p class="auth-sub">Use your Spargles account.</p>
+      <label class="auth-field"><span>Email</span><input id="authEmail" type="email" autocomplete="username" required></label>
+      <label class="auth-field"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" required></label>
+      <p class="form-error" id="authError" role="alert" hidden></p>
+      <div class="form-actions">
+        <button class="btn" id="authSubmit" type="submit">Sign in</button>
+        <button class="btn ghost" id="authCancel" type="button">Cancel</button>
       </div>
-      <ol class="updates-list" id="updates-list"></ol>
-    </div>
+      <p class="auth-sub"><a id="authSignup" href="#" hidden>Create an account</a></p>
+    </form>
   </dialog>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-  <script src="Dependencies/js/account.js"></script>
-  <script src="Dependencies/js/updates.js"></script>
-  <script>
-    if (location.hash === "#about") location.replace("https://history.spargles.com");
 
-    const songs = [
-      { src: "Assets/videos/The Bulb.mp4", poster: "Assets/images/Album Covers/(A) What is Unseen.png", title: "The Bulb", description: "A song from the album 'What is unseen', created by Mr. Moneybags." },
-      { src: "Assets/videos/The Skinwalker.mp4", poster: "Assets/images/Album Covers/(A) What is Unseen.png", title: "The Skinwalker", description: "A song from the album 'What is unseen', created by Mr. Moneybags." },
-      { src: "Assets/videos/3 - Obtaining the Skull.mp4", poster: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", title: "Obtaining the Skull", description: "A song from the album 'The Crimson Skull', created by Mr. Moneybags." },
-      { src: "Assets/videos/END.mp4", poster: "Assets/images/Album Covers/DREAMSCAPE.png", title: "END", description: "An solo experimental track created by Mr. Moneybags." },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-      { src: "", poster: "", title: "Coming Soon", description: "Coming Soon" },
-    ];
+  <footer class="site-footer">
+        <span>© <span id="year">2026-2027</span> Spargles</span>
+        <span>All rights reserved</span>
+        <span><a href="https://spargles.com/terms/">Terms of Service</a></span>
+        <a href="mailto:contact@spargles.com">Contact</a>
+  </footer>
 
-    const grid = document.getElementById("song-grid");
-    const videos = [];
-
-    songs.forEach((song) => {
-      const li = document.createElement("li");
-      li.className = "song";
-
-      const frame = document.createElement("div");
-      frame.className = "song-video";
-
-      const message = (text) => {
-        const el = document.createElement("span");
-        el.className = "song-soon";
-        el.textContent = text;
-        return el;
-      };
-
-      if (song.src) {
-        const video = document.createElement("video");
-        video.playsInline = true;
-        video.preload = "metadata";
-        video.setAttribute("aria-label", song.title);
-        video.src = song.src + (song.poster || song.src.includes("#") ? "" : "#t=0.001");
-        if (song.poster) video.poster = song.poster;
-
-        const toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.className = "song-toggle";
-        toggle.setAttribute("aria-label", "Play " + song.title);
-        const icon = document.createElement("span");
-        icon.className = "song-icon";
-        icon.setAttribute("aria-hidden", "true");
-        toggle.append(icon);
-
-        const bar = document.createElement("div");
-        bar.className = "song-bar";
-        bar.tabIndex = 0;
-        bar.setAttribute("role", "slider");
-        bar.setAttribute("aria-label", "Seek " + song.title);
-        bar.setAttribute("aria-valuemin", "0");
-        bar.setAttribute("aria-valuemax", "100");
-        bar.setAttribute("aria-valuenow", "0");
-        const fill = document.createElement("div");
-        fill.className = "song-fill";
-        bar.append(fill);
-
-        frame.append(video, toggle, bar);
-        videos.push(video);
-
-        const setPlaying = (on) => {
-          frame.classList.toggle("is-playing", on);
-          toggle.setAttribute("aria-label", (on ? "Pause " : "Play ") + song.title);
-        };
-        const update = () => {
-          const d = video.duration;
-          if (!isFinite(d) || d <= 0) return;
-          const pct = Math.min(100, (video.currentTime / d) * 100);
-          fill.style.width = pct + "%";
-          bar.setAttribute("aria-valuenow", String(Math.round(pct)));
-        };
-        const seekToX = (x) => {
-          const d = video.duration;
-          if (!isFinite(d) || d <= 0) return;
-          const r = bar.getBoundingClientRect();
-          video.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * d;
-          update();
-        };
-
-        video.addEventListener("play", () => {
-          videos.forEach((v) => { if (v !== video) v.pause(); });
-          frame.classList.add("has-player", "is-loading");
-          setPlaying(true);
-        });
-        video.addEventListener("playing", () => frame.classList.remove("is-loading"));
-        video.addEventListener("canplay", () => frame.classList.remove("is-loading"));
-        video.addEventListener("waiting", () => frame.classList.add("is-loading"));
-        video.addEventListener("pause", () => { frame.classList.remove("is-loading"); setPlaying(false); });
-        video.addEventListener("ended", () => {
-          setPlaying(false);
-          /* load() resets the video, which brings the thumbnail (poster) back */
-          video.load();
-          fill.style.width = "0%";
-          bar.setAttribute("aria-valuenow", "0");
-        });
-        video.addEventListener("timeupdate", update);
-        video.addEventListener("error", () => frame.replaceChildren(message("Video unavailable")));
-
-        toggle.addEventListener("click", () => {
-          if (video.paused) video.play().catch(() => {}); else video.pause();
-        });
-
-        let dragging = false;
-        bar.addEventListener("pointerdown", (e) => { dragging = true; bar.setPointerCapture(e.pointerId); seekToX(e.clientX); });
-        bar.addEventListener("pointermove", (e) => { if (dragging) seekToX(e.clientX); });
-        bar.addEventListener("pointerup", () => { dragging = false; });
-        bar.addEventListener("pointercancel", () => { dragging = false; });
-        bar.addEventListener("keydown", (e) => {
-          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-          e.preventDefault();
-          video.currentTime = Math.max(0, video.currentTime + (e.key === "ArrowRight" ? 5 : -5));
-          update();
-        });
-      } else {
-        frame.append(message("Coming soon"));
-      }
-
-      const info = document.createElement("div");
-      info.className = "song-info";
-      const h3 = document.createElement("h3");
-      h3.textContent = song.title;
-      const p = document.createElement("p");
-      p.textContent = song.description;
-      info.append(h3, p);
-
-      li.append(frame, info);
-      grid.append(li);
-    });
-
-    /*   "link"    a social media post, channel or any page (these show as wide horizontal cards in the row under the heading): { kind, platform, title, description, url, image? (a picture for the card, e.g. "Assets/images/Links/my-channel.png"; until that file exists the card just shows the platform name), fit? ("contain" shows the whole picture) }
-         "image"   a picture; clicking it opens the full size: { kind, title, description, src, alt?, fit? ("contain" shows the whole picture) }
-         "youtube" a video that loads when played: { kind, id (the part after v= in the link), title, description }
-         "soon"    a "Coming Soon" placeholder: { kind: "soon" }                                                    
-    */
-    const media = [
-      { kind: "link", platform: "YouTube", title: "Mr. Moneybags", description: "Videos from Mr. Moneybags, who maintains Spargles.", url: "https://www.youtube.com/@TheMrMoneyBags", image: "Assets/images/MrMb.png" },
-      { kind: "link", platform: "YouTube", title: "Bobto BEAT Interactive", description: "Content from our partner, Bobto BEAT Interactive.", url: "https://www.youtube.com/@BobToBEAT", image: "Assets/images/bob.jpg" },
-      { kind: "image", title: "Meet the mascot", description: "The Spargles mascot.", src: "Assets/images/Mascot-Glow.png", fit: "contain" },
-      { kind: "image", title: "The Crimson Skull", description: "Cover art for the album 'The Crimson Skull'.", src: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", fit: "contain" },
-      { kind: "image", title: "What is Unseen", description: "Cover art for the album 'What is Unseen'.", src: "Assets/images/Album Covers/(A) What is Unseen.png", fit: "contain" },
-      { kind: "soon" },
-    ];
-
-    const images = media.filter((m) => m.kind === "image");
-    const viewer = document.getElementById("viewer"), viewerImg = document.getElementById("viewer-img");
-    const viewerTitle = document.getElementById("viewer-title"), viewerDesc = document.getElementById("viewer-desc");
-    const viewerPrev = document.getElementById("viewer-prev"), viewerNext = document.getElementById("viewer-next");
-    let viewerAt = 0;
-    const showImage = (n) => {
-      viewerAt = (n + images.length) % images.length;
-      const m = images[viewerAt];
-      viewerImg.src = m.src;
-      viewerImg.alt = m.alt || m.title;
-      viewerTitle.textContent = m.title;
-      viewerDesc.textContent = m.description || "";
-      viewerPrev.hidden = viewerNext.hidden = images.length < 2;
-    };
-    const openViewer = (n) => { showImage(n); if (!viewer.open) viewer.showModal(); };
-    viewerPrev.addEventListener("click", () => showImage(viewerAt - 1));
-    viewerNext.addEventListener("click", () => showImage(viewerAt + 1));
-    document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
-    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
-    viewer.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") showImage(viewerAt - 1);
-      else if (e.key === "ArrowRight") showImage(viewerAt + 1);
-    });
-
-    const moreGrid = document.getElementById("more-grid"), moreLinks = document.getElementById("more-links");
-    media.forEach((m) => {
-      const li = document.createElement("li");
-      const isLink = m.kind === "link" || m.kind === "image";
-      const card = document.createElement(isLink ? "a" : "div");
-      card.className = "more-card";
-      if (isLink) {
-        card.href = m.kind === "image" ? m.src : m.url;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
-        if (m.kind === "image") card.addEventListener("click", (e) => {
-          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          openViewer(images.indexOf(m));
-        });
-      }
-
-      const frame = document.createElement("div");
-      frame.className = "more-media";
-      const picture = (src, alt, contain) => {
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = alt;
-        img.loading = "lazy";
-        img.draggable = false;
-        if (contain) img.className = "is-contain";
-        return img;
-      };
-
-      let tagText = "";
-      if (m.kind === "image") {
-        frame.append(picture(m.src, m.alt || m.title, m.fit === "contain"));
-        tagText = "Image";
-      } else if (m.kind === "link") {
-        const textPanel = () => {
-          frame.classList.add("is-text");
-          const name = document.createElement("span");
-          name.className = "more-platform";
-          name.textContent = m.platform;
-          frame.replaceChildren(name);
-        };
-        if (m.image) {
-          const img = picture(m.image, "", m.fit === "contain");
-          img.loading = "eager";
-          img.addEventListener("error", textPanel);
-          frame.append(img);
-        } else textPanel();
-        tagText = m.platform;
-      } else if (m.kind === "youtube") {
-        frame.append(picture(m.image || "https://i.ytimg.com/vi/" + m.id + "/hqdefault.jpg", "", false));
-        const play = document.createElement("button");
-        play.type = "button";
-        play.className = "song-toggle";
-        play.setAttribute("aria-label", "Play " + m.title);
-        const icon = document.createElement("span");
-        icon.className = "song-icon";
-        icon.setAttribute("aria-hidden", "true");
-        play.append(icon);
-        play.addEventListener("click", () => {
-          const iframe = document.createElement("iframe");
-          iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(m.id) + "?autoplay=1&rel=0";
-          iframe.title = m.title;
-          iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-          iframe.allowFullscreen = true;
-          frame.replaceChildren(iframe);
-        });
-        frame.append(play);
-        tagText = "Video";
-      } else {
-        const soon = document.createElement("span");
-        soon.className = "song-soon";
-        soon.textContent = "Coming soon";
-        frame.append(soon);
-      }
-
-      const info = document.createElement("div");
-      info.className = "song-info";
-      if (tagText) {
-        const tag = document.createElement("div");
-        tag.className = "more-tag" + (isLink && m.kind === "link" ? " is-external" : "");
-        tag.textContent = tagText;
-        info.append(tag);
-      }
-      const h3 = document.createElement("h3");
-      h3.textContent = m.kind === "soon" ? "Coming Soon" : m.title;
-      const p = document.createElement("p");
-      p.textContent = m.kind === "soon" ? "More posts, videos and images are on the way." : m.description;
-      info.append(h3, p);
-
-      card.append(frame, info);
-      li.append(card);
-      (m.kind === "link" ? moreLinks : moreGrid).append(li);
-    });
-    moreLinks.hidden = !moreLinks.children.length;
-    moreGrid.hidden = !moreGrid.children.length;
-
-    const musicRows = 2;
-    const songItems = Array.from(grid.children);
-    const moreBtn = document.getElementById("music-more"), moreLabel = document.getElementById("music-more-label");
-    let musicOpen = false;
-    const applyMusicRows = () => {
-      const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
-      const limit = cols * musicRows;
-      const needsButton = songItems.length > limit;
-      songItems.forEach((li, i) => {
-        const hide = needsButton && !musicOpen && i >= limit;
-        li.hidden = hide;
-        if (hide) { const v = li.querySelector("video"); if (v && !v.paused) v.pause(); }
-      });
-      moreBtn.hidden = !needsButton;
-      moreBtn.setAttribute("aria-expanded", String(musicOpen));
-      moreLabel.textContent = musicOpen ? "Show less" : "Show more";
-    };
-    moreBtn.addEventListener("click", () => {
-      musicOpen = !musicOpen;
-      applyMusicRows();
-      if (!musicOpen) moreBtn.scrollIntoView({ block: "nearest" });
-    });
-    window.addEventListener("resize", applyMusicRows);
-    applyMusicRows();
-
-    const home = document.getElementById("home"), moreEl = document.getElementById("more"), musicScreen = document.getElementById("music-screen");
-    document.getElementById("home-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      home.scrollTo({ top: 0, behavior: "smooth" });
-    });
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    let snapping = false, snapTimer = 0, settleTimer = 0, held = false, lastY = 0, dir = 0;
-    const scrollHome = (top) => {
-      snapping = true;
-      clearTimeout(snapTimer);
-      home.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
-      snapTimer = setTimeout(() => { snapping = false; }, reduceMotion.matches ? 60 : 900);
-    };
-    /* Only two snap screens now: the logo, then More Spargles + Music together as one free-scrolling screen (no snapping between More Spargles and Music) */
-    const screens = () => {
-      const vh = home.clientHeight, max = home.scrollHeight - vh;
-      const tops = [0, moreEl.offsetTop];
-      return tops.map((top, i) => {
-        const bottom = i < tops.length - 1 ? tops[i + 1] : home.scrollHeight;
-        return { top, free: Math.min(max, Math.max(top, bottom - vh)) };
-      });
-    };
-    const screenAt = (list, y) => list.reduce((k, sc, i) => (y >= sc.top - 2 ? i : k), 0);
-    home.addEventListener("wheel", (e) => {
-      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-      if (snapping) { e.preventDefault(); return; }
-      const list = screens(), y = home.scrollTop, k = screenAt(list, y), sc = list[k];
-      if (e.deltaY > 0 && k < list.length - 1 && y >= sc.free - 2) { e.preventDefault(); scrollHome(list[k + 1].top); }
-      else if (e.deltaY < 0 && k > 0 && y <= sc.top + 2) { e.preventDefault(); scrollHome(list[k - 1].free); }
-    }, { passive: false });
-    const settle = () => {
-      if (held || snapping) return;
-      const list = screens(), y = home.scrollTop, k = screenAt(list, y), sc = list[k];
-      if (k < list.length - 1 && y > sc.free + 2) scrollHome(dir > 0 ? list[k + 1].top : sc.free);
-    };
-    const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140); };
-    home.addEventListener("scroll", () => {
-      const y = home.scrollTop;
-      if (y !== lastY) dir = y > lastY ? 1 : -1;
-      lastY = y;
-      if (!snapping) settleSoon();
-    }, { passive: true });
-    ["touchstart", "mousedown"].forEach((t) => home.addEventListener(t, () => { held = true; }, { passive: true }));
-    ["touchend", "touchcancel"].forEach((t) => home.addEventListener(t, () => { held = false; settleSoon(); }, { passive: true }));
-    window.addEventListener("mouseup", () => { if (held) { held = false; settleSoon(); } });
-    document.querySelectorAll(".to-lower").forEach((a) => a.addEventListener("click", (e) => {
-      e.preventDefault();
-      scrollHome(moreEl.offsetTop);
-    }));
-    if (location.hash === "#music") home.scrollTo({ top: musicScreen.offsetTop });
-    if (location.hash === "#more") home.scrollTo({ top: moreEl.offsetTop });
-
-    const updates = Array.isArray(window.SPARGLES_UPDATES) ? window.SPARGLES_UPDATES : [];
-    const upBtn = document.getElementById("updates-btn"), upDot = document.getElementById("updates-dot");
-    const upDialog = document.getElementById("updates"), upList = document.getElementById("updates-list");
-    const upKey = "spargles-updates-seen";
-    const upId = (u) => u.date + "|" + u.title;
-    const upGet = () => { try { return localStorage.getItem(upKey); } catch (e) { return null; } };
-    const seenAt = updates.findIndex((u) => upId(u) === upGet());
-    const newCount = !updates.length ? 0 : seenAt === -1 ? 1 : seenAt;
-
-    updates.forEach((u, idx) => {
-      const li = document.createElement("li");
-      const meta = document.createElement("div");
-      meta.className = "updates-date";
-      meta.textContent = u.date;
-      if (idx < newCount) {
-        const tag = document.createElement("span");
-        tag.className = "updates-new";
-        tag.textContent = "New";
-        meta.append(tag);
-      }
-      const h3 = document.createElement("h3");
-      h3.textContent = u.title;
-      const ul = document.createElement("ul");
-      (u.notes || []).forEach((n) => { const item = document.createElement("li"); item.textContent = n; ul.append(item); });
-      li.append(meta, h3, ul);
-      upList.append(li);
-    });
-    if (!updates.length) {
-      const li = document.createElement("li");
-      li.textContent = "No updates to show right now.";
-      upList.append(li);
-    }
-
-    upDot.hidden = newCount === 0;
-    upBtn.addEventListener("click", () => {
-      upDialog.showModal();
-      upDot.hidden = true;
-      try { if (updates.length) localStorage.setItem(upKey, upId(updates[0])); } catch (e) {}
-    });
-    document.getElementById("updates-close").addEventListener("click", () => upDialog.close());
-    upDialog.addEventListener("click", (e) => { if (e.target === upDialog) upDialog.close(); });   
-    const mascot = document.getElementById("mascot");
-    let mascotDragged = false;
-    mascot.addEventListener("click", () => {
-      if (mascotDragged) { mascotDragged = false; return; }
-      const ping = new Audio("sound/ping.mp3");
-      ping.volume = 0.2;
-      ping.play().catch(() => {});
-      mascot.classList.add("pop");
-      setTimeout(() => mascot.classList.remove("pop"), 200);
-    });
-
-    
-    if (new URLSearchParams(location.search).has("move")) {
-      const hero = document.querySelector(".hero");
-      const toast = document.createElement("pre");
-      toast.className = "move-toast";
-      toast.textContent = "Move mode: drag the mascot, then paste the numbers it shows into site.css";
-      document.body.append(toast);
-      mascot.classList.add("movable");
-      let start = null;
-      mascot.addEventListener("pointerdown", (e) => {
-        const r = mascot.getBoundingClientRect();
-        start = { x: e.clientX, y: e.clientY, left: r.left, top: r.top, moved: false };
-        mascot.setPointerCapture(e.pointerId);
-      });
-      mascot.addEventListener("pointermove", (e) => {
-        if (!start) return;
-        const dx = e.clientX - start.x, dy = e.clientY - start.y;
-        if (!start.moved && Math.hypot(dx, dy) < 4) return;
-        start.moved = true;
-        const h = hero.getBoundingClientRect(), m = mascot.getBoundingClientRect();
-        const left = Math.min(Math.max(start.left + dx, h.left), h.right - m.width);
-        const top = Math.min(Math.max(start.top + dy, h.top), h.bottom - m.height);
-        mascot.style.setProperty("--mascot-right", ((h.right - (left + m.width)) / h.width * 100).toFixed(1) + "%");
-        mascot.style.setProperty("--mascot-bottom", ((h.bottom - (top + m.height)) / h.height * 100).toFixed(1) + "%");
-      });
-      const end = () => {
-        if (!start) return;
-        if (start.moved) {
-          mascotDragged = true;
-          const text = "--mascot-right: " + mascot.style.getPropertyValue("--mascot-right") + ";\n--mascot-bottom: " + mascot.style.getPropertyValue("--mascot-bottom") + ";";
-          toast.textContent = text + "\n(copied. Paste these into the .hero rule in site.css)";
-          if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-        }
-        start = null;
-      };
-      mascot.addEventListener("pointerup", end);
-      mascot.addEventListener("pointercancel", end);
-    }
-
-    document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG") e.preventDefault(); });
-
-
-
-    /* "To find more, you must dig deeper" */
-    /*  */
-    /*  */
-    /* Extermis is Coming.
-    
-    00110101 00110100 00110110 00111000 00110110 00110101
-    00110111 00110010 00110110 00110101 00110010 00110000
-    00110111 00110111 00110110 00111001 00110110 01000011
-    00110110 01000011 00110010 00110000 00110110 00110011
-    00110110 01000110 00110110 01000100 00110110 00110101
-    00110010 00110000 00110110 00110001 00110010 00110000
-    00110111 00110100 00110110 00111001 00110110 01000100
-    00110110 00110101 00110010 00110000 00110111 00110111
-    00110110 00111000 00110110 00110101 00110111 00110010
-    00110110 00110101 00110010 00110000 00110100 00110101
-    00110111 00111000 00110111 00110100 00110110 00110101
-    00110111 00110010 00110110 01000100 00110110 00111001
-    00110111 00110011 00110010 00110000 00110111 00110111
-    00110110 00111001 00110110 01000011 00110110 01000011
-    00110010 00110000 00110111 00110100 00110110 00110001
-    00110110 01000010 00110110 00110101 00110010 00110000
-    00110110 01000110 00110111 00110110 00110110 00110101
-    00110111 00110010 00110010 01000101
-    
-    */
-  </script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/forums.js"></script>
 </body>
 </html>
