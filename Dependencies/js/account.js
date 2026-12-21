@@ -13,7 +13,7 @@
 (() => {
   "use strict";
 
-  const SUPABASE_URL = "";        /* e.g. "https://abcdefghijklmnop.supabase.co" */
+  const SUPABASE_URL = "https://wzglbwbxbbwwqtulwmah.supabase.co";
   const SUPABASE_ANON_KEY = "";   /* the long "anon" / publishable key */
 
   const $ = (id) => document.getElementById(id);
