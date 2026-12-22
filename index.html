@@ -16,8 +16,6 @@
   <script type="text/javascript" src="main.js"></script>
 </head>
 <body>
-  <style>#embedim--snow { z-index: -1 !important; }</style>
-  <script src="https://app.embed.im/snow.js" defer></script>
    <div class="popup" style="display: none;">
     <img alt="Popup Image" src="images/popup.png" onclick="closePopup()"/>
   </div>
@@ -49,7 +47,7 @@
           <span class="audio-label">Audio</span>
           <div class="audio-controls">
             <button class="audio-step" id="audio-volume-down" type="button" aria-label="Decrease audio volume"><img src="icons1/left_arrow.png" alt=""></button>
-            <strong id="audio-volume">100%</strong>
+            <strong id="audio-volume">20%</strong>
             <button class="audio-step" id="audio-volume-up" type="button" aria-label="Increase audio volume"><img src="icons1/right_arrow.png" alt=""></button>
           </div>
         </div>
@@ -72,6 +70,7 @@
       <div class="featured-banner-track" id="featured-banner-track">
         <img src="icons1/Puzzlebox_Banner.png" alt="MusicBox PuzzleBox banner">
         <img src="icons1/Bobto_Arcade_Banner.png" alt="BobTo Games Arcade banner">
+        <img src="icons1/ChristmasBanner.png" alt="Christmas banner">
         <img src="icons1/Runno_Banner.png" alt="Runno banner">
         <img src="icons1/Puzzlebox_Banner.png" alt="MusicBox PuzzleBox banner">
         <img src="icons1/Bobto_Arcade_Banner.png" alt="BobTo Games Arcade banner">
@@ -82,8 +81,9 @@
     </button>
     <div class="banner-dots" role="tablist" aria-label="Choose banner">
       <button class="banner-dot active" type="button" data-banner-index="0" aria-label="Show BobTo Games Arcade banner" aria-selected="true"></button>
-      <button class="banner-dot" type="button" data-banner-index="1" aria-label="Show Runno banner" aria-selected="false"></button>
-      <button class="banner-dot" type="button" data-banner-index="2" aria-label="Show MusicBox PuzzleBox banner" aria-selected="false"></button>
+      <button class="banner-dot" type="button" data-banner-index="1" aria-label="Show Christmas banner" aria-selected="false"></button>
+      <button class="banner-dot" type="button" data-banner-index="2" aria-label="Show Runno banner" aria-selected="false"></button>
+      <button class="banner-dot" type="button" data-banner-index="3" aria-label="Show MusicBox PuzzleBox banner" aria-selected="false"></button>
     </div>
   </div>
   <h2 class="category-title">New Releases &amp; Newly Updated</h2>
@@ -176,13 +176,13 @@
       </div>
     </div>
   </div>
-    <footer class="footer">
-      <span>&copy; <span id="year">2026-2027</span> Spargles</span>
-      <span>All rights reserved</span>
-      <a href="https://spargles.com/terms/">Terms of Service</a>
-      <a href="https://spargles.com/privacy-policy/"> Privacy Policy</a>
-      <a href="mailto:contact@spargles.com">Contact</a>
-    </footer>
+  <footer class="site-footer">
+    <span>© 2026-2027 Spargles</span>
+    <span>All rights reserved</span>
+    <a href="https://spargles.com/terms/" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+    <a href="https://spargles.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+    <a href="mailto:contact@spargles.com">Contact</a>
+  </footer>
 
   <div id="game-menu-overlay" class="game-menu-overlay" style="display:none;">
     <div class="game-menu" role="dialog" aria-modal="true">
@@ -316,10 +316,20 @@
       'goop-gulpers': {
         title: 'Mee Mee Bug Goop Gulpers',
         image: 'icons1/Mee Mee Bug Goop Gulpers.png',
-        description: 'Gulp goop, grow long, and outlast the other bugs.',
+        description: 'Gulp goop and grow.',
         released: '12/20/26',
-        updated: '12/20/26',
+        updated: '12/21/26',
         updates: [
+          {
+            name: 'V1.2',
+            date: '12/21/26',
+            items: ['More goop now spawns towards the center of the map', 'Added the "Goop Pass"', 'Added boosting and made larger Mee Mee worms move slightly slower', 'Your FoV now grows with your size', 'Added 10+ new skins', 'Tweaked coin rewards for each gamemode to make them more balanced', 'Added RvB team mode', 'Head-on collisions now kill both players', 'Increased banunu spawn rates; they are also more likely to spawn in the center of the map', 'Added textures for out-of bounds areas', 'Added states and highscore', 'Moved around the main menu UI and added a nice skin preview', 'Added a way to backup and load data', 'Coins are no given for "kills", you get 2 coins per 100 goop a mee mee worm had that dies to you', 'Added a death animation so dying is less abrupt', 'Added themes', 'Added keybind options']
+          },           
+          {
+            name: 'V1.1',
+            date: '12/20-21/26',
+            items: ['Added music during gameplay', 'Trippled skin prices', 'Doubled goop cost for growing new segments (from an increase per segment of 5 to 10)', 'Added in-game chat', 'Increases lobby size from 12 to 15', 'Added many new bot names']
+          },          
           {
             name: 'V1.0',
             date: '12/20/26',
@@ -408,17 +418,17 @@
         image: 'icons1/Literally Just Byleths.png',
         description: 'Fritter away your precious life.',
         released: '12/18/26',
-        updated: '12/18/26',
+        updated: '12/19/26',
         updates: [
-          {
-            name: 'V1.0',
-            date: '12/18/26',
-            items: ['Initial public release']
-          },
           {
             name: 'V1.1',
             date: '12/19/26',
             items: ['Normalized audio to make voice lines louder and the gambling wheel quieter', 'Added volume controls in settings', 'Rolling for a Byleth now never gives duplicates, unless every Byleth is owned—secret variants not included', 'Added quicksell for duplicates', 'Multiple Byleths can now be grabbed with ctrl and sold at once', '"Color thingy" can now be sorted by rarity', 'Added support for texture packs: see guide in-game']
+          },          
+          {
+            name: 'V1.0',
+            date: '12/18/26',
+            items: ['Initial public release']
           }
         ],
         src: 'HTML Games/Literally Just Byleths on a Screen/index.html'
@@ -431,14 +441,14 @@
         updated: '12/18/26',
         updates: [
           {
-            name: 'V1.0',
-            date: '12/12/26',
-            items: ['Initial public release']
-          },
-          {
             name: 'V1.1',
             date: '12/18/26',
             items: ['Increased win score to 400 points', 'Added attack cooldown (1 turn)']
+          },          
+          {
+            name: 'V1.0',
+            date: '12/12/26',
+            items: ['Initial public release']
           }
         ],
         src: 'HTML Games/SupplyLine/index.html'
@@ -546,8 +556,15 @@
       document.body.classList.remove('menu-open');
     }
 
-    const newsData = [
+    const newsData = [     
         {
+        name: 'hi lucas',
+        date: '12/21/26',
+        paragraphs: [
+          'bye lucas'
+        ]
+      },      
+      {
         name: 'Site Updates and New Games',
         date: '12/20/26',
         paragraphs: [
@@ -558,14 +575,14 @@
         name: 'Site Updates and New Games',
         date: '12/18/26',
         paragraphs: [
-          'Some changes have been made to the site. Mainly just bug fixes. Supply Line should now go fullscreen on Firefox browsers, text should scale with window size, and the return to <strong style="color: gold;">Spargles</strong> button in the top right now takes up the full button and uses the new logo. <br><br>Recently I found a really stupid game on Steam that frankly is just terrible. its called <strong style="color: gold;">"Literally Just Pixels on a Screen"</strong> and its one of those AFK steam trading games. I found it so poor in concept and execution that I decided to parody it. So here I introduce my totally original game, <strong style="color: gold;">"Literally Just Byleths on a Screen"</strong>. Its not a 1:1 copy of course, in fact Ive actually added some semblances of gameplay. Though at its core it isnt much of a game, so dont expect much (I did what a could... and felt like). <br><br>More serious games are on the way still, just felt like making this since its such a simple idea and I thought itd be funny. Sadly, you cannot sell your Byleths on the Steam Marketplace for 3 cents a piece... I know, big dissapointment.'
+          'Some changes have been made to the site. Mainly just bug fixes. Supply Line should now go fullscreen on Firefox browsers, text should scale with window size, and the return to <strong style="color: gold;">Spargles</strong> button in the top right now takes up the full button and uses the new logo. <br><br>Recently I found a really stupid game on Steam that frankly is just terrible. its called <strong style="color: gold;">"Literally Just Pixels on a Screen"</strong> and its one of those AFK steam trading games. I found it so poor in concept and execution that I decided to parody it. So here I introduce my totally original game, <strong style="color: gold;">"Literally Just Byleths on a Screen"</strong>. Its not a 1:1 copy of course, in fact Ive actually added some semblances of gameplay. Though at its core it isnt much of a game, so dont expect much (I did what a could... and felt like). <br><br>More serious games are on the way still, just felt like making this since its such a simple idea and I thought itd be funny. Sadly, you cannot sell your Byleths on the Steam Marketplace for 3 cents a piece... I know, big disappointment.'
         ]
       },
       {
         name: 'Site Updates and New Games',
         date: '12/12/26',
         paragraphs: [
-          'Hello everyone, some visual changes have been made to the site to better match the wider changes happening across Spargles right now. Nothing major, just a new background that I think livens the place up and some transparency changes to UI. As for new content, a new game has been listed: <strong style="color: gold;">Supply Line</strong>.<br><br> Supply Line was an idea a friend and I came up with several years ago back in Highschool to pass the time, and honestly it was a really simple concept so it was a perfect idea to execute into a game for here :D Something really cool about it, it is actually supports multiplayer, which was a pain to get working but should mean in the future it`ll be easier to add multiplayer to games. If you have any connection issues or errors please reach out to us. Our contact info, as always, is on the <strong style="color: gold;">Main Page</strong> of Spargles. There`s also out Youtube and Twitter.<br><br> As for other news, <strong style="color: gold;">Mee Mee Mini</strong> is nearing completion finally, despite having been in a nearly-finished limbo for many months now. It`s a personal favorite of mine so I can`t wait to get it out. <strong style="color: gold;">Roman Defense</strong> is also finally in proper development. It`s had a few failed attempts despite having a strong vidion but we`ve finally decided to handle it in HTML and JS as opposed to through flowlab. Oh yeah, <strong style="color: gold;">MusicBox: Puzzlebox</strong> has some new festive player cosmetuics! See you all next time!'
+          'Hello everyone, some visual changes have been made to the site to better match the wider changes happening across Spargles right now. Nothing major, just a new background that I think livens the place up and some transparency changes to UI. As for new content, a new game has been listed: <strong style="color: gold;">Supply Line</strong>.<br><br> Supply Line was an idea a friend and I came up with several years ago back in Highschool to pass the time, and honestly it was a really simple concept so it was a perfect idea to execute into a game for here :D Something really cool about it, it is actually supports multiplayer, which was a pain to get working but should mean in the future it`ll be easier to add multiplayer to games. If you have any connection issues or errors please reach out to us. Our contact info, as always, is on the <strong style="color: gold;">Main Page</strong> of Spargles. There`s also our Youtube and Twitter.<br><br> As for other news, <strong style="color: gold;">Mee Mee Mini</strong> is nearing completion finally, despite having been in a nearly-finished limbo for many months now. It`s a personal favorite of mine so I can`t wait to get it out. <strong style="color: gold;">Roman Defense</strong> is also finally in proper development. It`s had a few failed attempts despite having a strong vidion but we`ve finally decided to handle it in HTML and JS as opposed to through flowlab. Oh yeah, <strong style="color: gold;">MusicBox: Puzzlebox</strong> has some new festive player cosmetuics! See you all next time!'
         ]
       },
       {
@@ -616,7 +633,6 @@
       const game = gameData[gameId];
       if (!game || !game.src) return;
 
-      // Local HTML games get a larger window; external Flowlab embeds keep the small one
       const isHtmlGame = !/^https?:\/\//i.test(game.src);
       document.getElementById('game-modal').classList.toggle('html-game', isHtmlGame);
 
@@ -646,7 +662,6 @@
       const instruct = document.getElementById('fullscreen-instruct');
 
       const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
-      // Local HTML games (anything not a Flowlab embed) go fullscreen directly
       const currentGame = gameData[window._currentGameId];
       const isLocalHtmlGame = !!(currentGame && currentGame.src && !/^https?:\/\//i.test(currentGame.src));
       if (isTouchDevice || isLocalHtmlGame || ['supply-line', 'byleths'].includes(window._currentGameId)) {
@@ -715,6 +730,8 @@
       const playClickSound = new Audio('sound/click1.mp3');
       const buttonClickSound = new Audio('sound/click2.mp3');
       const meeMeeSound = new Audio('sound/meemee.mp3');
+      const bannerCount = bannerDots.length;          
+      const bannerLastIndex = bannerCount + 1;       
       let featuredBannerIndex = 1;
       let bannerIsAnimating = false;
 
@@ -723,7 +740,8 @@
           const savedSettings = JSON.parse(localStorage.getItem(settingsStorageKey) || '{}');
           if (typeof savedSettings.rainbow === 'boolean') rainbowToggle.checked = savedSettings.rainbow;
           if (typeof savedSettings.meeMeeMode === 'boolean') meeMeeModeToggle.checked = savedSettings.meeMeeMode;
-          if (typeof savedSettings.volume === 'number') {
+          const oldDefault = !savedSettings.volumeVersion && savedSettings.volume === 100;
+          if (typeof savedSettings.volume === 'number' && !oldDefault) {
             audioVolume.dataset.value = String(Math.max(0, Math.min(100, savedSettings.volume)));
           }
           if (typeof savedSettings.bottomBarHidden === 'boolean') bottomBarToggle.checked = savedSettings.bottomBarHidden;
@@ -732,7 +750,7 @@
       }
 
       function updateBannerDots() {
-        const activeIndex = (featuredBannerIndex - 1 + 3) % 3;
+        const activeIndex = (featuredBannerIndex - 1 + bannerCount) % bannerCount;
         bannerDots.forEach((dot, index) => {
           const isActive = index === activeIndex;
           dot.classList.toggle('active', isActive);
@@ -747,12 +765,12 @@
       }
 
       function moveBanner(index, animate = true) {
-        if (index < 0 || index > 4 || (animate && bannerIsAnimating)) return;
+        if (index < 0 || index > bannerLastIndex || (animate && bannerIsAnimating)) return;
         bannerIsAnimating = animate;
         setBannerControlsDisabled(animate);
         featuredBannerTrack.style.transition = animate ? '' : 'none';
         featuredBannerIndex = index;
-        featuredBannerTrack.style.transform = `translateX(-${featuredBannerIndex * 20}%)`;
+        featuredBannerTrack.style.transform = `translateX(-${featuredBannerIndex * (100 / (bannerCount + 2))}%)`;
         updateBannerDots();
       }
 
@@ -777,8 +795,8 @@
 
       featuredBannerTrack.addEventListener('transitionend', function(event) {
         if (event.propertyName !== 'transform') return;
-        if (featuredBannerIndex === 0 || featuredBannerIndex === 4) {
-          const realIndex = featuredBannerIndex === 0 ? 3 : 1;
+        if (featuredBannerIndex === 0 || featuredBannerIndex === bannerLastIndex) {
+          const realIndex = featuredBannerIndex === 0 ? bannerCount : 1;
           moveBanner(realIndex, false);
           featuredBannerTrack.offsetHeight;
           featuredBannerTrack.style.transition = '';
@@ -788,7 +806,7 @@
       });
 
       function applySiteSettings() {
-        const volume = Number(audioVolume.dataset.value || 100);
+        const volume = Number(audioVolume.dataset.value ?? 20);
         document.body.classList.toggle('rainbow-disabled', !rainbowToggle.checked);
         document.body.classList.toggle('bottom-bar-hidden', bottomBarToggle.checked);
         document.querySelectorAll('audio, video').forEach((media) => {
@@ -803,18 +821,19 @@
           rainbow: rainbowToggle.checked,
           meeMeeMode: meeMeeModeToggle.checked,
           volume,
+          volumeVersion: 2,
           bottomBarHidden: bottomBarToggle.checked
         }));
       }
 
       function changeAudioVolume(amount) {
-        const currentVolume = Number(audioVolume.dataset.value || 100);
+        const currentVolume = Number(audioVolume.dataset.value ?? 20);
         audioVolume.dataset.value = String(Math.max(0, Math.min(100, currentVolume + amount)));
         applySiteSettings();
       }
 
       function playUtilityClick() {
-        if (Number(audioVolume.dataset.value || 100) === 0) return;
+        if (Number(audioVolume.dataset.value ?? 20) === 0) return;
         const clickSound = meeMeeModeToggle.checked ? meeMeeSound : buttonClickSound;
         clickSound.currentTime = 0;
         clickSound.play().catch(() => {});
@@ -887,7 +906,7 @@
 
       document.addEventListener('click', function(event) {
         const clickedButton = event.target.closest('button');
-        if (clickedButton && !clickedButton.classList.contains('modal-btn') && Number(audioVolume.dataset.value || 100) > 0) {
+        if (clickedButton && !clickedButton.classList.contains('modal-btn') && Number(audioVolume.dataset.value ?? 20) > 0) {
           const clickSound = meeMeeModeToggle.checked
             ? meeMeeSound
             : clickedButton.classList.contains('play-btn') ? playClickSound : buttonClickSound;
@@ -943,7 +962,7 @@
       if (!row) return;
       const card = row.querySelector('.game-card');
       if (!card) return;
-      const scrollAmount = card.offsetWidth * 3.2; // scroll by ~3 cards
+      const scrollAmount = card.offsetWidth * 3.2; 
       row.scrollBy({ left: dir * scrollAmount, behavior: 'smooth' });
     }
   </script>

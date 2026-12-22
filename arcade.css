@@ -1032,15 +1032,15 @@ body.rainbow-disabled .bottom-bar-title {
 
 .featured-banner-track {
   display: flex;
-  width: 500%;
-  transform: translateX(-20%);
+  width: 600%;
+  transform: translateX(-16.6667%);
   transition: transform 0.9s ease-in-out;
 }
 
 .featured-banner-track img {
   display: block;
-  width: 20%;
-  flex: 0 0 20%;
+  width: 16.6667%;
+  flex: 0 0 16.6667%;
   height: auto;
 }
 
@@ -1240,8 +1240,12 @@ body.rainbow-disabled .bottom-bar-title {
   border: 2px solid #00b3ff;
 }
 .game-card img {
-  width: 10rem;
-  height: 10rem;
+  /* shrink with the card in narrow windows, stay square */
+  width: 100%;
+  max-width: 10rem;
+  height: auto;
+  aspect-ratio: 1;
+  box-sizing: border-box;
   object-fit: cover;
   border-radius: 0;
   background: #fff;
@@ -1734,31 +1738,23 @@ body.rainbow-disabled .bottom-bar-title {
   .site-tabs nav a { font-size: .8rem; }
 }
 
-.footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px 18px;
-    flex-wrap: wrap;
-    padding: 14px 16px max(14px, env(safe-area-inset-bottom));
-    background: rgba(0, 0, 0, 0.55);
-    color: var(--mute);
-    text-align: center;
+/* Footer: copied from the Spargles Terms page */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 32px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #9aa5b1;
+  font: 0.88rem "Instrument Sans", system-ui, sans-serif;
+  font-size: 14px;
+  text-align: center;
 }
-
-.footer a,
-.footer span {
-    color: var(--mute);
-    font-size: 0.88rem;
-}
-
-.footer a {
-    color: rgb(255, 34, 34);
-}
-
-.footer a:hover {
-    color: var(--moon);
-}
+.site-footer a { color: rgb(255, 34, 34); text-decoration: none; }
+.site-footer a:hover { color: #eef1ea; }
 
 /* Tabs centered in the header: equal side columns keep them in the middle */
 @media (min-width: 901px) {
