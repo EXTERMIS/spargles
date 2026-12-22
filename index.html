@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Orbitron:wght@400..900&family=Jersey+10&display=swap">
-  <link rel="stylesheet" href="/Dependencies/css/home.css?v=9">
+  <link rel="stylesheet" href="/Dependencies/css/home.css?v=10">
 </head>
 <body>
   <style>#embedim--snow { z-index: -1 !important; }</style>
@@ -44,11 +44,11 @@
       <div class="info">
         <h2>SPARGL</h2>
         <p class="sub">Tool Set</p>
-        <p class="desc">Tools created by Spargles that run 100% in the browser, and totally free!</p>
+        <p class="desc">Creative tools that run in your browser, including our Audio Lab and more!</p>
         <ul>
-          <li>Frequently updated programs from Spargles</li>
-          <li>Many programs will be created for various creative purposes</li>
-          <li>Try out the SPARGL: Audio Lab</li>
+          <li>Import audio and shape it with effects and presets</li>
+          <li>See the waveform, then play, loop or reverse it</li>
+          <li>Audio Lab is completely free, forever</li>
         </ul>
         <div class="row"><a class="btn" href="https://programs.spargles.com/Programs/Spargl/">Open SPARGL</a></div>
       </div>
@@ -97,6 +97,57 @@
       <a href="mailto:contact@spargles.com">Contact</a>
     </footer>
   </div>
+
+  <script>
+    (() => {
+      const grid = document.querySelector(".grid");
+      const wide = matchMedia("(min-width: 1100px) and (hover: hover)");
+      const still = matchMedia("(prefers-reduced-motion: reduce)");
+      const open = new Map();
+
+      grid.querySelectorAll(".program:not(.soon)").forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          if (!wide.matches) return;
+          let z = open.get(card);
+          if (!z) {
+            const el = card.cloneNode(true);
+            el.classList.add("zoom");
+            el.querySelectorAll("a").forEach((a) => (a.tabIndex = -1));
+            el.style.top = card.offsetTop + "px";
+            el.style.height = card.offsetHeight + "px";
+            const left = card.offsetLeft;
+            const right = grid.clientWidth - left - card.offsetWidth;
+            grid.append(el);
+            const anim = el.animate(
+              [
+                { clipPath: `inset(0 ${right}px 0 ${left}px round 14px)`, opacity: 0 },
+                { opacity: 1, offset: 0.35 },
+                { clipPath: "inset(0 0 0 0 round 14px)", opacity: 1 }
+              ],
+              { duration: still.matches ? 0 : 400, easing: "ease-in-out", fill: "both" }
+            );
+            z = { el, anim };
+            open.set(card, z);
+            anim.onfinish = () => {
+              if (anim.playbackRate < 0) { el.remove(); open.delete(card); }
+            };
+            el.addEventListener("mouseleave", () => {
+              el.style.pointerEvents = "none";
+              anim.reverse();
+            });
+          } else {
+            z.el.style.pointerEvents = "";
+            if (z.anim.playbackRate < 0) z.anim.reverse();
+          }
+        });
+      });
+
+      addEventListener("resize", () => {
+        open.forEach((z) => z.el.remove());
+        open.clear();
+      });
+    })();
+  </script>
 
 </body>
 </html>
