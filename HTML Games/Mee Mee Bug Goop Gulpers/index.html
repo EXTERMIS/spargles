@@ -17,11 +17,25 @@
     <ol id="lb-list"></ol>
   </aside>
 
+  <div id="best-hud" hidden></div>
+
+  <div id="team-hud" aria-label="Team scores" hidden></div>
+
   <canvas id="minimap" aria-label="Map showing your position"></canvas>
 
   <button id="menu-btn" type="button" hidden>Menu (u will die)</button>
 
   <div id="start-screen" class="overlay">
+    <div class="menu-wrap">
+    <aside class="menu-side" aria-label="Goop Pass and your skin">
+      <div class="side-box">
+        <button id="pass-btn" class="skins-btn" type="button">Goop Pass</button>
+        <p class="pass-progress" aria-label="Goop Pass completion"><span id="pass-done">0</span>/<span id="pass-total">0</span></p>
+      </div>
+      <div class="side-box">
+        <canvas id="skin-lineup" role="img" aria-label="Your skin: end, body and head"></canvas>
+      </div>
+    </aside>
     <div class="death-card menu-card">
       <h1 class="game-title">Mee Mee Bug Goop Gulpers</h1>
 
@@ -35,19 +49,30 @@
         <button id="skins-btn" class="skins-btn" type="button">
           <canvas id="skin-preview" aria-hidden="true"></canvas> Skins
         </button>
+        <button id="themes-btn" class="skins-btn" type="button">
+          <span id="theme-preview" class="checker" aria-hidden="true"></span> Themes
+        </button>
+        <button id="stats-btn" class="skins-btn" type="button">Stats</button>
         <button id="settings-btn" class="skins-btn" type="button">Settings</button>
-      </div>
-
-      <h2 id="mode-label">Game mode</h2>
-      <div id="mode-list" class="choices" role="group" aria-labelledby="mode-label">
-        <button type="button" data-mode="timed1">Timed 1:00</button>
-        <button type="button" data-mode="timed3">Timed 3:00</button>
-        <button type="button" data-mode="timed5">Timed 5:00</button>
-        <button type="button" data-mode="endless">Endless</button>
       </div>
 
       <button id="start-btn" type="button" disabled>Start</button>
       <p id="notice" role="status" hidden></p>
+    </div>
+    <aside class="menu-side menu-side-right">
+      <div class="side-box">
+        <h2 id="mode-label">Game mode</h2>
+        <div id="mode-list" class="choices" role="group" aria-labelledby="mode-label">
+          <button type="button" data-mode="timed1">Timed 1:00</button>
+          <button type="button" data-mode="timed3">Timed 3:00</button>
+          <button type="button" data-mode="timed5">Timed 5:00</button>
+          <button type="button" data-mode="rvb">RvB 3:00</button>
+          <button type="button" data-mode="small">Small 3:00</button>
+          <button type="button" data-mode="endless">Endless</button>
+          <button type="button" data-mode="smallendless">Small Endless</button>
+        </div>
+      </div>
+    </aside>
     </div>
   </div>
 
@@ -61,23 +86,79 @@
     </div>
   </div>
 
+  <div id="theme-screen" class="overlay" hidden>
+    <div class="death-card menu-card">
+      <h1 id="theme-label">Themes</h1>
+      <p class="coins"><img src="assets/coin.png" alt="Coins:"> <span id="theme-coins">0</span></p>
+      <div id="theme-list" class="choices" role="group" aria-labelledby="theme-label"></div>
+      <p id="theme-message" role="status"></p>
+      <button id="themes-back-btn" class="skins-btn" type="button">Back</button>
+    </div>
+  </div>
+
+  <div id="pass-screen" class="overlay" hidden>
+    <div class="death-card menu-card">
+      <h1 id="pass-label">Goop Pass</h1>
+      <p class="coins"><img src="assets/coin.png" alt="Coins:"> <span id="pass-coins">0</span></p>
+      <div id="pass-list" class="choices" role="group" aria-labelledby="pass-label"></div>
+      <p id="pass-message" role="status"></p>
+      <button id="pass-back-btn" class="skins-btn" type="button">Back</button>
+    </div>
+  </div>
+
+  <div id="stats-screen" class="overlay" hidden>
+    <div class="death-card menu-card">
+      <h1>Stats</h1>
+      <table id="stats-modes"></table>
+      <dl id="stats-totals"></dl>
+      <button id="stats-back-btn" class="skins-btn" type="button">Back</button>
+    </div>
+  </div>
+
   <div id="settings-screen" class="overlay" hidden>
     <div class="death-card menu-card">
       <h1 id="settings-label">Settings</h1>
-      <label for="volume-input">Music volume <strong id="volume-value">50%</strong></label>
+      <label for="volume-input">Music <strong id="volume-value">50%</strong></label>
       <input id="volume-input" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50%">
+
+      <label for="sfx-input">Sounds <strong id="sfx-value">50%</strong></label>
+      <input id="sfx-input" type="range" min="0" max="100" step="1" value="50">
+      <label for="ui-input">UI <strong id="ui-value">50%</strong></label>
+      <input id="ui-input" type="range" min="0" max="100" step="1" value="50">
+      <label class="toggle"><input id="gulp-toggle" type="checkbox" checked> Gulp sound</label>
+      <label class="toggle"><input id="death-toggle" type="checkbox"> Super hyper realistic death sounds that are real and immersive DLSS11</label>
+
+      <h2 id="controls-label">Controls</h2>
+      <div class="bind-list" role="group" aria-labelledby="controls-label">
+        <div class="bind-row"><span>Open chat</span><button id="bind-chat" class="bind-btn" type="button">Enter</button></div>
+        <div class="bind-row"><span>Boost</span><button id="bind-boost" class="bind-btn" type="button">Shift</button></div>
+      </div>
+      <p id="bind-message" role="status"></p>
+      <button id="bind-reset" class="skins-btn" type="button">Reset controls</button>
+      <button id="backup-btn" class="skins-btn" type="button">Backup Data</button>
+      <button id="load-btn" class="skins-btn" type="button">Load Data</button>
+      <input id="load-file" type="file" accept=".goop" hidden>
+      <p id="data-message" role="status"></p>
       <button id="settings-back-btn" class="skins-btn" type="button">Back</button>
     </div>
   </div>
 
   <div id="results-screen" class="overlay" hidden>
     <div class="death-card results-card">
-      <h1>Time's up!</h1>
+      <h1 id="results-title">Time's up!</h1>
+      <p id="team-result" hidden></p>
       <ol id="podium"></ol>
       <p class="coins"><img src="assets/coin.png" alt="Coins:"> <strong id="round-coins">+0</strong></p>
       <p>Next round in <strong id="next-round">10</strong></p>
       <button id="results-menu-btn" type="button">Main menu</button>
     </div>
+  </div>
+
+  <div id="chat" class="chat" hidden>
+    <ol id="chat-log" aria-live="polite" aria-label="Chat"></ol>
+    <form id="chat-form" autocomplete="off">
+      <input id="chat-input" type="text" maxlength="100" placeholder="Press Enter to chat" autocomplete="off" spellcheck="false" aria-label="Chat message">
+    </form>
   </div>
 
   <script src="filter.js"></script>

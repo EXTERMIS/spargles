@@ -2,7 +2,7 @@
 const MP = {
   MAX_PLAYERS: 6,
   MAX_ROOMS: 30,
-  SNAKES: 13,
+  SNAKES: 30,
   RATES: { 1: [0, 5], 2: [15, 10], 3: [12, 7], 4: [10, 6], 5: [8, 5], 6: [8, 4] },
 };
 const ORB_KEYS = [...ORB_COLORS.flatMap(c => ORB_SIZES.map(s => `orb_${c}_${s.name}`)), 'banunu'];
@@ -40,6 +40,82 @@ function subscribe(channel) {
 }
 const send = (channel, event, payload) => channel.send({ type: 'broadcast', event, payload });
 
+const chatEl = el('chat'), chatLog = el('chat-log'), chatForm = el('chat-form'), chatInput = el('chat-input');
+const chatState = { sentAt: 0, heard: new Map() };
+
+function chatShow(on) {
+  chatEl.hidden = !on;
+  if (!on) { chatLog.innerHTML = ''; chatState.heard.clear(); chatInput.value = ''; chatInput.blur(); }
+}
+
+function cleanChat(text) {
+  text = String(text || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
+  return text && !isBlockedName(text) ? text : '';
+}
+
+const chatTeam = (pid) => net.humanTeam[pid] || [...net.meta.values()].find(m => m.pid === pid)?.team || 0;
+function addChat(name, text, cls, team) {
+  const li = document.createElement('li');
+  if (cls) li.className = cls;
+  if (name) {
+    const who = document.createElement('span');
+    who.className = team ? `who t-${TEAM_NAMES[team].toLowerCase()}` : 'who';
+    who.textContent = `${name}${teamTag(team)}: `;
+    li.append(who);
+  }
+  li.append(document.createTextNode(text));
+  chatLog.append(li);
+  while (chatLog.children.length > 8) chatLog.firstChild.remove();
+}
+
+function onChat(msg) {
+  if (!net || !msg || typeof msg.id !== 'string' || typeof msg.text !== 'string' || msg.id === net.id) return;
+  const who = roster().find(p => p.id === msg.id);
+  if (!who) return;
+  const now = performance.now();
+  if (now - (chatState.heard.get(msg.id) || 0) < 600) return;
+  chatState.heard.set(msg.id, now);
+  const text = cleanChat(msg.text);
+  if (text) addChat(cleanName(who.name), text, '', chatTeam(msg.id));
+}
+
+function sendChat(raw) {
+  if (!net || !net.joined || !raw.trim()) return;
+  const text = cleanChat(raw);
+  if (!text) return addChat('', 'That message is not allowed.', 'sys');
+  const now = performance.now();
+  if (now - chatState.sentAt < 1000) return addChat('', 'Slow down.', 'sys');
+  chatState.sentAt = now;
+  send(net.room, 'chat', { id: net.id, text });
+  addChat(cleanName(playerName()), text, '', chatTeam(net.id));
+}
+
+chatForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  sendChat(chatInput.value);
+  chatInput.value = '';
+  chatInput.blur();
+});
+chatInput.addEventListener('focus', () => chatEl.classList.add('typing'));
+chatInput.addEventListener('blur', () => chatEl.classList.remove('typing'));
+chatInput.addEventListener('keydown', (e) => {
+  e.stopPropagation();
+  if (e.key === 'Escape') { chatInput.value = ''; chatInput.blur(); }
+});
+chatEl.addEventListener('pointerdown', (e) => e.stopPropagation());
+window.addEventListener('keydown', (e) => {
+  if (keyBindCode(e) === settings.binds.chat && net && net.joined && !chatEl.hidden && e.target === document.body) {
+    e.preventDefault();
+    chatInput.focus();
+  }
+});
+window.addEventListener('mousedown', (e) => {
+  if (mouseBindCode(e) === settings.binds.chat && net && net.joined && !chatEl.hidden && document.activeElement !== chatInput) {
+    e.preventDefault();
+    chatInput.focus();
+  }
+});
+
 function roster() {
   return Object.values(net.room.presenceState()).map(metas => metas[0])
     .sort((a, b) => (a.turn - b.turn) || a.id.localeCompare(b.id));
@@ -55,7 +131,7 @@ function newSession(mode, number) {
   return {
     id, mode, number, turn: 1, isHost: false, joined: false, hostId: null, phase: 'round',
     seq: 0, sendWait: 0, inputs: {}, wantSpawn: true, spawnAskedAt: 0, lastSeq: null, askedAt: 0,
-    meta: new Map(), views: new Map(), orbs: new Map(), mySnake: null,
+    meta: new Map(), views: new Map(), orbs: new Map(), mySnake: null, humanTeam: {}, teamTotals: null, kills: [], deaths: [],
     lastHeard: performance.now(), lastAngle: null, inputWait: 0, inputRate: 5,
     room: supa.channel(`goop:live:${mode}:${number}`, { config: { presence: { key: id } } }),
   };
@@ -72,10 +148,12 @@ async function findMatch(mode, skip = 0) {
     if (search !== searchId) return;
     for (let number = 1; number <= MP.MAX_ROOMS; number++) {
       if (number === skip) continue;
+      setArena(mode);
       const session = net = newSession(mode, number);
       let synced;
       const firstSync = new Promise(r => { synced = r; });
       session.room.on('presence', { event: 'sync' }, () => { synced(); if (net === session && session.joined) onRoster(); });
+      session.room.on('broadcast', { event: 'chat' }, ({ payload }) => { if (net === session && session.joined) onChat(payload); });
       session.room.on('broadcast', { event: 'snap' }, ({ payload }) => {
         if (net === session && !session.isHost && payload.h === session.hostId) onSnapshot(payload);
       });
@@ -91,6 +169,7 @@ async function findMatch(mode, skip = 0) {
         await session.room.track({ id: session.id, turn: session.turn, name: playerName(), skin: settings.skin });
         if (net !== session) return;
         session.joined = true;
+        chatShow(true);
         startTicker();
         onRoster();
         return;
@@ -113,6 +192,7 @@ function closeMatch() {
   if (!net) return;
   const old = net;
   net = null;
+  chatShow(false);
   stopTicker();
   const channels = [old.room, old.up, ...Object.values(old.inputs).map(i => i.channel)].filter(Boolean);
   leaving = Promise.all(channels.map(c => supa.removeChannel(c))).catch(() => {});
@@ -134,7 +214,7 @@ function netQuitRound() {
   orbs.length = 0;
   respawnQueue.length = 0;
   player = null;
-  for (let i = 0; i < CONFIG.ORB_TARGET; i++) spawnNaturalOrb();
+  for (let i = 0; i < orbTarget(); i++) spawnNaturalOrb();
   showMenu();
 }
 
@@ -183,13 +263,16 @@ function becomeHost() {
     s.desired = s.angle;
     if (typeof meta.look === 'number') {
       s.bot = BOT_ROSTER[meta.look];
+      s.bot.name = meta.name;
       s.bot.skin = meta.skin;
+      s.bot.team = meta.team;
       s.bot.sprites = s.sprites;
-      s.ai = botAi(s, s.bot);
+      s.brain = botBrain(s, s.bot);
     } else {
       s.human = meta.pid;
+      net.humanTeam[meta.pid] = meta.team;
       s.skin = meta.look;
-      s.ai = null;
+      s.brain = null;
     }
   }
   nextId = Math.max(nextId, ...snakes.map(s => s.id + 1));
@@ -216,12 +299,13 @@ function becomeGuest() {
 }
 
 function enterGame() {
+  stopVictory();
   state = 'playing';
   paidOut = false;
   setSearching(false);
-  startScreen.hidden = resultsScreen.hidden = skinScreen.hidden = true;
+  startScreen.hidden = resultsScreen.hidden = skinScreen.hidden = themeScreen.hidden = passScreen.hidden = statsScreen.hidden = true;
   document.body.classList.remove('in-menu');
-  timerEl.hidden = net.mode === 'endless';
+  timerEl.hidden = isEndless(net.mode);
   menuBtn.hidden = false;
   if (document.activeElement) document.activeElement.blur();
 }
@@ -230,22 +314,27 @@ const humanSnake = (id) => snakes.find(s => s.human === id && s.alive);
 
 function spawnHuman(id, name, skin) {
   if (humanSnake(id)) return;
-  const s = createSnake({ name, isPlayer: id === net.id, goop: 0, sprites: playerSkins[skin] });
-  s.ai = null;
+  const team = net.mode === 'rvb' ? pickHumanTeam() : 0;
+  net.humanTeam[id] = team;
+  const s = createSnake({ name, isPlayer: id === net.id, goop: 0, team, sprites: teamSprites(playerSkins[skin], team) });
+  s.brain = null;
   s.human = id;
   s.skin = skin;
   if (id === net.id) player = s;
 }
 function removeHuman(id) {
   const i = snakes.findIndex(s => s.human === id);
-  if (i >= 0) { snakes[i].alive = false; snakes.splice(i, 1); }
+  if (i < 0) return;
+  if (net.phase === 'round') killSnake(snakes[i]);
+  snakes[i].alive = false;
+  snakes.splice(i, 1);
 }
 
 function onInput(id, msg) {
   const input = net.inputs[id];
   if (!input || !msg) return;
   const s = humanSnake(id);
-  if (msg.t === 'in' && s && Number.isFinite(msg.a)) s.desired = msg.a;
+  if (msg.t === 'in' && s && Number.isFinite(msg.a)) { s.desired = msg.a; s.boosting = msg.b === 1; }
   if (msg.t === 'spawn' && net.phase === 'round') spawnHuman(id, input.name, input.skin);
   if (msg.t === 'quit') removeHuman(id);
   if (msg.t === 'resync') net.wantFull = true;
@@ -254,26 +343,34 @@ function onInput(id, msg) {
 const activeBots = () => [...snakes.filter(s => s.alive && s.bot).map(s => s.bot), ...respawnQueue.map(r => r.bot)];
 
 function balanceBots(delay) {
-  const want = MP.SNAKES - snakes.filter(s => s.alive && s.human).length;
+  const rvb = net.mode === 'rvb';
+  const want = (rvb ? CONFIG.RVB_SNAKES : isSmallMode(net.mode) ? CONFIG.SMALL_SNAKES : MP.SNAKES) - snakes.filter(s => s.alive && s.human).length;
   for (let extra = activeBots().length - want; extra > 0; extra--) {
-    if (respawnQueue.length) { respawnQueue.pop(); continue; }
-    const weakest = snakes.filter(s => s.alive && s.bot).sort((a, b) => a.goop - b.goop)[0];
+    const c = rvb ? teamCounts() : null;
+    const big = rvb ? (c[1] >= c[2] ? 1 : 2) : 0;
+    const fromTeam = (b) => !rvb || b.team === big;
+    const queued = respawnQueue.findIndex(r => fromTeam(r.bot));
+    if (queued >= 0) { respawnQueue.splice(queued, 1); continue; }
+    const pool = snakes.filter(s => s.alive && s.bot && fromTeam(s.bot));
+    const weakest = (pool.length ? pool : snakes.filter(s => s.alive && s.bot)).sort((a, b) => a.goop - b.goop)[0];
     weakest.alive = false;
     snakes.splice(snakes.indexOf(weakest), 1);
   }
   const active = activeBots();
-  for (const bot of BOT_ROSTER.filter(b => !active.includes(b)).slice(0, Math.max(0, want - active.length))) {
+  for (const bot of botOrder(net.mode).filter(b => !active.includes(b)).slice(0, Math.max(0, want - active.length))) {
     if (delay) respawnQueue.push({ bot, wait: delay });
     else spawnBot(gameImages, bot);
   }
 }
 
 function hostStartRound() {
+  stopVictory();
+  net.humanTeam = {};
   snakes.length = 0;
   orbs.length = 0;
   respawnQueue.length = 0;
   resetBanunuWait();
-  for (let i = 0; i < CONFIG.ORB_TARGET; i++) spawnNaturalOrb();
+  for (let i = 0; i < orbTarget(); i++) spawnNaturalOrb();
   spawnHuman(net.id, playerName(), settings.skin);
   for (const [id, input] of Object.entries(net.inputs)) spawnHuman(id, input.name, input.skin);
   balanceBots(0);
@@ -289,28 +386,32 @@ function hostEndRound() {
   const people = [[net.id, { name: playerName(), skin: settings.skin }], ...Object.entries(net.inputs)];
   const goopOf = (s) => s && s.alive ? s.goop : 0;
   const entries = [
-    ...people.map(([id, p]) => ({ pid: id, name: p.name, look: p.skin, goop: goopOf(humanSnake(id)) })),
-    ...activeBots().map(b => ({ name: b.name, look: BOT_ROSTER.indexOf(b), skin: b.skin, goop: goopOf(snakes.find(s => s.bot === b)) })),
+    ...people.map(([id, p]) => ({ pid: id, name: p.name, look: p.skin, goop: goopOf(humanSnake(id)), team: net.humanTeam[id] || 0 })),
+    ...activeBots().map(b => ({ name: b.name, look: BOT_ROSTER.indexOf(b), skin: b.skin, goop: goopOf(snakes.find(s => s.bot === b)), team: b.team || 0 })),
   ];
   entries.sort((a, b) => b.goop - a.goop);
   net.phase = 'results';
-  net.podium = entries.slice(0, 3);
+  net.podium = entries.slice(0, 5);
+  net.teamTotals = net.mode === 'rvb' ? teamTotals(entries) : null;
   resultsLeft = CONFIG.RESULTS_SECONDS;
-  showResults(net.podium, goopOf(player));
+  showResults(net.podium, goopOf(player), net.teamTotals);
 }
 
-function showResults(top, myGoop) {
+function showResults(top, myGoop, totals) {
+  if (state === 'dying') return;
   const played = state === 'playing';
   state = 'results';
   const place = top.findIndex(e => e.pid === net.id);
-  const earned = played ? cashOut(myGoop, place) : 0;
+  const earned = played ? cashOut(myGoop, place, teamWon(totals, player && player.team)) : 0;
   roundCoins.textContent = `+${earned}`;
   drawPodium(top.map(e => ({
-    name: cleanName(e.name), me: e.pid === net.id, goop: e.goop,
-    head: playerSkins[cleanSkin(typeof e.look === 'number' ? e.skin : e.look)].head,
+    name: typeof e.look === 'number' ? String(e.name).slice(0, 24) : cleanName(e.name), me: e.pid === net.id, team: e.team, goop: e.goop,
+    head: teamSprites(playerSkins[cleanSkin(typeof e.look === 'number' ? e.skin : e.look)], e.team).head,
   })));
+  setTeamResult(totals || null);
+  playVictory();
   setSearching(false);
-  startScreen.hidden = skinScreen.hidden = true;
+  startScreen.hidden = skinScreen.hidden = themeScreen.hidden = passScreen.hidden = statsScreen.hidden = true;
   document.body.classList.remove('in-menu');
   menuBtn.hidden = true;
   resultsScreen.hidden = false;
@@ -320,8 +421,8 @@ function hostUpdate(dt) {
   if (net.phase === 'round') {
     balanceBots(CONFIG.BOT_RESPAWN_MS / 1000);
     stepWorld(dt);
-    if (state === 'playing' && player && !player.alive) { netQuitRound(); return; }
-    if (net.mode !== 'endless') {
+    if (state === 'playing' && player && !player.alive) die();
+    if (!isEndless(net.mode)) {
       timeLeft = Math.max(0, timeLeft - dt);
       updateTimer();
       if (timeLeft === 0) hostEndRound();
@@ -338,6 +439,7 @@ function hostUpdate(dt) {
   const rate = players === 1 ? 0 : net.phase === 'round' ? MP.RATES[players][0] : 2;
   net.sendWait = rate ? 1 / rate : 0.5;
   if (rate) send(net.room, 'snap', makeSnapshot(players));
+  else net.deaths.length = 0;
 }
 
 let nextOrbId = 1;
@@ -349,20 +451,23 @@ function makeSnapshot(players) {
     h: net.id, q: ++net.seq, full, ph: net.phase, tl: +timeLeft.toFixed(2),
     ir: MP.RATES[players][1], s: [], m: [], a: [], r: [],
   };
-  if (net.phase === 'results') { snap.pod = net.podium; snap.rl = resultsLeft; }
+  if (net.phase === 'results') { snap.pod = net.podium; snap.rl = resultsLeft; snap.tt = net.teamTotals; }
+  snap.k = net.kills.splice(0);
+  snap.d = net.deaths.splice(0);
   for (const s of snakes) {
     if (!s.alive) continue;
-    snap.s.push([s.id, Math.round(s.x), Math.round(s.y), +s.angle.toFixed(2), s.goop, s.eating > 0 ? 1 : 0]);
+    snap.s.push([s.id, Math.round(s.x), Math.round(s.y), +s.angle.toFixed(2), s.goop, s.eating > 0 ? 1 : 0, s.boostOn ? 1 : 0]);
     if (!net.known.has(s.id)) {
       net.known.add(s.id);
-      snap.m.push([s.id, s.name, s.bot ? BOT_ROSTER.indexOf(s.bot) : s.skin, s.human || null, s.bot ? s.bot.skin : null]);
+      snap.m.push([s.id, s.name, s.bot ? BOT_ROSTER.indexOf(s.bot) : s.skin, s.human || null, s.bot ? s.bot.skin : null, s.team || 0]);
     }
   }
   const now = new Set();
   for (const o of orbs) {
     o.id ||= nextOrbId++;
     now.add(o.id);
-    if (!net.sent.has(o.id)) snap.a.push([o.id, Math.round(o.x), Math.round(o.y), ORB_KEYS.indexOf(o.key), o.natural ? 1 : 0]);
+    if (!net.sent.has(o.id) || o.moved) snap.a.push([o.id, Math.round(o.x), Math.round(o.y), ORB_KEYS.indexOf(o.key), o.natural ? 1 : 0]);
+    o.moved = false;
   }
   for (const id of net.sent) if (!now.has(id)) snap.r.push(id);
   net.sent = now;
@@ -377,6 +482,12 @@ function onSnapshot(snap) {
     return;
   }
   net.lastSeq = snap.q;
+  for (const [pid, coins] of snap.k || []) if (pid === net.id) addCoins(coins);
+  for (const [x, y, id] of snap.d || []) {
+    const gone = net.views.get(id);
+    if (gone && !gone.isPlayer) burst(gone);
+    playDeath(x, y);
+  }
   const before = net.phase;
   net.phase = snap.ph;
   if (snap.pod) net.podium = snap.pod;
@@ -385,33 +496,35 @@ function onSnapshot(snap) {
   updateTimer();
 
   if (snap.full) { net.meta.clear(); net.orbs.clear(); }
-  for (const [id, name, look, pid, skin] of snap.m) {
-    net.meta.set(id, { name: typeof look === 'number' ? BOT_ROSTER[look].name : cleanName(name), look, pid, skin });
+  for (const [id, name, look, pid, skin, team] of snap.m) {
+    net.meta.set(id, { name: typeof look === 'number' ? String(name).slice(0, 24) : cleanName(name), look, pid, skin, team: team || 0 });
   }
   for (const [id, x, y, k, natural] of snap.a) {
     const key = ORB_KEYS[k];
     const value = key === 'banunu' ? CONFIG.BANUNU_GOOP : ORB_SIZES.find(z => key.endsWith(z.name)).value;
-    net.orbs.set(id, { id, x, y, key, value, natural: !!natural });
+    const old = net.orbs.get(id);
+    net.orbs.set(id, { id, x, y, key, value, natural: !!natural, px: old && (old.px ?? old.x), py: old && (old.py ?? old.y) });
   }
   for (const id of snap.r) net.orbs.delete(id);
   orbs.length = 0;
   for (const o of net.orbs.values()) orbs.push(o);
 
   const seen = new Set();
-  for (const [id, x, y, angle, goop, eating] of snap.s) {
+  for (const [id, x, y, angle, goop, eating, boosting] of snap.s) {
     const meta = net.meta.get(id);
     if (!meta) continue;
     seen.add(id);
     let s = net.views.get(id);
     if (!s) {
       s = {
-        id, name: meta.name, isPlayer: meta.pid === net.id, x, y, angle, goop, alive: true, segs: [], pts: [],
-        sprites: playerSkins[cleanSkin(typeof meta.look === 'number' ? meta.skin : meta.look)],
+        id, name: meta.name, isPlayer: meta.pid === net.id, x, y, angle, goop, alive: true, segs: [], pts: [], team: meta.team,
+        sprites: teamSprites(playerSkins[cleanSkin(typeof meta.look === 'number' ? meta.skin : meta.look)], meta.team),
       };
       layTrail(s, x, y, angle);
       net.views.set(id, s);
     }
-    s.tx = x; s.ty = y; s.ta = angle; s.goop = goop;
+    if (s.isPlayer && goop > s.goop) playGulp();
+    s.tx = x; s.ty = y; s.ta = angle; s.goop = goop; s.remoteBoost = !!boosting;
     if (eating) s.eating = CONFIG.EAT_FACE_SECONDS;
   }
   for (const id of net.views.keys()) if (!seen.has(id)) net.views.delete(id);
@@ -424,14 +537,15 @@ function onSnapshot(snap) {
     net.mySnake = mine.id;
     net.lastGoop = mine.goop;
     net.wantSpawn = false;
-    if (snap.ph === 'round' && state !== 'playing') enterGame();
+    if (snap.ph === 'round' && state !== 'playing' && state !== 'dying') enterGame();
   }
   if (snap.ph === 'results') {
-    if (before !== 'results') { showResults(snap.pod, mine ? mine.goop : 0); net.mySnake = null; }
+    if (before !== 'results') { showResults(snap.pod, mine ? mine.goop : 0, snap.tt); net.mySnake = null; }
     resultsLeft = snap.rl;
   } else if (!mine && net.mySnake !== null && state === 'playing') {
-    cashOut(net.lastGoop);
-    netQuitRound();
+    player.goop = net.lastGoop;
+    player.alive = false;
+    die();
   }
 }
 
@@ -462,14 +576,16 @@ function guestUpdate(dt) {
   if (net.phase !== 'round') return;
   const maxTurn = CONFIG.TURN_RATE * dt, ease = Math.min(1, dt * 6);
   for (const s of snakes) {
-    s.tx += Math.cos(s.ta) * CONFIG.SPEED * dt;
-    s.ty += Math.sin(s.ta) * CONFIG.SPEED * dt;
     const mine = s === player && state === 'playing';
+    s.boostOn = mine ? boostHeld && s.goop > 0 : s.remoteBoost;
+    const speed = snakeSpeed(s);
+    s.tx += Math.cos(s.ta) * speed * dt;
+    s.ty += Math.sin(s.ta) * speed * dt;
     s.desired = s.angle;
     const goal = mine ? Math.atan2(pointer.y - canvas.height / 2, pointer.x - canvas.width / 2) : s.ta;
     s.angle += Math.max(-maxTurn, Math.min(maxTurn, angleDiff(goal, s.angle)));
-    s.x += Math.cos(s.angle) * CONFIG.SPEED * dt;
-    s.y += Math.sin(s.angle) * CONFIG.SPEED * dt;
+    s.x += Math.cos(s.angle) * speed * dt;
+    s.y += Math.sin(s.angle) * speed * dt;
     if (Math.hypot(s.tx - s.x, s.ty - s.y) > 200) layTrail(s, s.tx, s.ty, s.ta);
     else { s.x += (s.tx - s.x) * ease; s.y += (s.ty - s.y) * ease; }
     s.eating = Math.max(0, (s.eating || 0) - dt);
@@ -480,10 +596,12 @@ function guestUpdate(dt) {
   net.inputWait -= dt;
   if (state === 'playing' && player && net.inputWait <= 0) {
     const a = +Math.atan2(pointer.y - canvas.height / 2, pointer.x - canvas.width / 2).toFixed(2);
-    if (net.lastAngle === null || Math.abs(angleDiff(a, net.lastAngle)) > 0.04) {
+    const b = boostHeld ? 1 : 0;
+    if (net.lastAngle === null || Math.abs(angleDiff(a, net.lastAngle)) > 0.04 || b !== (net.lastBoost || 0)) {
       net.lastAngle = a;
+      net.lastBoost = b;
       net.inputWait = 1 / net.inputRate;
-      send(net.up, 'in', { t: 'in', a });
+      send(net.up, 'in', { t: 'in', a, b });
     }
   }
 }
