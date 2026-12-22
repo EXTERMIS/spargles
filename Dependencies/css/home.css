@@ -553,71 +553,40 @@ a.btn:hover {
   }
 }
 
-/* ---- hover a program: it fills its row ---- */
-@media (min-width: 1100px) and (hover: hover) {
-  .grid {
-    position: relative;
-  }
-
-  /* fixed slots, so the other cards don't move when one expands */
-  .program:nth-child(4n+1) { grid-column: 1; --l: 0%; --r: 75%; }
-  .program:nth-child(4n+2) { grid-column: 2; --l: 25%; --r: 50%; }
-  .program:nth-child(4n+3) { grid-column: 3; --l: 50%; --r: 25%; }
-  .program:nth-child(4n+4) { grid-column: 4; --l: 75%; --r: 0%; }
-  .program:nth-child(-n+4) { grid-row: 1 / 2; }
-  .program:nth-child(n+5):nth-child(-n+8) { grid-row: 2 / 3; }
-  .program:nth-child(n+9):nth-child(-n+12) { grid-row: 3 / 4; }
-  .program:nth-child(n+13):nth-child(-n+16) { grid-row: 4 / 5; }
-  .program:nth-child(n+17):nth-child(-n+20) { grid-row: 5 / 6; }
-  .program:nth-child(n+21):nth-child(-n+24) { grid-row: 6 / 7; }
-
-  .program:not(.soon):hover {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    grid-column: 1 / -1;
-    flex-direction: row;
-    gap: 24px;
-    animation: expand .3s ease;
-  }
-
-  /* a card alone on the last row just widens where it is */
-  .program:nth-child(4n+5):last-child:not(.soon):hover {
-    position: relative;
-  }
-
-  .program:not(.soon):hover .shot {
-    flex: 2 1 0;
-    background: #000;
-  }
-
-  .program:not(.soon):hover .shot img {
-    object-fit: contain;
-    object-position: center;
-    transform: none;
-  }
-
-  .program:not(.soon):hover .info {
-    flex: 1 1 0;
-    justify-content: center;
-  }
-
-  .program:not(.soon):hover .info ul {
-    display: block;
-  }
-
-  .program:not(.soon):hover .row {
-    margin-top: 0;
-  }
-
-  @keyframes expand {
-    from { clip-path: inset(0 var(--r) 0 var(--l) round 14px); }
-    to { clip-path: inset(0 0 0 0 round 14px); }
-  }
+/* ---- hover a program: an enlarged copy fills the row (script in index.html) ---- */
+.grid {
+  position: relative;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .program:not(.soon):hover {
-    animation: none !important;
-  }
+.program.zoom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  flex-direction: row;
+  gap: 24px;
+}
+
+.program.zoom .shot {
+  flex: 2 1 0;
+  background: #000;
+}
+
+.program.zoom .shot img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+.program.zoom .info {
+  flex: 1 1 0;
+  justify-content: center;
+}
+
+.program.zoom .info ul {
+  display: block;
+}
+
+.program.zoom .row {
+  margin-top: 0;
 }
