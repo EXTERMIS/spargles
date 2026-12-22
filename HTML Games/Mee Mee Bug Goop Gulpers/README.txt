@@ -49,7 +49,9 @@ Tuning lives in the CONFIG block at the top of game.js.
 Live matches (net.js)
   Start joins a public match for the chosen mode, or opens one if none has room.
   Each person takes a bot's place (30 snakes total, 10 in Small; up to 6 people per match).
-  Dying or pressing Menu leaves the match. If the host leaves, the next player takes over.
+  Dying or pressing Menu leaves the match. If the host dies or leaves, their tab keeps the match
+  running for 30 seconds (LINGER_MS in net.js). The first player to hop in becomes the host.
+  Picking a different game mode or closing the tab ends it right away.
   If Supabase can't be reached, you play offline against bots.
   Uses Realtime broadcast and presence only (no tables). supabase-config.js points at
   this game's own Supabase project; public channel access must be allowed there.

@@ -1016,7 +1016,7 @@ let menuShownAt = 0;
 function showMenu() {
   if (state === 'dying') return;
   if (state === 'playing' && player) return die();
-  if (net) return netQuitRound();
+  if (net && !net.ghost) return netQuitRound();
   skinScreen.hidden = themeScreen.hidden = true;
   settingsScreen.hidden = true;
   passScreen.hidden = true;
@@ -1504,7 +1504,10 @@ function showPassTier(i) {
 document.getElementById('pass-btn').addEventListener('click', () => openPass(true));
 document.getElementById('pass-back-btn').addEventListener('click', () => openPass(false));
 for (const b of modeButtons) {
-  b.addEventListener('click', () => { settings.mode = b.dataset.mode; saveSettings(); markChoices(); });
+  b.addEventListener('click', () => {
+    settings.mode = b.dataset.mode; saveSettings(); markChoices();
+    if (net && net.ghost && net.mode !== settings.mode) endGhost();
+  });
 }
 
 let buying = null;
@@ -1582,7 +1585,7 @@ document.getElementById('stats-back-btn').addEventListener('click', () => openSt
 
 const booting = () => !!document.getElementById('boot');
 function pressStart() {
-  if (net || startBtn.disabled || state !== 'title' || !gameImages || booting() || !skinScreen.hidden || !themeScreen.hidden || !settingsScreen.hidden || !passScreen.hidden || !statsScreen.hidden || startScreen.hidden) return;
+  if ((net && !net.ghost) || startBtn.disabled || state !== 'title' || !gameImages || booting() || !skinScreen.hidden || !themeScreen.hidden || !settingsScreen.hidden || !passScreen.hidden || !statsScreen.hidden || startScreen.hidden) return;
   if (!checkName()) return;
   if (performance.now() - menuShownAt < 500) return;
   nameInput.blur();
@@ -1758,7 +1761,7 @@ menuBtn.addEventListener('click', showMenu);
 document.getElementById('results-menu-btn').addEventListener('click', showMenu);
 window.addEventListener('keydown', e => {
   if (e.code === 'Escape') {
-    if (net && state === 'title') return netQuitRound();
+    if (net && !net.ghost && state === 'title') return netQuitRound();
     if (state !== 'title') showMenu(); else if (!skinScreen.hidden) openSkins(false); else if (!themeScreen.hidden) openThemes(false); else if (!settingsScreen.hidden) openSettings(false); else if (!passScreen.hidden) openPass(false); else if (!statsScreen.hidden) openStats(false);
     return;
   }
