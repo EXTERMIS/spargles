@@ -1475,3 +1475,28 @@ a.more-card:focus-visible {
         aspect-ratio: auto;
       }
     }
+
+/* text highlights for the updates log: use {name:text} in updates.js */
+.hl-gold { color: #ffd400; }
+.hl-red { color: #ff4d4d; }
+.hl-green { color: #3ddc84; }
+.hl-blue { color: #5aa9ff; }
+.hl-cyan { color: #3fe0e8; }
+.hl-purple { color: #b98cff; }
+.hl-pink { color: #ff7ac3; }
+.hl-orange { color: #ff9f43; }
+.hl-bold { font-weight: 700; }
+.hl-italic { font-style: italic; }
+.hl-underline { text-decoration: underline; text-underline-offset: 3px; }
+.hl-strike { text-decoration: line-through; }
+.hl-big { font-size: 1.3em; }
+.hl-pixel { font-family: "Jersey 10", sans-serif; font-size: 1.3em; letter-spacing: .03em; }
+/* mark: a see-through box in whatever color the text is */
+.hl-mark { padding: 0 4px; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); }
+.hl-glow { text-shadow: 0 0 8px currentColor; }
+.hl-rainbow {
+  background: linear-gradient(90deg, #ff4d4d, #ff9f43, #ffd400, #3ddc84, #5aa9ff, #b98cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
