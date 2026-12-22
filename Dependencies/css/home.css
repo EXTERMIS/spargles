@@ -61,12 +61,21 @@ a:hover {
   padding-top: max(14px, env(safe-area-inset-top));
 }
 
-/* the logo sits to the side so it doesn't push the links off center or make the bar taller */
+/* title on the left and logo on the right, so the links stay centered */
+.top h1,
 .brand {
   position: absolute;
-  left: clamp(16px, 4vw, 56px);
   top: 50%;
   transform: translateY(-50%);
+}
+
+.top h1 {
+  left: clamp(16px, 4vw, 56px);
+  font-size: 1.6rem;
+}
+
+.brand {
+  right: clamp(16px, 4vw, 56px);
 }
 
 .brand img {
@@ -441,8 +450,8 @@ a.btn:hover {
 
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    /* 162px = intro + spacing + footer. A row grows if its text needs more room. */
-    grid-auto-rows: minmax(min(100cqh - 162px, 560px), auto);
+    /* 150px = intro + spacing + footer. A row grows if its text needs more room. */
+    grid-auto-rows: minmax(min(100cqh - 150px, 560px), auto);
   }
 
   /* the screenshot takes whatever height is left over */
@@ -507,16 +516,33 @@ a.btn:hover {
   }
 }
 
-/* navbar on narrower screens: logo goes back in line so it can't overlap the links */
-@media (max-width: 800px) {
+/* navbar on narrower screens: title and logo share the top line, links go underneath */
+@media (max-width: 880px) {
+  .top {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 6px;
+  }
+
+  .top h1,
   .brand {
     position: static;
     transform: none;
   }
+
+  .brand {
+    order: 1;
+  }
+
+  .top nav {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+  }
 }
 
-@media (min-width: 521px) and (max-width: 800px) {
-  .top {
+@media (max-width: 520px) {
+  .top nav {
     justify-content: space-between;
   }
 }
