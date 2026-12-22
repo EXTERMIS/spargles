@@ -1,3 +1,10 @@
+/* HIGHLIGHTS: write {style:your text} inside any title or note.
+   Colors: gold red green blue cyan purple pink orange
+   Styles: bold italic underline strike big pixel mark glow rainbow
+   Combine them with spaces:
+     "{gold bold:Mee Mee Bug Mini} is out now, {pixel rainbow:go play!}"
+     "{green mark:Fixed} the {red strike:old} navbar"
+   Don't put { } inside the highlighted text. */
 window.SPARGLES_UPDATES = [
   { date: "Dec 22, 2026", title: "General Update", notes: ["Programs page slightly re-worked again", "Accounts are open for creation again, but the rate limit is currently 2 per hour. We're working on increasing this over time.", "x"] },
   { date: "Dec 21, 2026", title: "General Update", notes: ["Snow finally added to the rest of the subpages", "Fixed scrollbars on many subpages to match the main site, they are currently not cut by the header and will be soon", "Fixed some subpages using the old Tab Icon", "Fixed some subpages using the old navbar rather than the new one", "Programs page now properly links to the Terms of Service", "New Progams page", "Footer now links to Privacy Policy" ,"New Privacy Policy and Terms of Service!"] },
