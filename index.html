@@ -558,6 +558,21 @@
     const seenAt = updates.findIndex((u) => upId(u) === upGet());
     const newCount = !updates.length ? 0 : seenAt === -1 ? 1 : seenAt;
 
+    /* turns {gold bold:some text} from updates.js into a styled span. Anything else stays plain text. */
+    const upStyles = ["gold", "red", "green", "blue", "cyan", "purple", "pink", "orange", "bold", "italic", "underline", "strike", "big", "mark", "glow", "rainbow", "pixel"];
+    const upText = (el, text) => {
+      const parts = String(text).split(/(\{[a-z ]+:[^{}]*\})/g);
+      parts.forEach((part) => {
+        const m = part.match(/^\{([a-z ]+):([^{}]*)\}$/);
+        const names = m ? m[1].trim().split(/ +/) : [];
+        if (!m || !names.every((n) => upStyles.includes(n))) { el.append(part); return; }
+        const span = document.createElement("span");
+        span.className = names.map((n) => "hl-" + n).join(" ");
+        span.textContent = m[2];
+        el.append(span);
+      });
+    };
+
     updates.forEach((u, idx) => {
       const li = document.createElement("li");
       const meta = document.createElement("div");
@@ -570,9 +585,9 @@
         meta.append(tag);
       }
       const h3 = document.createElement("h3");
-      h3.textContent = u.title;
+      upText(h3, u.title);
       const ul = document.createElement("ul");
-      (u.notes || []).forEach((n) => { const item = document.createElement("li"); item.textContent = n; ul.append(item); });
+      (u.notes || []).forEach((n) => { const item = document.createElement("li"); upText(item, n); ul.append(item); });
       li.append(meta, h3, ul);
       upList.append(li);
     });
