@@ -22,6 +22,8 @@ window.SPARGLES_AVATARS = [
   "sunset.svg",
   "mountain.svg",
   "murphy.png",
+  "MrMb.png",
+  "Mascot-Glow.png",
 ];
 
 /* Shows the user's picture inside el, or the first letter of their name if they have none.
