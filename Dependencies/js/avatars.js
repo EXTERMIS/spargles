@@ -24,6 +24,8 @@ window.SPARGLES_AVATARS = [
 
 window.SPARGLES_ADMIN_AVATARS = [
   "MrMb.png",
+  "BOB.jpg",
+  "BEAT.jpg",
   "murphy.png",
 ];
 
