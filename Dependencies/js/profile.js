@@ -1,11 +1,9 @@
 (() => {
   "use strict";
 
-  /* Same Supabase project as Dependencies/js/account.js (these two values are public by design). */
   const SUPABASE_URL = "https://wzglbwbxbbwwqtulwmah.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_K81NtF6IW4zXX34tE9-5Hg_mAjZroqW";
 
-  /* Usernames: 3 to 20 characters (letters, numbers, spaces, dots, dashes, underscores). */
   const NAME_RE = /^[A-Za-z0-9_. -]{3,20}$/;
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -21,7 +19,6 @@
     show("message");
   };
 
-  /* Which profile was asked for: /profile/<id> (the 404 page forwards it as ?id=<id>), or none. */
   const fromPath = location.pathname.match(/^\/profile\/([^/?#]+)/);
   const wantedId = ((fromPath && decodeURIComponent(fromPath[1])) || new URLSearchParams(location.search).get("id") || "").trim();
 
@@ -46,9 +43,8 @@
     el.dataset.kind = kind || "info";
   };
 
-  /* The picture choices: the first letter, then everything listed in avatars.js. */
   const renderPics = (user, name) => {
-    const list = window.SPARGLES_AVATARS || [];
+    const list = [...(window.SPARGLES_AVATARS || []), ...(isAdmin ? window.SPARGLES_ADMIN_AVATARS || [] : [])];
     const saved = (user.user_metadata || {}).avatar;
     const current = list.includes(saved) ? saved : "";
     $("p-pics").replaceChildren(...["", ...list].map((file) => {
@@ -64,6 +60,7 @@
   };
 
   let saving = false;
+  let isAdmin = false;
   const pick = async (file, current) => {
     if (!me || saving || file === current) return;
     saving = true;
@@ -123,6 +120,10 @@
       return;
     } else history.replaceState(null, "", mine);
     render(user);
+
+    const { data: row } = await sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+    isAdmin = Boolean(row);
+    if (isAdmin) renderPics(me, nameOf(me));
   };
 
   $("p-copy").addEventListener("click", async () => {

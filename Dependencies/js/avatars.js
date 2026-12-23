@@ -1,5 +1,4 @@
-/* Profile pictures people can pick from. There are no uploads.
-   To add one: put the image in Assets/profile-images/ and add its exact file name to this list. */
+
 window.SPARGLES_AVATARS = [
   "planet.svg",
   "star.svg",
@@ -21,15 +20,16 @@ window.SPARGLES_AVATARS = [
   "comet.svg",
   "sunset.svg",
   "mountain.svg",
-  "murphy.png",
-  "MrMb.png",
 ];
 
-/* Shows the user's picture inside el, or the first letter of their name if they have none.
-   Only names in the list above are ever loaded, so a made-up value can't point somewhere else. */
+window.SPARGLES_ADMIN_AVATARS = [
+  "MrMb.png",
+  "murphy.png",
+];
+
 window.sparglesAvatar = (el, user, name) => {
   const file = user && user.user_metadata && user.user_metadata.avatar;
-  if (!(window.SPARGLES_AVATARS || []).includes(file)) {
+  if (![...(window.SPARGLES_AVATARS || []), ...(window.SPARGLES_ADMIN_AVATARS || [])].includes(file)) {
     el.textContent = name.charAt(0).toUpperCase();
     return;
   }
