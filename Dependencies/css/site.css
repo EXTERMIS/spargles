@@ -1512,3 +1512,9 @@ a.more-card:focus-visible {
   background-clip: text;
   color: transparent;
 }
+
+/* chosen profile picture inside the round account button */
+.account-initial:has(img) {
+  width: 100%;
+  height: 100%;
+}

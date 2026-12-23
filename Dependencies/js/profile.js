@@ -46,11 +46,53 @@
     el.dataset.kind = kind || "info";
   };
 
+  /* The picture choices: the first letter, then everything listed in avatars.js. */
+  const renderPics = (user, name) => {
+    const list = window.SPARGLES_AVATARS || [];
+    const saved = (user.user_metadata || {}).avatar;
+    const current = list.includes(saved) ? saved : "";
+    $("p-pics").replaceChildren(...["", ...list].map((file) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pic";
+      b.setAttribute("aria-label", file ? file.replace(/\.\w+$/, "") : "First letter of your name");
+      b.setAttribute("aria-pressed", String(file === current));
+      window.sparglesAvatar(b, { user_metadata: { avatar: file } }, name);
+      b.addEventListener("click", () => pick(file, current));
+      return b;
+    }));
+  };
+
+  let saving = false;
+  const pick = async (file, current) => {
+    if (!me || saving || file === current) return;
+    saving = true;
+    const note = (text, kind) => {
+      const el = $("p-pic-msg");
+      el.hidden = false;
+      el.textContent = text;
+      el.dataset.kind = kind;
+    };
+    note("Saving…", "info");
+    try {
+      const { data, error } = await sb.auth.updateUser({ data: { avatar: file } });
+      if (error) throw error;
+      me = data.user;
+      render(me);
+      note("Profile picture updated.", "ok");
+    } catch (err) {
+      note((err && err.message) || "Couldn't save your picture. Please try again.", "error");
+    } finally {
+      saving = false;
+    }
+  };
+
   const render = (user) => {
     const name = nameOf(user);
     const link = location.origin + "/profile/" + user.id;
     $("p-name").textContent = name;
-    $("p-avatar").textContent = name.charAt(0).toUpperCase();
+    window.sparglesAvatar($("p-avatar"), user, name);
+    renderPics(user, name);
     $("p-id").textContent = user.id;
     $("p-email").textContent = user.email || "";
     $("p-link").textContent = link;

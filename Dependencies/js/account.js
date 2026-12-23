@@ -61,11 +61,11 @@
     initialEl.hidden = !user;
     if (user) {
       const name = nameOf(user);
-      initialEl.textContent = name.charAt(0).toUpperCase();
+      window.sparglesAvatar(initialEl, user, name);
       btn.setAttribute("aria-label", "Account: signed in as " + name);
       $("acc-name").textContent = name;
       $("acc-email").textContent = user.email || "";
-      $("acc-avatar").textContent = name.charAt(0).toUpperCase();
+      window.sparglesAvatar($("acc-avatar"), user, name);
       $("acc-profile-link").href = "/profile/" + user.id;
     } else {
       btn.setAttribute("aria-label", "Account: sign in");

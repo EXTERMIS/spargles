@@ -58,6 +58,12 @@
       </dl>
       <button class="btn ghost" id="p-copy" type="button">Copy profile link</button>
 
+      <div class="edit">
+        <h2 id="p-pics-title">Profile picture</h2>
+        <div class="pics" id="p-pics" role="group" aria-labelledby="p-pics-title"></div>
+        <p class="msg" id="p-pic-msg" role="status" aria-live="polite" hidden></p>
+      </div>
+
       <form class="edit" id="p-form" novalidate>
         <h2>Change username</h2>
         <label class="field" for="p-username">Username
@@ -73,6 +79,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script src="/Dependencies/js/avatars.js"></script>
   <script src="/Dependencies/js/profile.js"></script>
 </body>
 </html>
