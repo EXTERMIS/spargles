@@ -54,6 +54,41 @@
     return meta.display_name || meta.username || ((user && user.email) || "").split("@")[0] || "Account";
   };
 
+  /* A chosen picture gets a slightly thicker border in its average color. */
+  const tintBorder = () => {
+    btn.style.borderWidth = btn.style.borderColor = "";
+    const img = initialEl.querySelector("img");
+    if (!img) return;
+    const apply = () => {
+      if (!initialEl.contains(img)) return; /* signed out or changed while loading */
+      const size = 32, canvas = document.createElement("canvas");
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); /* only the part that shows in the circle */
+      ctx.clip();
+      ctx.drawImage(img, 0, 0, size, size);
+      const data = ctx.getImageData(0, 0, size, size).data;
+      let r = 0, g = 0, b = 0, total = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const a = data[i + 3];
+        r += data[i] * a; g += data[i + 1] * a; b += data[i + 2] * a; total += a;
+      }
+      if (!total) return;
+      let rgb = [r, g, b].map((v) => v / total);
+      /* very dark averages would vanish into the page, so lighten those toward white */
+      const light = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+      if (light < 80) {
+        const mix = (80 - light) / (255 - light);
+        rgb = rgb.map((v) => v + (255 - v) * mix);
+      }
+      btn.style.borderWidth = "3px";
+      btn.style.borderColor = "rgb(" + rgb.map(Math.round).join(",") + ")";
+    };
+    if (img.complete && img.naturalWidth) apply();
+    else img.addEventListener("load", apply);
+  };
+
   const render = (next) => {
     session = next || null;
     const user = session && session.user;
@@ -70,6 +105,7 @@
     } else {
       btn.setAttribute("aria-label", "Account: sign in");
     }
+    tintBorder();
     document.dispatchEvent(new CustomEvent("spargles:auth", { detail: { user: user || null } }));
   };
 
