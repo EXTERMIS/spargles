@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Page not found | Spargles</title>
   <meta name="robots" content="noindex">
+  <script>
+    /* Profile links look like /profile/<account number>. There is no file for each one, so send them to the profile page, which then restores the pretty link. */
+    (function () {
+      var m = location.pathname.match(/^\/profile\/([^\/]+)\/?$/);
+      if (m) location.replace("/profile/?id=" + encodeURIComponent(decodeURIComponent(m[1])));
+    })();
+  </script>
   <meta name="theme-color" content="#07090d">
   <link rel="icon" href="/Assets/images/Tab-Icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">

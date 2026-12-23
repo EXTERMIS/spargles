@@ -294,6 +294,18 @@ img::selection {
   background: rgba(255, 255, 255, .08);
 }
 
+/* "View profile" is a link that looks like the other buttons */
+a.account-secondary {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+a.account-secondary:hover,
+a.account-secondary:focus-visible {
+  color: var(--moon);
+}
+
 .account-links {
   display: flex;
   flex-wrap: wrap;

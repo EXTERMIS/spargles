@@ -66,6 +66,7 @@
       $("acc-name").textContent = name;
       $("acc-email").textContent = user.email || "";
       $("acc-avatar").textContent = name.charAt(0).toUpperCase();
+      $("acc-profile-link").href = "/profile/" + user.id;
     } else {
       btn.setAttribute("aria-label", "Account: sign in");
     }
