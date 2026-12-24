@@ -127,9 +127,12 @@ a { color: var(--red); text-decoration: none; }
   .event-copy { padding: 18px 19px 21px; }
   .timeline-end { justify-content: flex-start; padding-left: 8px; }
 }
+@media (max-width: 700px) {
+  .top nav a { padding: 8px 9px; }
+}
 @media (max-width: 520px) {
   .top nav { width: 100%; justify-content: space-between; gap: 0; }
-  .top nav a { padding: 8px; font-size: .95rem; }
+  .top nav a { padding: 8px 8px; font-size: .95rem; }
   .intro { padding: 48px 20px 32px; }
   .intro h1 img { width: min(100%, 520px); }
   .event, .event.left, .event.right { padding-left: 88px; }
@@ -137,6 +140,14 @@ a { color: var(--red); text-decoration: none; }
   .year-marker span { width: 70px; height: 70px; font-size: 1.15rem; }
   .event-copy h2 { font-size: 1.2rem; }
   .site-footer { gap: 8px 18px; font-size: 0.88rem; }
+}
+/* tiny phones: squeeze the nav like the main page does (these come after the 520px rules on purpose) */
+@media (max-width: 380px) {
+  .top nav { gap: 0; }
+  .top nav a { padding: 8px 5px; font-size: .85rem; }
+}
+@media (max-width: 340px) {
+  .top nav a { font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 

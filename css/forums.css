@@ -79,7 +79,6 @@ textarea { resize: vertical; }
   .thread-body { padding-left: 20px; }
 }
 @media (max-width: 520px) {
-  .top nav a { padding: 8px 5px; font-size: .84rem; }
   .board-grid { grid-template-columns: 1fr; }
   .forum-toolbar { flex-direction: column; }
   .form-row { grid-template-columns: 1fr; }
@@ -142,3 +141,26 @@ textarea { resize: vertical; }
 .auth-sub a[hidden] { display: none; }
 .auth-field { display: flex; flex-direction: column; gap: 6px; }
 .auth-field span { color: var(--mute); font-size: .8rem; }
+
+/* profile pictures from the main site: the picture fills the circle; until it loads (or if it is missing) the first letter shows */
+.avatar { overflow: hidden; }
+.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.account-text { display: flex; align-items: center; gap: 10px; }
+.account-text .avatar { width: 30px; height: 30px; font-size: .8rem; }
+
+/* replies */
+.reply-label { margin: 16px 0 2px; }
+.replies { margin: 0 0 4px 18px; padding-left: 14px; border-left: 1px solid var(--line); }
+.replies .post.reply { padding-left: 0; }
+.reply-box { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.reply-prompt { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--mute); font-size: .9rem; }
+.reply-prompt .btn { padding: 7px 14px; font-size: .85rem; }
+.reply-as { margin-bottom: 8px; color: var(--mute); font-size: .85rem; }
+.reply-as b { color: var(--moon); font-weight: 600; }
+.reply-input { min-height: 84px; }
+.reply-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; }
+.reply-count { color: var(--mute); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.reply-count.is-near { color: #ffb36b; }
+.reply-count.is-full { color: #ff7a7a; }
+.reply-error { flex: 1; min-width: 0; }
+.reply-foot .btn { margin-left: auto; }
