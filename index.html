@@ -53,9 +53,10 @@
         </h1>
         <div class="snow-pile left" aria-hidden="true"></div>
         <div class="snow-pile right" aria-hidden="true"></div>
-        <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot">
+        <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot" aria-controls="social-ring" aria-expanded="false">
           <img src="Assets/images/Mascot-Glow.png" width="1381" height="958" alt="" draggable="false">
         </button>
+        <div class="social-ring" id="social-ring" role="group" aria-label="Spargles on social media"></div>
         <a class="scroll-cue to-lower" href="#more">More Spargles</a>
       </div>
 
@@ -607,15 +608,88 @@
     });
     document.getElementById("updates-close").addEventListener("click", () => upDialog.close());
     upDialog.addEventListener("click", (e) => { if (e.target === upDialog) upDialog.close(); });   
+    /* ---------- Mascot: meows, and shows the social media icons in a circle above it ---------- */
     const mascot = document.getElementById("mascot");
     let mascotDragged = false;
-    mascot.addEventListener("click", () => {
+
+    /* the meow: change the file name here to use a different sound */
+    const MEOW_SRC = "sound/meemee.mp3";
+    const meow = new Audio(MEOW_SRC);
+    meow.preload = "auto";
+    meow.volume = 0.6;
+
+    /* the icons. To add another one, copy a line and change the name, address and icon.
+       "icon" is an SVG that uses currentColor (viewBox 0 0 24 24). "brand" only picks the hover colour in site.css. */
+    const socials = [
+      { name: "YouTube", url: "https://www.youtube.com/@SparglesOfficial", brand: "youtube",
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8z"/><path fill="#07090d" d="M9.8 15.2V8.8L15.5 12z"/></svg>' },
+      { name: "Instagram", url: "https://www.instagram.com/sparglesofficial/", brand: "instagram",
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>' },
+    ];
+
+    const hero = document.querySelector(".hero"), ring = document.getElementById("social-ring");
+    socials.forEach((item, i) => {
+      const a = document.createElement("a");
+      a.className = "social";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.dataset.brand = item.brand || "";
+      a.setAttribute("aria-label", item.name);
+      a.title = item.name;
+      a.style.setProperty("--i", i);
+      a.innerHTML = item.icon;
+      ring.append(a);
+    });
+    const socialLinks = Array.from(ring.children);
+
+    /* lays the icons out on an arc above the cat's head and keeps them inside the window */
+    const layoutRing = () => {
+      const m = mascot.getBoundingClientRect(), h = hero.getBoundingClientRect();
+      const r = Math.max(64, m.width * 0.4), size = Math.max(40, Math.min(52, m.width * 0.24));
+      const n = socialLinks.length;
+      /* spread them out so neighbouring icons never touch, but never wider than a 220 degree arc */
+      const gap = 2 * Math.asin(Math.min(1, size * 1.35 / (2 * r))) * 180 / Math.PI;
+      const step = n > 1 ? Math.min(gap, 220 / (n - 1)) : 0;
+      let cx = m.left + m.width * 0.475;                     /* above the middle of the cat's head */
+      const cy = m.top + m.height * 0.2;
+      const offs = socialLinks.map((_, i) => {
+        const a = (n > 1 ? (i - (n - 1) / 2) * step : 0) * Math.PI / 180;
+        return { dx: r * Math.sin(a), dy: -r * Math.cos(a) };
+      });
+      const left = cx + Math.min(...offs.map((o) => o.dx)) - size / 2, right = cx + Math.max(...offs.map((o) => o.dx)) + size / 2;
+      if (right > innerWidth - 8) cx -= right - (innerWidth - 8);
+      if (left + (cx - (m.left + m.width * 0.475)) < 8) cx += 8 - (left + (cx - (m.left + m.width * 0.475)));
+      ring.style.left = (cx - h.left) + "px";
+      ring.style.top = (cy - h.top) + "px";
+      ring.style.setProperty("--s", size + "px");
+      socialLinks.forEach((el, i) => {
+        el.style.setProperty("--dx", offs[i].dx.toFixed(1) + "px");
+        el.style.setProperty("--dy", offs[i].dy.toFixed(1) + "px");
+      });
+    };
+
+    const setRing = (open) => {
+      ring.classList.toggle("open", open);
+      mascot.setAttribute("aria-expanded", String(open));
+    };
+    const ringOpen = () => ring.classList.contains("open");
+    document.addEventListener("pointerdown", (e) => { if (ringOpen() && !ring.contains(e.target) && !mascot.contains(e.target)) setRing(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && ringOpen()) { setRing(false); mascot.focus({ preventScroll: true }); } });
+    window.addEventListener("resize", () => { if (ringOpen()) layoutRing(); });
+
+    mascot.addEventListener("click", (e) => {
       if (mascotDragged) { mascotDragged = false; return; }
-      const ping = new Audio("sound/ping.mp3");
-      ping.volume = 0.2;
-      ping.play().catch(() => {});
+      /* meow: clicking again before it ends cuts it off and plays it from the start */
+      try { meow.currentTime = 0; } catch (err) { /* not loaded yet */ }
+      meow.play().catch(() => {});
       mascot.classList.add("pop");
       setTimeout(() => mascot.classList.remove("pop"), 200);
+      if (!ringOpen()) {
+        layoutRing();
+        setRing(true);
+        if (e.detail === 0 && socialLinks[0]) setTimeout(() => socialLinks[0].focus(), 50);   /* opened with the keyboard */
+      }
     });
 
     
