@@ -1032,15 +1032,15 @@ body.rainbow-disabled .bottom-bar-title {
 
 .featured-banner-track {
   display: flex;
-  width: 600%;
-  transform: translateX(-16.6667%);
+  width: 700%;
+  transform: translateX(-14.2857%);
   transition: transform 0.9s ease-in-out;
 }
 
 .featured-banner-track img {
   display: block;
-  width: 16.6667%;
-  flex: 0 0 16.6667%;
+  width: 14.2857%;
+  flex: 0 0 14.2857%;
   height: auto;
 }
 
