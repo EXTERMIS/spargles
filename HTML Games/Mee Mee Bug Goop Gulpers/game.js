@@ -14,7 +14,11 @@ const CONFIG = {
   SELF_SKIP: 2,
   ORB_TARGET: 520,
   ROUND_SECONDS: { timed1: 60, timed3: 180, timed5: 300, rvb: 180, small: 180 },
-  SMALL_ENDLESS_COINS_PER: 4,
+  SMALL_ENDLESS_COINS_PER: 2,
+  SMALL_ENDLESS_KILL_MULT: 0.5,
+  DROPPED_GOOP_SECONDS: 15,
+  SEGMENT_GRACE_SECONDS: 5,
+  SEGMENT_GRACE_ALPHA: 0.35,
   SMALL_TILE_RADIUS: 16,
   SMALL_SNAKES: 10,
   SMALL_ORB_TARGET: 120,
@@ -537,7 +541,21 @@ function rebuildSegments(s) {
     const tail = segs.length ? segs[segs.length - 1] : { x: s.x, y: s.y, angle: s.angle };
     segs.push({ x: tail.x, y: tail.y, angle: tail.angle });
   }
+  markFresh(s, segs);
   s.segs = segs;
+}
+
+// New segments are harmless for a few seconds. They join at the tail, so the fresh ones are always the last few.
+// The host (or offline game) times them in s.grace; online guests are told the count in s.freshCount.
+function markFresh(s, segs) {
+  if (s.freshCount !== undefined) {
+    segs.forEach((g, i) => { g.fresh = i >= segs.length - s.freshCount; });
+    return;
+  }
+  const grace = s.grace || (s.grace = []);
+  if (grace.length > segs.length) grace.length = segs.length;
+  while (grace.length < segs.length) grace.push(CONFIG.SEGMENT_GRACE_SECONDS);
+  segs.forEach((g, i) => { g.fresh = grace[i] > 0; });
 }
 
 function angleDiff(target, current) {
@@ -556,6 +574,7 @@ function moveSnake(s, dt) {
   const speed = snakeSpeed(s);
   s.x += Math.cos(s.angle) * speed * dt;
   s.y += Math.sin(s.angle) * speed * dt;
+  if (s.grace) s.grace = s.grace.map(t => Math.max(0, t - dt));
   updateTrail(s);
   rebuildSegments(s);
 }
@@ -596,6 +615,7 @@ function hitTest(s, x, y, margin = 0, angle = s.angle) {
   lastHitter = null;
 
   for (let i = CONFIG.SELF_SKIP; i < s.segs.length; i++) {
+    if (s.segs[i].fresh) continue;
     const dx = s.segs[i].x - x, dy = s.segs[i].y - y;
     if (dx * dx + dy * dy < sum2) return 'You ran into your own body!';
   }
@@ -615,6 +635,7 @@ function hitTest(s, x, y, margin = 0, angle = s.angle) {
       if (iAim && theyAim) return `You crashed head-on into ${o.name}!`;
     }
     for (const seg of o.segs) {
+      if (seg.fresh) continue;
       dx = seg.x - x; dy = seg.y - y;
       if (dx * dx + dy * dy < sum2) return `You ran into ${o.name}'s body!`;
     }
@@ -633,6 +654,12 @@ function payKill(killer, victim) {
 
 function addCoins(coins) {
   bumpStat('kills');
+  if (currentMode() === 'smallendless') {
+    // Keep the leftover half coin so two small kills still pay 1.
+    const total = coins * CONFIG.SMALL_ENDLESS_KILL_MULT + (+settings.coinPart || 0);
+    coins = Math.floor(total);
+    settings.coinPart = total - coins;
+  }
   settings.coins += coins;
   saveSettings();
   showCoins();
@@ -643,7 +670,7 @@ function killSnake(s, reason) {
   s.alive = false;
   turnToGoop(s);
   if (!s.isPlayer) burst(s);
-  playDeath(s.x, s.y);
+  if (!(net && net.parked)) playDeath(s.x, s.y);
   if (net && net.isHost) net.deaths.push([Math.round(s.x), Math.round(s.y), s.id]);
   if (!s.bot) return;
   else respawnQueue.push({ bot: s.bot, wait: CONFIG.BOT_RESPAWN_MS / 1000 });
@@ -660,7 +687,7 @@ function turnToGoop(s) {
     let x = base.x + (Math.random() - 0.5) * 36;
     let y = base.y + (Math.random() - 0.5) * 36;
     for (let tries = 0; tries < 30 && !solidAt(x, y); tries++) { x *= 0.95; y *= 0.95; }
-    addOrb(x, y, size);
+    addOrb(x, y, size).life = CONFIG.DROPPED_GOOP_SECONDS;
     remaining -= size.value;
   }
 }
@@ -1016,7 +1043,7 @@ let menuShownAt = 0;
 function showMenu() {
   if (state === 'dying') return;
   if (state === 'playing' && player) return die();
-  if (net && !net.ghost) return netQuitRound();
+  if (net && !net.parked) return netQuitRound();
   skinScreen.hidden = themeScreen.hidden = true;
   settingsScreen.hidden = true;
   passScreen.hidden = true;
@@ -1149,6 +1176,10 @@ function stepWorld(dt) {
     killSnake(s, reason);
   }
 
+  for (let i = orbs.length - 1; i >= 0; i--) {
+    if (orbs[i].life !== undefined && (orbs[i].life -= dt) <= 0) orbs.splice(i, 1);
+  }
+
   let dropped = 0;
   for (let i = orbs.length - 1; i >= 0; i--) {
     if (!orbs[i].natural && orbs[i].key !== 'banunu' && ++dropped > CONFIG.MAX_DROPPED_ORBS) orbs.splice(i, 1);
@@ -1249,10 +1280,24 @@ function drawSnake(s) {
   const last = s.segs.length - 1, sp = s.sprites;
   for (let i = last; i >= 0; i--) {
     const g = s.segs[i];
+    ctx.globalAlpha = g.fresh ? CONFIG.SEGMENT_GRACE_ALPHA : 1;
     drawSprite(i === last ? sp.end : sp.body, g.x, g.y, g.angle);
   }
+  ctx.globalAlpha = 1;
   const eating = s.eating > 0;
-  drawSprite(last < 0 ? (eating ? sp.soloEat : sp.solo) : (eating ? sp.headEat : sp.head), s.x, s.y, s.angle);
+  drawSprite(last < 0 ? (eating ? sp.soloEat : sp.solo) : (eating ? sp.headEat : sp.head), s.x, s.y, headAngle(s));
+}
+
+// Point the head the way the snake is really travelling, so it turns at the same speed as the body.
+const HEAD_LOOKBACK = 12;
+function headAngle(s) {
+  let length = 0;
+  for (let i = 1; i < s.pts.length; i++) {
+    const p = s.pts[i];
+    length += Math.hypot(p.x - s.pts[i - 1].x, p.y - s.pts[i - 1].y);
+    if (length >= HEAD_LOOKBACK) return Math.atan2(s.y - p.y, s.x - p.x);
+  }
+  return s.angle;
 }
 
 function drawName(s) {
@@ -1504,10 +1549,7 @@ function showPassTier(i) {
 document.getElementById('pass-btn').addEventListener('click', () => openPass(true));
 document.getElementById('pass-back-btn').addEventListener('click', () => openPass(false));
 for (const b of modeButtons) {
-  b.addEventListener('click', () => {
-    settings.mode = b.dataset.mode; saveSettings(); markChoices();
-    if (net && net.ghost && net.mode !== settings.mode) endGhost();
-  });
+  b.addEventListener('click', () => { settings.mode = b.dataset.mode; saveSettings(); markChoices(); });
 }
 
 let buying = null;
@@ -1567,7 +1609,7 @@ function buildSkins(images) {
 }
 
 const statsScreen = document.getElementById('stats-screen');
-const STAT_MODES = { timed1: 'Timed 1:00', timed3: 'Timed 3:00', timed5: 'Timed 5:00', rvb: 'RvB 3:00', small: 'Small 3:00', endless: 'Endless', smallendless: 'Small Endless' };
+const STAT_MODES = { timed1: 'Timed 1:00', timed3: 'Timed 3:00', timed5: 'Timed 5:00', rvb: 'RvB 3:00', small: 'Tiny 3:00', endless: 'Endless', smallendless: 'Tiny Endless' };
 const STAT_TOTALS = { first: '1st places', second: '2nd places', third: '3rd places', teamWins: 'Team wins', kills: 'Kills', deaths: 'Deaths', gulped: 'Lifetime goop gulped', segments: 'Lifetime segments grown' };
 const num = (v) => (+v || 0).toLocaleString();
 function openStats(open) {
@@ -1585,10 +1627,14 @@ document.getElementById('stats-back-btn').addEventListener('click', () => openSt
 
 const booting = () => !!document.getElementById('boot');
 function pressStart() {
-  if ((net && !net.ghost) || startBtn.disabled || state !== 'title' || !gameImages || booting() || !skinScreen.hidden || !themeScreen.hidden || !settingsScreen.hidden || !passScreen.hidden || !statsScreen.hidden || startScreen.hidden) return;
+  if ((net && !net.parked) || startBtn.disabled || state !== 'title' || !gameImages || booting() || !skinScreen.hidden || !themeScreen.hidden || !settingsScreen.hidden || !passScreen.hidden || !statsScreen.hidden || startScreen.hidden) return;
   if (!checkName()) return;
   if (performance.now() - menuShownAt < 500) return;
   nameInput.blur();
+  if (net) {
+    if (net.mode === settings.mode) return resumeHost();
+    leaveMatch();
+  }
   findMatch(settings.mode);
 }
 startBtn.addEventListener('click', pressStart);
@@ -1761,7 +1807,7 @@ menuBtn.addEventListener('click', showMenu);
 document.getElementById('results-menu-btn').addEventListener('click', showMenu);
 window.addEventListener('keydown', e => {
   if (e.code === 'Escape') {
-    if (net && !net.ghost && state === 'title') return netQuitRound();
+    if (net && !net.parked && state === 'title') return netQuitRound();
     if (state !== 'title') showMenu(); else if (!skinScreen.hidden) openSkins(false); else if (!themeScreen.hidden) openThemes(false); else if (!settingsScreen.hidden) openSettings(false); else if (!passScreen.hidden) openPass(false); else if (!statsScreen.hidden) openStats(false);
     return;
   }

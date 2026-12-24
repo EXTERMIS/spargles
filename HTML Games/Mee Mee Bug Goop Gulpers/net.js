@@ -3,7 +3,7 @@ const MP = {
   MAX_PLAYERS: 6,
   MAX_ROOMS: 30,
   SNAKES: 30,
-  LINGER_MS: 30000,
+  PARK_SECONDS: 180,
   RATES: { 1: [0, 5], 2: [15, 10], 3: [12, 7], 4: [10, 6], 5: [8, 5], 6: [8, 4] },
 };
 const ORB_KEYS = [...ORB_COLORS.flatMap(c => ORB_SIZES.map(s => `orb_${c}_${s.name}`)), 'banunu'];
@@ -139,10 +139,6 @@ function newSession(mode, number) {
 }
 
 async function findMatch(mode, skip = 0) {
-  if (net && net.ghost) {
-    if (net.mode === mode) return rejoin();
-    endGhost();
-  }
   if (net || !gameImages) return;
   setSearching(true);
   notice('');
@@ -203,73 +199,64 @@ function closeMatch() {
   leaving = Promise.all(channels.map(c => supa.removeChannel(c))).catch(() => {});
 }
 
+// A host who dies or opens the menu keeps running the match, so nobody else has to take over.
+function parkHost() {
+  removeHuman(net.id);
+  net.wantFull = true;
+  net.parked = performance.now();
+  chatEl.hidden = true;
+  chatInput.blur();
+  setSearching(false);
+  state = 'title';
+  showMenu();
+}
+
+// Back into the same match: no searching and no host change.
+function resumeHost() {
+  net.parked = 0;
+  net.wantFull = true;
+  chatEl.hidden = false;
+  net.room.track({ id: net.id, turn: net.turn, name: playerName(), skin: settings.skin });
+  if (net.phase === 'results') return showResults(net.podium, 0, net.teamTotals);
+  spawnHuman(net.id, playerName(), settings.skin);
+  enterGame();
+  updateHud();
+}
+
+// Time to hand over after PARK_SECONDS. Timed modes wait for the results screen, where a hitch isn't noticed.
+const parkExpired = () => performance.now() - net.parked > MP.PARK_SECONDS * 1000 && (isEndless(net.mode) || net.phase === 'results');
+
 function netQuitRound() {
   searchId++;
   if (state === 'playing') cashOut(player ? player.goop : 0);
-  if (net.isHost && net.joined) return startGhost();
-  if (net.up && !net.isHost) send(net.up, 'in', { t: 'quit' });
-  closeMatch();
-  state = 'title';
-  snakes.length = 0;
-  orbs.length = 0;
-  respawnQueue.length = 0;
-  player = null;
-  for (let i = 0; i < orbTarget(); i++) spawnNaturalOrb();
-  showMenu();
+  if (net.isHost && net.joined && Object.keys(net.inputs).length) return parkHost();
+  leaveMatch();
 }
 
-// A host who dies or leaves keeps running the match from the menu (a "ghost" host)
-// until a living player has the world and takes over, or LINGER_MS passes.
-function startGhost() {
-  removeHuman(net.id);
-  net.ghost = true;
-  net.ghostUntil = performance.now() + MP.LINGER_MS;
-  net.wantSpawn = false;
-  net.wantFull = true;
-  chatShow(false);
-  setSearching(false);
-  player = null;
-  state = 'title';
-  showMenu();
-}
-
-function endGhost() {
-  if (!net || !net.ghost) return;
-  closeMatch();
-  snakes.length = 0;
-  orbs.length = 0;
-  respawnQueue.length = 0;
-  for (let i = 0; i < orbTarget(); i++) spawnNaturalOrb();
-}
-
-// The ghost host pressed Start again before anyone else took over.
-function rejoin() {
-  net.ghost = false;
-  net.wantSpawn = true;
-  net.wantFull = true;
-  chatShow(true);
-  net.room.track({ id: net.id, turn: net.turn, name: playerName(), skin: settings.skin });
-  if (net.phase === 'round') {
-    spawnHuman(net.id, playerName(), settings.skin);
-    enterGame();
-    updateTimer();
-    updateHud();
-  } else {
-    showResults(net.podium, 0, net.teamTotals);
+function leaveMatch() {
+  if (net.isHost && net.joined && Object.keys(net.inputs).length) {
+    removeHuman(net.id);
+    net.wantFull = true;
+    send(net.room, 'snap', makeSnapshot(Object.keys(net.inputs).length + 1));
+  } else if (net.up && !net.isHost) {
+    send(net.up, 'in', { t: 'quit' });
   }
-}
-
-// Someone else hopped in and has the world: hand the match over to them.
-function handOver() {
-  net.wantFull = true;
-  send(net.room, 'snap', makeSnapshot(Object.keys(net.inputs).length + 1));
-  endGhost();
+  const wasParked = !!net.parked;
+  closeMatch();
+  state = 'title';
+  snakes.length = 0;
+  orbs.length = 0;
+  respawnQueue.length = 0;
+  player = null;
+  for (let i = 0; i < orbTarget(); i++) spawnNaturalOrb();
+  if (!wasParked) showMenu();
 }
 
 function onRoster() {
   const people = roster();
   const rank = people.findIndex(p => p.id === net.id);
   if (rank < 0) return;
+  if (net.parked && people[0].id !== net.id) return leaveMatch();
   if (rank >= MP.MAX_PLAYERS) {
     const { mode, number } = net;
     closeMatch();
@@ -309,6 +296,8 @@ function becomeHost() {
   for (const s of snakes) {
     const meta = net.meta.get(s.id);
     s.desired = s.angle;
+    s.grace = s.segs.map(g => g.fresh ? CONFIG.SEGMENT_GRACE_SECONDS : 0);
+    delete s.freshCount;
     if (typeof meta.look === 'number') {
       s.bot = BOT_ROSTER[meta.look];
       s.bot.name = meta.name;
@@ -323,6 +312,7 @@ function becomeHost() {
       s.brain = null;
     }
   }
+  for (const o of orbs) if (!o.natural && o.key !== 'banunu') o.life = CONFIG.DROPPED_GOOP_SECONDS;
   nextId = Math.max(nextId, ...snakes.map(s => s.id + 1));
   nextOrbId = Math.max(nextOrbId, ...orbs.map(o => o.id + 1));
   respawnQueue.length = 0;
@@ -381,7 +371,6 @@ function removeHuman(id) {
 function onInput(id, msg) {
   const input = net.inputs[id];
   if (!input || !msg) return;
-  if (msg.t === 'take') { if (net.ghost) handOver(); return; }
   const s = humanSnake(id);
   if (msg.t === 'in' && s && Number.isFinite(msg.a)) { s.desired = msg.a; s.boosting = msg.b === 1; }
   if (msg.t === 'spawn' && net.phase === 'round') spawnHuman(id, input.name, input.skin);
@@ -420,21 +409,20 @@ function hostStartRound() {
   respawnQueue.length = 0;
   resetBanunuWait();
   for (let i = 0; i < orbTarget(); i++) spawnNaturalOrb();
-  if (!net.ghost) spawnHuman(net.id, playerName(), settings.skin);
+  if (!net.parked) spawnHuman(net.id, playerName(), settings.skin);
   for (const [id, input] of Object.entries(net.inputs)) spawnHuman(id, input.name, input.skin);
   balanceBots(0);
   net.phase = 'round';
   timeLeft = CONFIG.ROUND_SECONDS[net.mode] || 0;
   net.wantFull = true;
   updateTimer();
-  if (net.ghost) return;
-  enterGame();
+  if (!net.parked) enterGame();
   updateHud();
 }
 
 function hostEndRound() {
-  const people = Object.entries(net.inputs);
-  if (!net.ghost) people.unshift([net.id, { name: playerName(), skin: settings.skin }]);
+  const me = net.parked ? [] : [[net.id, { name: playerName(), skin: settings.skin }]];
+  const people = [...me, ...Object.entries(net.inputs)];
   const goopOf = (s) => s && s.alive ? s.goop : 0;
   const entries = [
     ...people.map(([id, p]) => ({ pid: id, name: p.name, look: p.skin, goop: goopOf(humanSnake(id)), team: net.humanTeam[id] || 0 })),
@@ -445,11 +433,11 @@ function hostEndRound() {
   net.podium = entries.slice(0, 5);
   net.teamTotals = net.mode === 'rvb' ? teamTotals(entries) : null;
   resultsLeft = CONFIG.RESULTS_SECONDS;
-  showResults(net.podium, goopOf(player), net.teamTotals);
+  if (!net.parked) showResults(net.podium, goopOf(player), net.teamTotals);
 }
 
 function showResults(top, myGoop, totals) {
-  if (state === 'dying' || net.ghost) return;
+  if (state === 'dying') return;
   const played = state === 'playing';
   state = 'results';
   const place = top.findIndex(e => e.pid === net.id);
@@ -469,7 +457,7 @@ function showResults(top, myGoop, totals) {
 }
 
 function hostUpdate(dt) {
-  if (net.ghost && performance.now() > net.ghostUntil) return endGhost();
+  if (net.parked && (!Object.keys(net.inputs).length || parkExpired())) return leaveMatch();
   if (net.phase === 'round') {
     balanceBots(CONFIG.BOT_RESPAWN_MS / 1000);
     stepWorld(dt);
@@ -501,14 +489,14 @@ function makeSnapshot(players) {
   if (full) { net.sent = new Set(); net.known = new Set(); }
   const snap = {
     h: net.id, q: ++net.seq, full, ph: net.phase, tl: +timeLeft.toFixed(2),
-    ir: MP.RATES[players][1], g: !!net.ghost, s: [], m: [], a: [], r: [],
+    ir: MP.RATES[players][1], s: [], m: [], a: [], r: [],
   };
   if (net.phase === 'results') { snap.pod = net.podium; snap.rl = resultsLeft; snap.tt = net.teamTotals; }
   snap.k = net.kills.splice(0);
   snap.d = net.deaths.splice(0);
   for (const s of snakes) {
     if (!s.alive) continue;
-    snap.s.push([s.id, Math.round(s.x), Math.round(s.y), +s.angle.toFixed(2), s.goop, s.eating > 0 ? 1 : 0, s.boostOn ? 1 : 0]);
+    snap.s.push([s.id, Math.round(s.x), Math.round(s.y), +s.angle.toFixed(2), s.goop, s.eating > 0 ? 1 : 0, s.boostOn ? 1 : 0, s.segs.filter(g => g.fresh).length]);
     if (!net.known.has(s.id)) {
       net.known.add(s.id);
       snap.m.push([s.id, s.name, s.bot ? BOT_ROSTER.indexOf(s.bot) : s.skin, s.human || null, s.bot ? s.bot.skin : null, s.team || 0]);
@@ -562,21 +550,21 @@ function onSnapshot(snap) {
   for (const o of net.orbs.values()) orbs.push(o);
 
   const seen = new Set();
-  for (const [id, x, y, angle, goop, eating, boosting] of snap.s) {
+  for (const [id, x, y, angle, goop, eating, boosting, fresh] of snap.s) {
     const meta = net.meta.get(id);
     if (!meta) continue;
     seen.add(id);
     let s = net.views.get(id);
     if (!s) {
       s = {
-        id, name: meta.name, isPlayer: meta.pid === net.id, x, y, angle, goop, alive: true, segs: [], pts: [], team: meta.team,
+        id, name: meta.name, isPlayer: meta.pid === net.id, x, y, angle, goop, freshCount: fresh || 0, alive: true, segs: [], pts: [], team: meta.team,
         sprites: teamSprites(playerSkins[cleanSkin(typeof meta.look === 'number' ? meta.skin : meta.look)], meta.team),
       };
       layTrail(s, x, y, angle);
       net.views.set(id, s);
     }
     if (s.isPlayer && goop > s.goop) playGulp();
-    s.tx = x; s.ty = y; s.ta = angle; s.goop = goop; s.remoteBoost = !!boosting;
+    s.tx = x; s.ty = y; s.ta = angle; s.goop = goop; s.freshCount = fresh || 0; s.remoteBoost = !!boosting;
     if (eating) s.eating = CONFIG.EAT_FACE_SECONDS;
   }
   for (const id of net.views.keys()) if (!seen.has(id)) net.views.delete(id);
@@ -598,10 +586,6 @@ function onSnapshot(snap) {
     player.goop = net.lastGoop;
     player.alive = false;
     die();
-  }
-  if (snap.g && net.up && state !== 'dying' && net.lastHeard - (net.tookAt || 0) > 500) {
-    net.tookAt = net.lastHeard;
-    send(net.up, 'in', { t: 'take' });
   }
 }
 

@@ -9,15 +9,15 @@ Space / Enter starts from the menu. Esc returns to the menu.
 
 Menu: set your name, pick a skin and a mode. Dying returns you to the menu.
   Timed    1:00, 3:00 or 5:00 rounds, podium shows the top five, then everyone restarts.
-  Small    3:00 round in a much smaller arena with 10 snakes (SMALL_* in CONFIG). Pays 5:00 prizes.
-  Small Endless  the small arena with no timer. Pays 4 coins per 10 goop.
+  Tiny     3:00 round in a much smaller arena with 10 snakes (SMALL_* in CONFIG). Pays 5:00 prizes.
+  Tiny Endless  the tiny arena with no timer. Pays 2 coins per 10 goop and half the usual kill coins.
   Endless  no timer. Leave with the Menu button or Esc.
 
 Names: swears and slurs are blocked (filter.js; add words to EXTRA_BLOCKED).
 A tick plays each second for the last 10 seconds, and assets/sounds/victory.mp3 plays when the winners show.
 Both follow the Sounds slider. 4th and 5th place get no prize coins.
 Settings > UI slider (settings.uiVolume) sets the button click, assets/sounds/click.mp3.
-Coins: 1 per 10 goop when a run ends (3 per 10 in Endless, 4 in Small Endless). 1st / 2nd / 3rd prizes: 5:00 and Small = 100/50/25, 3:00 and RvB = 60/30/15, 1:00 = 20/10/5. Winning RvB team: +50 each. Kills: 2 per full 100 goop the victim had (1 if under 100).
+Coins: 1 per 10 goop when a run ends (3 per 10 in Endless, 2 in Tiny Endless). 1st / 2nd / 3rd prizes: 5:00 and Tiny = 100/50/25, 3:00 and RvB = 60/30/15, 1:00 = 20/10/5. Winning RvB team: +50 each. Kills: 2 per full 100 goop the victim had (1 if under 100). Tiny Endless pays half for kills.
 Skins: Yellow is free; colors cost 30, Classic 60, Nay Nay 75, Extreme and Music Box 105,
 Bee and 404 150, Corrupt Voyager 300 (SKINS in game.js).
 Themes: Menu > Themes sells UI colors + map border color (THEMES in game.js; Default is free).
@@ -28,6 +28,8 @@ default). When on, each death plays a random assets/sounds/death1-11.mp3, quiete
 HEAR_RANGE (game.js). Deaths can overlap. They work from the local server or a double-clicked index.html.
 Chat: in an online match press Enter (or tap the box) to type, Enter to send, Esc to cancel. Only real players
 chat; bots never do. Messages go through the same filter as names (filter.js), max 100 chars, 1 per second.
+Goop dropped by a dead snake disappears after 15 seconds. Newly grown segments are faded and harmless for
+5 seconds (DROPPED_GOOP_SECONDS / SEGMENT_GRACE_SECONDS in CONFIG).
 Banunu: appears in batches of 5 (BANUNU_COUNT / BANUNU_WAIT in CONFIG) and each is worth 50 goop.
 
 The intro (boot.js, boot.css, assets/boot/) comes from Roman Defense.
@@ -48,10 +50,11 @@ Tuning lives in the CONFIG block at the top of game.js.
 
 Live matches (net.js)
   Start joins a public match for the chosen mode, or opens one if none has room.
-  Each person takes a bot's place (30 snakes total, 10 in Small; up to 6 people per match).
-  Dying or pressing Menu leaves the match. If the host dies or leaves, their tab keeps the match
-  running for 30 seconds (LINGER_MS in net.js). The first player to hop in becomes the host.
-  Picking a different game mode or closing the tab ends it right away.
+  Each person takes a bot's place (30 snakes total, 10 in Tiny; up to 6 people per match).
+  Dying or pressing Menu leaves the match. If the host leaves, the next player takes over.
+  A host who dies or opens the menu keeps hosting from there; pressing Start in the same mode drops them back in.
+  They hand over when they Start a different mode, close the game, or after 3 minutes away (PARK_SECONDS in
+  net.js; timed modes wait for the round to end).
   If Supabase can't be reached, you play offline against bots.
   Uses Realtime broadcast and presence only (no tables). supabase-config.js points at
   this game's own Supabase project; public channel access must be allowed there.
