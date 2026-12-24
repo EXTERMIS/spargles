@@ -658,6 +658,75 @@ a.account-secondary:focus-visible {
   transform: scale(.96);
 }
 
+/* social media icons that pop out in a circle above the mascot when it is clicked (see the "socials" list in index.html) */
+.social-ring {
+  --s: 44px;
+  position: absolute;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.social {
+  position: absolute;
+  left: calc(var(--s) / -2);
+  top: calc(var(--s) / -2);
+  width: var(--s);
+  height: var(--s);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(238, 241, 234, .4);
+  border-radius: 50%;
+  background: rgba(7, 9, 13, .92);
+  color: var(--moon);
+  box-shadow: 0 0 16px rgba(255, 255, 255, .14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(0, 0) scale(.2);
+  transition: transform .25s ease, opacity .2s ease, visibility 0s .25s, background .2s, border-color .2s, box-shadow .2s;
+}
+
+.social svg {
+  width: 54%;
+  height: 54%;
+  display: block;
+}
+
+.social-ring.open .social {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(var(--dx, 0), var(--dy, 0)) scale(1);
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i, 0) * 80ms), opacity .25s ease calc(var(--i, 0) * 80ms), visibility 0s, background .2s, border-color .2s, box-shadow .2s;
+}
+
+.social-ring.open .social:hover,
+.social-ring.open .social:focus-visible {
+  transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.14);
+  transition-delay: 0s;
+  border-color: #fff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, .3);
+}
+
+.social[data-brand="youtube"]:hover,
+.social[data-brand="youtube"]:focus-visible {
+  background: #ff0000;
+}
+
+.social[data-brand="instagram"]:hover,
+.social[data-brand="instagram"]:focus-visible {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social,
+  .social-ring.open .social {
+    transition: opacity .15s ease, visibility 0s;
+  }
+}
+
 /* move mode (index.html?move) */
 .mascot.movable {
   cursor: grab;
