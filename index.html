@@ -55,6 +55,7 @@
         <div class="snow-pile right" aria-hidden="true"></div>
         <button class="mascot" id="mascot" type="button" aria-label="Pet the mascot" aria-controls="social-ring" aria-expanded="false">
           <img src="Assets/images/Mascot-Glow.png" width="1381" height="958" alt="" draggable="false">
+          <span class="mascot-hint" id="mascot-hint" aria-hidden="true">Click Me!</span>
         </button>
         <div class="social-ring" id="social-ring" role="group" aria-label="Spargles on social media"></div>
         <a class="scroll-cue to-lower" href="#more">More Spargles</a>
@@ -689,8 +690,19 @@
         layoutRing();
         setRing(true);
         if (e.detail === 0 && socialLinks[0]) setTimeout(() => socialLinks[0].focus(), 50);   /* opened with the keyboard */
+      } else {
+        setRing(false);
       }
     });
+
+    /* "Click Me!" drifts to a new random spot every so often. CSS hides it while the social icons are open. */
+    const mascotHint = document.getElementById("mascot-hint");
+    const wander = () => {
+      const rand = (max) => (Math.random() * 2 - 1) * max;
+      mascotHint.style.translate = reduceMotion.matches ? "none" : rand(8).toFixed(1) + "px " + rand(6).toFixed(1) + "px";
+      mascotHint.style.rotate = reduceMotion.matches ? "none" : rand(7).toFixed(1) + "deg";
+    };
+    setInterval(wander, 600);
 
     
     if (new URLSearchParams(location.search).has("move")) {

@@ -658,6 +658,27 @@ a.account-secondary:focus-visible {
   transform: scale(.96);
 }
 
+/* "Click Me!" above the cat's head. It moves with the mascot, and hides while the social icons are showing. */
+.mascot-hint {
+  position: absolute;
+  left: min(47.5%, calc(100% - 3.6rem));   /* middle of the cat's head, nudged inward on small screens */
+  bottom: 88%;          /* raise or lower the text with this number */
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: "Jersey 10", sans-serif;
+  font-size: clamp(1.4rem, 17cqw, 2.3rem);
+  line-height: 1;
+  color: var(--moon);
+  text-shadow: 0 2px 3px #000, 0 0 10px rgba(255, 34, 34, .9);
+  transition: translate .6s ease-in-out, rotate .6s ease-in-out, opacity .2s, visibility 0s;
+}
+
+.mascot[aria-expanded="true"] .mascot-hint {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s, visibility 0s .2s;
+}
+
 /* social media icons that pop out in a circle above the mascot when it is clicked (see the "socials" list in index.html) */
 .social-ring {
   --s: 44px;
