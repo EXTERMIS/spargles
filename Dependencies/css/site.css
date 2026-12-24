@@ -1513,8 +1513,17 @@ a.more-card:focus-visible {
   color: transparent;
 }
 
-/* chosen profile picture inside the round account button */
+/* chosen profile picture inside the round account button: it fills the inside of the ring exactly and is always a true circle
+   (as a block, the picture no longer leaves the small gap under it that stretched it into an oval) */
 .account-initial:has(img) {
+  position: absolute;
+  inset: 0;
+}
+
+.account-initial img {
+  display: block;
   width: 100%;
   height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
