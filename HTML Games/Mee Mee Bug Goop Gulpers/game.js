@@ -95,6 +95,7 @@ const THEMES = [
   { id: 'teto', name: 'Teto', price: 240, primary: '#4a3a44', accent: '#ff4d6a', colors: ['#d9334c', '#ff4d6a', '#5a5560', '#24202a'], border: ['#d9334c', '#ff4d6a', '#ff9db0', '#ff4d6a'] },
   { id: 'kagamine', name: 'Kagamine', price: 240, primary: '#3a3836', accent: '#ffd91f', colors: ['#ffd91f', '#fff3a0', '#ff9a1f', '#222222'], border: ['#ffd91f', '#fff3a0', '#ff9a1f', '#ffffff'] },
   { id: 'spargles', name: 'Spargles', price: 240, primary: '#1a0f26', accent: '#b77bff', colors: ['#000000', '#ffffff', '#8b2fd6'] },
+  { id: 'fugly', name: 'fugly', price: 12345, primary: '#00ff55', accent: '#ff98c8', colors: ['#bd4f4f', '#1a6d5ba1', '#1d6116'] },
 ];
 
 const GOOP_PASS = Array.from({ length: CONFIG.GOOP_PASS_TOTAL }, (_, i) => ({ price: 50 * (i + 1), name: null, art: null }));
