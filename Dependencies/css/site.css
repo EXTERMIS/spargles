@@ -662,14 +662,14 @@ a.account-secondary:focus-visible {
 .mascot-hint {
   position: absolute;
   left: min(47.5%, calc(100% - 3.6rem));   /* middle of the cat's head, nudged inward on small screens */
-  bottom: 88%;          /* raise or lower the text with this number */
+  bottom: 98%;          /* raise or lower the text with this number */
   transform: translateX(-50%);
   white-space: nowrap;
   font-family: "Jersey 10", sans-serif;
   font-size: clamp(1.4rem, 17cqw, 2.3rem);
   line-height: 1;
   color: var(--moon);
-  text-shadow: 0 2px 3px #000, 0 0 10px rgba(255, 34, 34, .9);
+  text-shadow: 0 2px 3px #000, 0 0 10px rgba(255, 255, 255, .9);
   transition: translate .6s ease-in-out, rotate .6s ease-in-out, opacity .2s, visibility 0s;
 }
 
