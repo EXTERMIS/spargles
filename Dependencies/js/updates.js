@@ -6,7 +6,7 @@
      "{green mark:Fixed} the {red strike:old} navbar"
    Don't put { } inside the highlighted text. */
 window.SPARGLES_UPDATES = [
-  { date: "Dec 25, 2026", title: "Merry Christmas!", notes: ["{underline big red:Merry Christmas Everyone!}"] },
+  { date: "Dec 25, 2026", title: "{red:Merry Christmas!}", notes: [""] },
   { date: "Dec 24, 2026", title: "Click the Cat!", notes: ["{bold italic underline big pixel mark glow rainbow: CLICK THE CAT FOR SOCIAL MEDIA!!!}"] },
   { date: "Dec 23, 2026", title: "General Update", notes: ["{green:Programs} page should fit properly on all wider screens now", "{blue:Accounts} now have profile pages, which can be accessed through the account tab in the top left.", "Added {blue:profiles pictures}. Currently only hosted images can be used, as uploading images would demolish the database we use right now.", "Profile pictures now fit properly in the ring", "A forum page is in the works, you can access it by going to {gold bold:https://forum.spargles.com}"] },
   { date: "Dec 22, 2026", title: "General Update", notes: ["{red bold:New Colors in the update log}, {pixel rainbow:New STYLES!!!!}", "{green:Programs} page slightly re-worked again", "{rainbow glow:ACCOUNTS ARE OPEN} for creation again, but the rate limit is currently 2 per hour. We're working on increasing this over time."] },
