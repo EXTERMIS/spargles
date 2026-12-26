@@ -1483,19 +1483,9 @@ a.more-card:focus-visible {
   }
 }
 
-/* Credits: a section like More Spargles and Music (same title, same spacing). The credits screen also holds the footer at its bottom. */
-.credits-screen {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
+/* Credits: same title and spacing as More Spargles and Music, but only as tall as its content. The footer sits right under it. */
 .credits-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(40px, 8svh, 96px) clamp(16px, 4vw, 64px) clamp(32px, 6svh, 72px);
+  padding: clamp(36px, 6svh, 72px) clamp(16px, 4vw, 64px) clamp(32px, 5svh, 64px);
 }
 
 .credits-body {
@@ -1506,15 +1496,13 @@ a.more-card:focus-visible {
   margin-top: clamp(26px, 5svh, 56px);
 }
 
-/* the mascot picture has a lot of empty space around the cat, so it is cropped to the cat itself (the cat fills 64% x 60% of the file).
-   The whole box is flipped so the cat faces the other way. */
+/* the mascot picture has a lot of empty space around the cat, so it is cropped to the cat itself (the cat fills 64% x 60% of the file) */
 .credits-mascot {
   position: relative;
   flex: none;
   width: clamp(130px, 15vw, 210px);
   aspect-ratio: 616 / 496;
   overflow: hidden;
-  transform: scaleX(-1);
 }
 
 .credits-mascot img {
