@@ -1483,29 +1483,38 @@ a.more-card:focus-visible {
   }
 }
 
-/* strip under the music that leads to the credits page: the mascot, a line of text and a button */
-.credits-strip {
+/* Credits: a section like More Spargles and Music (same title, same spacing). The credits screen also holds the footer at its bottom. */
+.credits-screen {
+  min-height: 100%;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px clamp(14px, 2vw, 26px);
-  width: min(1800px, calc(100% - 2 * clamp(16px, 4vw, 64px)));
-  margin: 0 auto;
-  padding: 24px 0 clamp(26px, 4svh, 40px);
-  border-top: 1px solid var(--line);
-  color: var(--mute);
-  font-size: clamp(1rem, 1.25vw, 1.15rem);
-  text-align: center;
+  flex-direction: column;
 }
 
-/* the mascot picture has a lot of empty space around the cat, so it is cropped to the cat itself (the cat fills 64% x 60% of the file) */
+.credits-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(40px, 8svh, 96px) clamp(16px, 4vw, 64px) clamp(32px, 6svh, 72px);
+}
+
+.credits-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 3svh, 30px);
+  margin-top: clamp(26px, 5svh, 56px);
+}
+
+/* the mascot picture has a lot of empty space around the cat, so it is cropped to the cat itself (the cat fills 64% x 60% of the file).
+   The whole box is flipped so the cat faces the other way. */
 .credits-mascot {
   position: relative;
   flex: none;
-  width: clamp(76px, 7.5vw, 108px);
+  width: clamp(130px, 15vw, 210px);
   aspect-ratio: 616 / 496;
   overflow: hidden;
+  transform: scaleX(-1);
 }
 
 .credits-mascot img {
