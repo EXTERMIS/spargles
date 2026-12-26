@@ -1,4 +1,3 @@
-/* Spargles homepage (index.html): base look, navbar, logo screen, snow piles and the music section. The page itself never scrolls: the music section scrolls inside the home screen. */
 :root {
   --night: #07090d;
   --moon: #eef1ea;
@@ -1481,6 +1480,45 @@ a.more-card:focus-visible {
   .viewer-nav.next {
     right: 18px;
   }
+}
+
+/* small strip under the music that leads to the credits page */
+.credits-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  width: min(1800px, calc(100% - 2 * clamp(16px, 4vw, 64px)));
+  margin: 0 auto;
+  padding: 18px 0 clamp(20px, 3svh, 32px);
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: .95rem;
+  text-align: center;
+}
+
+.credits-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(7, 9, 13, .7);
+  color: var(--moon);
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.credits-btn::after {
+  content: "\2192";
+}
+
+.credits-btn:hover,
+.credits-btn:focus-visible {
+  background: #ff2222;
+  border-color: #ff2222;
+  color: #fff;
 }
 
 .foot {
