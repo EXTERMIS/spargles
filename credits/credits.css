@@ -14,8 +14,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html,
 body {
-  min-height: 100svh;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  height: 100svh;
   display: flex;
   flex-direction: column;
   font-family: "Instrument Sans", system-ui, sans-serif;
@@ -49,6 +55,9 @@ a:hover {
 
 /* navbar (same as the homepage) */
 .top {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: center;
   padding: 14px 16px;
@@ -70,6 +79,46 @@ a:hover {
 .top nav a:hover {
   color: var(--moon);
   background: rgba(255, 255, 255, .08);
+}
+
+/* the scrolling area under the navbar (holds the page and the footer), so the scrollbar is cut off by the navbar like on the home page */
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* themed scrollbar: dark track, pale square thumb, red when grabbed (same as the home page) */
+.scroll::-webkit-scrollbar {
+  width: 12px;
+}
+
+.scroll::-webkit-scrollbar-track {
+  background: rgba(7, 9, 13, .7);
+  border-left: 1px solid var(--line);
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background: rgba(238, 241, 234, .28);
+  border: 3px solid rgba(7, 9, 13, .7);
+  border-radius: 0;
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 241, 234, .55);
+}
+
+.scroll::-webkit-scrollbar-thumb:active {
+  background: var(--red);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(238, 241, 234, .4) rgba(7, 9, 13, .7);
+  }
 }
 
 /* page */
@@ -132,7 +181,20 @@ a:hover {
   overflow: hidden;
 }
 
+.credit-art {
+  position: relative;
+}
+
+.credit-art.is-zoomable {
+  cursor: zoom-in;
+}
+
+.credit-art.is-zoomable:hover img {
+  filter: brightness(1.12);
+}
+
 .credit-art img {
+  transition: filter .2s;
   display: block;
   width: 100%;
   height: 100%;
@@ -229,6 +291,152 @@ a:hover {
 
 .foot a:hover {
   color: var(--moon);
+}
+
+/* play / pause button for credits that have a sound */
+.credit-play {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(7, 9, 13, .78);
+  color: var(--moon);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.credit-play::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.credit-art.is-playing .credit-play::before {
+  width: 14px;
+  height: 16px;
+  margin-left: 0;
+  border: 0;
+  border-left: 5px solid currentColor;
+  border-right: 5px solid currentColor;
+}
+
+.credit-play:hover,
+.credit-play:focus-visible {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* a sound with no picture: one big centered button */
+.credit-art.is-sound-only .credit-play {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+}
+
+/* picture viewer (same as More Spargles on the home page, picture only) */
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(4, 6, 9, .94);
+  color: var(--moon);
+}
+
+.viewer[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 24px);
+  padding: 56px clamp(8px, 2vw, 24px) 24px;
+}
+
+.viewer::backdrop {
+  background: rgba(0, 0, 0, .7);
+}
+
+.viewer-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: min(100%, 1500px);
+}
+
+.viewer-fig img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 100px);
+  object-fit: contain;
+}
+
+.viewer-close {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(7, 9, 13, .7);
+  color: var(--mute);
+  cursor: pointer;
+  transition: color .2s, background .2s;
+}
+
+.viewer-nav {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(7, 9, 13, .7);
+  color: var(--moon);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.viewer-nav[hidden] {
+  display: none;
+}
+
+.viewer-close:hover,
+.viewer-nav:hover {
+  color: var(--moon);
+  background: rgba(255, 255, 255, .12);
+}
+
+@media (max-width: 560px) {
+  .viewer-nav {
+    position: absolute;
+    bottom: 18px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .viewer-nav.prev {
+    left: 18px;
+  }
+
+  .viewer-nav.next {
+    right: 18px;
+  }
 }
 
 /* small screens: the nav squeezes together like on the home page, and each credit stacks (picture on top) */
