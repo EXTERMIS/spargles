@@ -1,3 +1,4 @@
+/* Spargles homepage (index.html): base look, navbar, logo screen, snow piles and the music section. The page itself never scrolls: the music section scrolls inside the home screen. */
 :root {
   --night: #07090d;
   --moon: #eef1ea;
@@ -1482,31 +1483,50 @@ a.more-card:focus-visible {
   }
 }
 
-/* small strip under the music that leads to the credits page */
+/* strip under the music that leads to the credits page: the mascot, a line of text and a button */
 .credits-strip {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px 18px;
+  gap: 12px clamp(14px, 2vw, 26px);
   width: min(1800px, calc(100% - 2 * clamp(16px, 4vw, 64px)));
   margin: 0 auto;
-  padding: 18px 0 clamp(20px, 3svh, 32px);
+  padding: 24px 0 clamp(26px, 4svh, 40px);
   border-top: 1px solid var(--line);
   color: var(--mute);
-  font-size: .95rem;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
   text-align: center;
+}
+
+/* the mascot picture has a lot of empty space around the cat, so it is cropped to the cat itself (the cat fills 64% x 60% of the file) */
+.credits-mascot {
+  position: relative;
+  flex: none;
+  width: clamp(76px, 7.5vw, 108px);
+  aspect-ratio: 616 / 496;
+  overflow: hidden;
+}
+
+.credits-mascot img {
+  position: absolute;
+  top: -20.8%;
+  left: -24.2%;
+  width: 156.3%;
+  height: auto;
+  max-width: none;
 }
 
 .credits-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 16px;
+  gap: 10px;
+  padding: 10px 22px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: rgba(7, 9, 13, .7);
   color: var(--moon);
+  font-size: 1rem;
   transition: background .2s, border-color .2s, color .2s;
 }
 
