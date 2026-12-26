@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Credits | Spargles</title>
+  <meta name="description" content="Credits for the artwork on Spargles, made by our friends.">
+  <link rel="canonical" href="https://spargles.com/credits/">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Credits | Spargles">
+  <meta property="og:description" content="Credits for the artwork on Spargles, made by our friends.">
+  <meta property="og:site_name" content="Spargles">
+  <meta property="og:url" content="https://spargles.com/credits/">
+  <meta property="og:image" content="https://spargles.com/Assets/images/Test-Tab-Icon.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="The Spargles icon">
+  <link rel="icon" href="/Assets/images/Test-Tab-Icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/Dependencies/css/credits.css">
+</head>
+<body>
+  <!-- the outline used for the big title (same one the home page uses) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="title-outline" x="-5%" y="-10%" width="110%" height="120%">
+      <feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="inner"/>
+      <feComposite in="SourceGraphic" in2="inner" operator="out"/>
+    </filter>
+  </svg>
+
+  <header class="top">
+    <nav aria-label="Main">
+      <a href="https://spargles.com/">Home</a>
+      <a href="https://about.spargles.com">About</a>
+      <a href="https://programs.spargles.com">Programs</a>
+      <a href="https://games.spargles.com">Games</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <div class="intro">
+        <h1>Credits</h1>
+        <p>Some of the artwork on Spargles was made by our friends. Thank you!</p>
+      </div>
+
+      <ul class="credits">
+        <!--
+          HOW TO ADD A CREDIT: copy everything from <li> to </li> below, paste it under the last one,
+          then change the picture, the words and the link. (To leave out the link button, delete the <a ...> line.)
+          Put the picture file in Assets/images/ and use its name in src="/Assets/images/...".
+        -->
+        <li>
+          <article class="credit">
+            <figure class="credit-art">
+              <img src="/Assets/images/Mascot-Glow.png" width="963" height="820" alt="The Spargles mascot" loading="lazy">
+            </figure>
+            <div class="credit-info">
+              <p class="credit-kind">Artwork</p>
+              <h2>[Name of the artwork]</h2>
+              <p class="credit-by">Created by <b>[Artist name]</b></p>
+              <p class="credit-note">[A short note about the artwork or the artist.]</p>
+              <a class="credit-link" href="https://example.com/replace-this-link" target="_blank" rel="noopener noreferrer">Visit [Artist name]</a>
+            </div>
+          </article>
+        </li>
+      </ul>
+
+      <a class="back" href="/">&larr; Back to home</a>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>&copy; Spargles</span>
+    <span>All rights reserved</span>
+    <a href="/terms/">Terms of Service</a>
+    <a href="/privacy-policy/">Privacy Policy</a>
+    <a href="mailto:contact@spargles.com">Contact</a>
+  </footer>
+</body>
+</html>
