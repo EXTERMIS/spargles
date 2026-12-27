@@ -358,6 +358,7 @@
     });
 
     /*   "link"    a social media post, channel or any page (these show as wide horizontal cards in the row under the heading): { kind, platform, title, description, url, image? (a picture for the card, e.g. "Assets/images/Links/my-channel.png"; until that file exists the card just shows the platform name), fit? ("contain" shows the whole picture) }
+         "post"    an Instagram post (a normal picture tile in the grid with an Instagram icon in its corner; clicking it opens the post): { kind, platform, title, description, url, image (save the post's picture in Assets/images/ and put its path here; until that file exists the tile shows the name "Instagram"), fit? }
          "image"   a picture; clicking it opens the full size: { kind, title, description, src, alt?, fit? ("contain" shows the whole picture) }
          "youtube" a video that loads when played: { kind, id (the part after v= in the link), title, description }
          "soon"    a "Coming Soon" placeholder: { kind: "soon" }                                                    
@@ -368,7 +369,7 @@
       { kind: "image", title: "Meet the mascot", description: "The Spargles mascot.", src: "Assets/images/Mascot-Glow.png", fit: "contain" },
       { kind: "image", title: "The Crimson Skull", description: "Cover art for the album 'The Crimson Skull'.", src: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", fit: "contain" },
       { kind: "image", title: "What is Unseen", description: "Cover art for the album 'What is Unseen'.", src: "Assets/images/Album Covers/(A) What is Unseen.png", fit: "contain" },
-      { kind: "soon" },
+      { kind: "post", platform: "Instagram", title: "Instagram post", description: "See this post on Instagram.", url: "https://www.instagram.com/p/DhZVjJAuw9O/", image: "Assets/images/instagram-post.jpg" },
     ];
 
     const images = media.filter((m) => m.kind === "image");
@@ -398,7 +399,7 @@
     const moreGrid = document.getElementById("more-grid"), moreLinks = document.getElementById("more-links");
     media.forEach((m) => {
       const li = document.createElement("li");
-      const isLink = m.kind === "link" || m.kind === "image";
+      const isLink = m.kind === "link" || m.kind === "post" || m.kind === "image";
       const card = document.createElement(isLink ? "a" : "div");
       card.className = "more-card";
       if (isLink) {
@@ -428,13 +429,15 @@
       if (m.kind === "image") {
         frame.append(picture(m.src, m.alt || m.title, m.fit === "contain"));
         tagText = "Image";
-      } else if (m.kind === "link") {
+      } else if (m.kind === "link" || m.kind === "post") {
         const textPanel = () => {
           frame.classList.add("is-text");
           const name = document.createElement("span");
           name.className = "more-platform";
           name.textContent = m.platform;
-          frame.replaceChildren(name);
+          const broken = frame.querySelector("img");
+          if (broken) broken.remove();
+          frame.prepend(name);
         };
         if (m.image) {
           const img = picture(m.image, "", m.fit === "contain");
@@ -442,6 +445,14 @@
           img.addEventListener("error", textPanel);
           frame.append(img);
         } else textPanel();
+        if (m.kind === "post" && m.platform === "Instagram") {
+          /* the Instagram icon in the corner of the tile */
+          const badge = document.createElement("span");
+          badge.className = "more-badge is-instagram";
+          badge.setAttribute("aria-hidden", "true");
+          badge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>';
+          frame.append(badge);
+        }
         tagText = m.platform;
       } else if (m.kind === "youtube") {
         frame.append(picture(m.image || "https://i.ytimg.com/vi/" + m.id + "/hqdefault.jpg", "", false));
@@ -474,7 +485,7 @@
       info.className = "song-info";
       if (tagText) {
         const tag = document.createElement("div");
-        tag.className = "more-tag" + (isLink && m.kind === "link" ? " is-external" : "");
+        tag.className = "more-tag" + (m.kind === "link" || m.kind === "post" ? " is-external" : "");
         tag.textContent = tagText;
         info.append(tag);
       }
