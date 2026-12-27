@@ -1270,6 +1270,12 @@ a.more-card:focus-visible {
   object-fit: cover;
 }
 
+/* blurred preview (the picture is scaled up a little so the blur doesn't fade at the edges) */
+.more-media img.is-blurred {
+  filter: blur(14px);
+  transform: scale(1.12);
+}
+
 .more-media img.is-contain {
   object-fit: contain;
   padding: 6%;
