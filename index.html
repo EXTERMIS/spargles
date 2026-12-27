@@ -358,7 +358,7 @@
     });
 
     /*   "link"    a social media post, channel or any page (these show as wide horizontal cards in the row under the heading): { kind, platform, title, description, url, image? (a picture for the card, e.g. "Assets/images/Links/my-channel.png"; until that file exists the card just shows the platform name), fit? ("contain" shows the whole picture) }
-         "post"    an Instagram post (a normal picture tile in the grid with an Instagram icon in its corner; clicking it opens the post): { kind, platform, title, description, url, image (save the post's picture in Assets/images/ and put its path here; until that file exists the tile shows the name "Instagram"), fit? }
+         "post"    an Instagram post (a normal picture tile in the grid with an Instagram icon in its corner; clicking it opens the post): { kind, platform, title, description, url, image (save the post's picture in Assets/images/ and put its path here; until that file exists the tile shows the name "Instagram"), blur? (true shows the picture blurred), fit? }
          "image"   a picture; clicking it opens the full size: { kind, title, description, src, alt?, fit? ("contain" shows the whole picture) }
          "youtube" a video that loads when played: { kind, id (the part after v= in the link), title, description }
          "soon"    a "Coming Soon" placeholder: { kind: "soon" }                                                    
@@ -369,7 +369,7 @@
       { kind: "image", title: "Meet the mascot", description: "The Spargles mascot.", src: "Assets/images/Mascot-Glow.png", fit: "contain" },
       { kind: "image", title: "The Crimson Skull", description: "Cover art for the album 'The Crimson Skull'.", src: "Assets/images/Album Covers/CrimsonSkull3rdyear.jpg", fit: "contain" },
       { kind: "image", title: "What is Unseen", description: "Cover art for the album 'What is Unseen'.", src: "Assets/images/Album Covers/(A) What is Unseen.png", fit: "contain" },
-      { kind: "post", platform: "Instagram", title: "Instagram post", description: "See this post on Instagram.", url: "https://www.instagram.com/p/DhZVjJAuw9O/", image: "Assets/images/instagram-post.jpg" },
+      { kind: "post", platform: "Instagram", title: "Instagram post", description: "See this post on Instagram.", url: "https://www.instagram.com/p/DhZVjJAuw9O/", image: "Assets/images/insta1.png", blur: true },
     ];
 
     const images = media.filter((m) => m.kind === "image");
@@ -442,6 +442,7 @@
         if (m.image) {
           const img = picture(m.image, "", m.fit === "contain");
           img.loading = "eager";
+          if (m.blur) img.classList.add("is-blurred");
           img.addEventListener("error", textPanel);
           frame.append(img);
         } else textPanel();
