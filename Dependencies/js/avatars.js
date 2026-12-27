@@ -26,6 +26,7 @@ window.SPARGLES_ADMIN_AVATARS = [
   "MrMb.png",
   "BOB.jpg",
   "BEAT.jpg",
+  "violager.png",
   "murphy.png",
 ];
 
