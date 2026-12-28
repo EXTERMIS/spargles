@@ -1,1 +1,145 @@
-Back soon
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spargles | Programs</title>
+<meta name="description" content="Programs from Spargles: EDEN Starmap Cartographer and the SPARGL Tool Set.">
+<meta name="theme-color" content="#07090d">
+<meta property="og:title" content="Spargles Programs">
+<meta property="og:image" content="/Assets/images/Spargles.png">
+<link rel="icon" href="/Assets/images/Test-Tab-Icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Jersey+10&display=swap">
+<style>
+:root{--night:#07090d;--moon:#eef1ea;--mute:#9aa5b1}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100svh;display:flex;flex-direction:column;font:1rem/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--moon);background:var(--night)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+/* navbar, same as main page */
+.top{display:flex;justify-content:center;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}
+.top nav{display:flex;gap:clamp(4px,1.5vw,20px)}
+.top nav a{padding:8px 14px;border-radius:6px;color:var(--mute);transition:color .2s,background .2s}
+.top nav a:hover{color:var(--moon);background:rgba(255,255,255,.08)}
+.top nav a[aria-current]{color:var(--moon);box-shadow:inset 0 -2px 0 var(--moon);border-radius:6px 6px 0 0}
+
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{flex:1;display:flex;gap:10px;padding:0 10px}
+.world{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(16px,3vh,32px);padding:clamp(20px,3vw,44px);border-radius:22px;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1)}
+.spargl{--c:#ff3d4f;background:radial-gradient(120% 80% at 20% 0,#5a0d1c,#16060a 70%)}
+.eden{--c:#2ee5b1;background:radial-gradient(120% 80% at 80% 0,#06423a,#04100f 70%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.shot{flex:1 1 0;min-height:150px;position:relative}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 30px #000a);transition:transform .6s}
+.world:hover .shot img,.world:focus-within .shot img{transform:scale(1.04) translateY(-6px)}
+h2{font:400 clamp(4.5rem,9vw,9rem)/.8 "Jersey 10",sans-serif;color:var(--c);text-shadow:0 0 30px color-mix(in srgb,var(--c) 45%,transparent)}
+h3{font-size:1.25rem;margin-top:12px}
+p{max-width:44ch;color:#c9d1d8;margin-top:6px}
+.go{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px;color:var(--mute);font-size:.9rem}
+.go a{padding:12px 26px;border-radius:99px;background:var(--c);color:var(--night);font-weight:700;font-size:1rem}
+.go a::after{content:"";position:absolute;inset:0} /* whole panel clickable */
+.world:has(a:focus-visible){outline:3px solid var(--moon);outline-offset:-3px}
+.soon{flex:0 0 clamp(70px,7vw,110px);display:grid;place-items:center;border:2px dashed #ffffff30;border-radius:22px;font:400 2.4rem "Jersey 10",sans-serif;color:var(--mute)}
+.soon span{writing-mode:vertical-rl;transform:rotate(180deg)}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;padding:12px 16px max(12px,env(safe-area-inset-bottom));font-size:.82rem;color:var(--mute)}
+footer a:hover{color:var(--moon)}
+@media(min-width:861px){
+  body{height:100svh;min-height:620px}
+  main{min-height:0}
+  .world:hover,.world:focus-within{flex-grow:1.7}
+}
+@media(max-width:860px){
+  main{flex-direction:column}
+  .world{flex:none}
+  .shot{flex:none;height:56vw;max-height:380px}
+  .soon{flex:none;padding:28px}
+  .soon span{writing-mode:horizontal-tb;transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Main">
+    <a href="https://spargles.com/">Home</a>
+    <a href="https://about.spargles.com">About</a>
+    <a href="https://programs.spargles.com" aria-current="page">Programs</a>
+    <a href="https://games.spargles.com">Games</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Spargles programs</h1>
+
+  <article class="world spargl">
+    <canvas data-kind="wave" aria-hidden="true"></canvas>
+    <div class="shot"><img src="/Assets/images/spargl-screenshot.webp" alt="SPARGL screenshot"></div>
+    <div>
+      <h2>SPARGL</h2>
+      <h3>Tool Set</h3>
+      <p>Creative tools that run 100% in your browser, totally free. Start with SPARGL: Audio Lab, with more on the way.</p>
+      <div class="go"><a href="https://programs.spargles.com/Programs/Spargl/">Open SPARGL</a></div>
+    </div>
+  </article>
+
+  <article class="world eden">
+    <canvas data-kind="stars" aria-hidden="true"></canvas>
+    <div class="shot"><img src="/Assets/images/112.png" alt="EDEN screenshot"></div>
+    <div>
+      <h2>EDEN</h2>
+      <h3>Starmap Cartographer</h3>
+      <p>Chart your own universe in 3D. Map stars, routes and black holes, build systems with moons, or import real data from SIMBAD.</p>
+      <div class="go"><a href="https://programs.spargles.com/Programs/Eden/">Open EDEN</a><span>Version 0.4.4</span></div>
+    </div>
+  </article>
+
+  <aside class="soon"><span>More soon</span></aside>
+</main>
+
+<footer>
+  <span>© 2026–2027 Spargles. All rights reserved.</span>
+  <a href="https://spargles.com/terms/">Terms of Service</a>
+  <a href="https://spargles.com/privacy-policy/">Privacy Policy</a>
+  <a href="mailto:contact@spargles.com">Contact</a>
+</footer>
+
+<script>
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll("canvas").forEach(cv => {
+  const g = cv.getContext("2d"), card = cv.parentElement;
+  const stars = Array.from({length: 130}, () => [Math.random()*2-1, Math.random()*2-1, Math.random()*2-1]);
+  let w, h, t = 0, speed = 1, seen = true;
+  const draw = () => {
+    g.clearRect(0, 0, w, h);
+    if (cv.dataset.kind === "wave") {
+      g.fillStyle = "#ff3d4f";
+      for (let x = 0; x < w; x += 14) {
+        const a = (Math.sin(x*.021 + t*2) * Math.sin(x*.007 - t) + 1.1) * h * .11 * speed**.5;
+        g.globalAlpha = .22;
+        g.fillRect(x, h*.36 - a/2, 6, a);
+      }
+    } else {
+      const pts = stars.map(([x, y, z]) => {
+        const c = Math.cos(t*.15), s = Math.sin(t*.15), d = x*s + z*c, k = 1.6/(2.4 + d);
+        return [w/2 + (x*c - z*s)*w*.7*k, h*.4 + y*h*.55*k, k];
+      });
+      g.strokeStyle = "#2ee5b1"; g.globalAlpha = .35; g.beginPath();
+      pts.slice(0, 14).forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+      g.stroke(); g.fillStyle = "#eef1ea";
+      pts.forEach(([x, y, k]) => { g.globalAlpha = Math.min(1, k*.8); g.beginPath(); g.arc(x, y, k*1.8, 0, 7); g.fill(); });
+    }
+  };
+  new ResizeObserver(() => {
+    w = cv.clientWidth; h = cv.clientHeight;
+    const r = devicePixelRatio || 1;
+    cv.width = w*r; cv.height = h*r; g.setTransform(r, 0, 0, r, 0, 0); draw();
+  }).observe(cv);
+  if (still) return;
+  new IntersectionObserver(e => seen = e[0].isIntersecting).observe(cv);
+  card.addEventListener("pointerenter", () => speed = 3);
+  card.addEventListener("pointerleave", () => speed = 1);
+  (function loop() { if (seen) { t += .008*speed; draw(); } requestAnimationFrame(loop); })();
+});
+</script>
+</body>
+</html>
