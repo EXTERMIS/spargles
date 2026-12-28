@@ -91,10 +91,10 @@
   <h2 class="category-title">New Releases &amp; Newly Updated</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row1">
+      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Mee Mee Dash.png" alt="Mee Mee Bug Dash"><div class="game-title">Mee Mee Bug Dash</div><div class="game-desc">Go really really fast</div><button class="play-btn" onclick="showGame('bug-dash')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Mee Mee Mini.png" alt="Mee Mee Bug Mini"><div class="game-title">Mee Mee Bug Mini</div><div class="game-desc">Mee Mee Bugs but mini.</div><button class="play-btn" onclick="showGame('bug-mini')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Mee Mee Bug Goop Gulpers.png" alt="Mee Mee Bug Goop Gulpers"><div class="game-title">Mee Mee Bug Goop Gulpers</div><div class="game-desc">Gulp goop and grow.</div><button class="play-btn" onclick="showGame('goop-gulpers')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Stuff</span><img src="icons1/Literally Just Byleths.png" alt="Literally Just Byleths on a Screen"><div class="game-title">Literally Just Byleths on a Screen</div><div class="game-desc">Fritter away your precious life.</div><button class="play-btn" onclick="showGame('byleths')">Play</button></div>
-      <div class="game-card"><span class="new-game-badge">New Release</span><img src="icons1/Supply Line.png" alt="Supply Line"><div class="game-title">Supply Line</div><div class="game-desc">Build the strongest supply line.</div><button class="play-btn" onclick="showGame('supply-line')">Play</button></div>
       <div class="game-card"><span class="new-game-badge">New Stuff</span><img src="icons1/MusicBox PuzzleBox.png" alt="MusicBox PuzzleBox"><div class="game-title">MusicBox: PuzzleBox</div><div class="game-desc">Enter the CYBERSPACE and solve puzzles as MB.</div><button class="play-btn" onclick="showGame('musicbox-puzzlebox')">Play</button></div>
     </div>
   </div>
@@ -102,6 +102,7 @@
   <h2 class="category-title">Our Games</h2>
   <div class="slider-row">
     <div class="arcade-container slider" id="row4">
+      <div class="game-card"><img src="icons1/Mee Mee Dash.png" alt="Mee Mee Bug Dash"><div class="game-title">Mee Mee Bug Dash</div><div class="game-desc">Go really really fast</div><button class="play-btn" onclick="showGame('bug-dash')">Play</button></div>
       <div class="game-card"><img src="icons1/Mee Mee Bug Trials.png" alt="Mee Mee Bug Trials"><div class="game-title">Mee Mee Bug Trials</div><div class="game-desc">Bite sized Mee Mee Bug adventures!</div><button class="play-btn" onclick="showGame('bug-trials')">Play</button></div>
       <div class="game-card"><img src="icons1/Mee Mee Bug Rush.png" alt="Mee Mee Bug Rush"><div class="game-title">Mee Mee Bug Rush</div><div class="game-desc">Rush to collect with Freedom!</div><button class="play-btn" onclick="showGame('bug-rush')">Play</button></div>      
       <div class="game-card"><img src="icons1/Mee Mee Mini.png" alt="Mee Mee Bug Mini"><div class="game-title">Mee Mee Bug Mini</div><div class="game-desc"> Mee Mee Bugs but mini.</div><button class="play-btn" onclick="showGame('bug-mini')">Play</button></div>
@@ -238,6 +239,21 @@
   </div>
   <script>
     const gameData = {
+      'bug-dash': {
+        title: 'Mee Mee Bug Dash',
+        image: 'icons1/Mee Mee Dash.png',
+        description: 'Go really really fast',
+        released: '12/28/26',
+        updated: '12/28/26',
+        updates: [
+          {
+            name: 'V1.0',
+            date: '12/28/26',
+            items: ['Initial public release']
+          }
+        ],
+        src: 'HTML Games/Mee Mee Bug Dash/index.html'
+      },
       'bug-trials': {
         title: 'Mee Mee Bug Trials',
         image: 'icons1/Mee Mee Bug Trials.png',
@@ -320,8 +336,13 @@
         image: 'icons1/Mee Mee Bug Goop Gulpers.png',
         description: 'Gulp goop and grow.',
         released: '12/20/26',
-        updated: '12/21/26',
+        updated: '12/22/26',
         updates: [
+                    {
+            name: 'V1.2',
+            date: '12/22/26',
+            items: ['Added Fugly and Mr Moneybags themes']
+          },  
           {
             name: 'V1.2',
             date: '12/21/26',
@@ -440,8 +461,13 @@
         image: 'icons1/Supply Line.png',
         description: 'Build the strongest supply line.',
         released: '12/12/26',
-        updated: '12/18/26',
+        updated: '12/28/26',
         updates: [
+          {
+            name: 'V1.2',
+            date: '12/28/26',
+            items: ['Added bots that allow for single-player gameplay; 3 difficulties are included']
+          },  
           {
             name: 'V1.1',
             date: '12/18/26',

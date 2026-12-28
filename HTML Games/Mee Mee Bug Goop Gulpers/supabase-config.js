@@ -1,2 +1,2 @@
-window.SUPABASE_URL = "https://rhytrwrertqifkyzvbim.supabase.co";
-window.SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5iXSTLsws_MZCNsi7_R03w_SxmUg3mH";
+window.SUPABASE_URL = "https://api.spargles.com";
+window.SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pa1E2-DfYCikDx7YJNXWwl__vzWt-VZ";
