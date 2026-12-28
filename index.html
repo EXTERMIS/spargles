@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Spargles | Programs</title>
   <meta name="description" content="Programs from Spargles: EDEN Starmap Cartographer and the SPARGL Tool Set.">
-  <meta name="theme-color" content="#07090d">
+  <meta name="theme-color" content="#03121a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Spargles Programs">
   <meta property="og:description" content="Programs from Spargles: EDEN Starmap Cartographer and the SPARGL Tool Set.">
@@ -13,206 +13,162 @@
   <link rel="icon" href="/Assets/images/Test-Tab-Icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Orbitron:wght@400..900&family=Jersey+10&display=swap">
-  <link rel="stylesheet" href="/Dependencies/css/home.css?v=13">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Instrument+Sans:wght@400..700&family=Jersey+10&display=swap">
+  <link rel="stylesheet" href="/Dependencies/css/home.css?v=12">
 </head>
 <body>
-  <script src="https://app.embed.im/snow.js" defer></script>
   <header class="top">
-    <button class="account-btn" id="account-btn" type="button" aria-haspopup="dialog" aria-label="Account: sign in">
+    <a class="account-btn" href="https://spargles.com/" aria-label="Account: sign in on the Spargles home page">
       <svg class="account-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
-      <span class="account-initial" id="account-initial" aria-hidden="true" hidden></span>
-    </button>
+    </a>
     <nav aria-label="Main">
       <a href="https://spargles.com/">Home</a>
       <a href="https://about.spargles.com">About</a>
       <a href="https://programs.spargles.com" aria-current="page">Programs</a>
       <a href="https://games.spargles.com">Games</a>
     </nav>
+    <button class="updates-btn" id="updates-btn" type="button" aria-haspopup="dialog" aria-label="Updates">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span class="updates-label">Updates</span>
+      <span class="updates-dot" id="updates-dot" hidden></span>
+    </button>
   </header>
 
-  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="scroll" tabindex="-1" autofocus>
-  <main>
-    <div class="hero">
-      <div class="orbit" aria-hidden="true"><i></i><i></i></div>
-      <img src="/Assets/images/Spargles.png" width="1000" height="300" alt="Spargles">
-    </div>
-    <h1>Programs</h1>
-    <p class="lede">Tools built by Spargles! Associated projects and affiliates will also be listed here!</p>
-    <div class="grid">
-      <article class="program spargl"><div class="panel">
-        <a class="shot" href="https://programs.spargles.com/Programs/Spargl/" tabindex="-1" aria-hidden="true"><img src="/Assets/images/spargl-screenshot.webp" width="1400" height="900" alt=""></a>
-        <div class="info">
-          <h2>SPARGL <small>Tool Set</small></h2>
-          <p class="desc">Tools created by Spargles that run 100% in the browser, and totally free! Try out SPARGL: Audio Lab!</p>
-          <ul><li>Frequently updated programs from Spargles</li><li>Many programs will be created for various creative purposes</li></ul>
-          <div class="row"><a class="btn" href="https://programs.spargles.com/Programs/Spargl/">Open SPARGL</a></div>
+    <main class="board">
+      <div class="chip">
+        <h1>Programs</h1>
+      </div>
+      <p class="lede">Tools built by Spargles! Associated projects and affiliates will also be listed here!</p>
+
+      <svg class="trace" viewBox="0 0 400 80" aria-hidden="true"><path d="M180 0V22L120 52V80"/><path class="pulse" pathLength="100" d="M180 0V22L120 52V80"/><path d="M200 0V80"/><path class="pulse" pathLength="100" d="M200 0V80"/><path d="M220 0V22L280 52V80"/><path class="pulse" pathLength="100" d="M220 0V22L280 52V80"/><circle cx="120" cy="76" r="4"/><circle cx="200" cy="76" r="4"/><circle cx="280" cy="76" r="4"/></svg>
+
+      <article class="module spargl">
+        <div class="core">
+          <a class="screen" href="https://programs.spargles.com/Programs/Spargl/" tabindex="-1" aria-hidden="true"><img src="/Assets/images/spargl-screenshot.webp" width="1400" height="900" alt=""></a>
+          <div class="title"><h2>SPARGL</h2><p>Tool Set</p></div>
+          <p>Tools created by Spargles that run 100% in the browser, and totally free!</p>
+          <ul>
+            <li>Frequently updated programs from Spargles</li>
+            <li>Many programs will be created for various creative purposes</li>
+            <li>Try out SPARGL: Audio Lab!</li>
+          </ul>
+          <div class="row"><a class="btn" href="https://programs.spargles.com/Programs/Spargl/">Open SPARGL</a><span>Runs in your browser</span></div>
         </div>
-      </div></article>
-      <article class="program eden"><div class="panel">
-        <a class="shot" href="https://programs.spargles.com/Programs/Eden/" tabindex="-1" aria-hidden="true"><img src="/Assets/images/112.png" width="1800" height="1012" alt=""></a>
-        <div class="info">
-          <h2>EDEN <small>Starmap Cartographer</small></h2>
-          <p class="desc">Chart your own universe in 3D. Built for worldbuilders, sci-fi writers and astronomy fans.</p>
-          <ul><li>Map stars, routes and black holes</li><li>Build whole systems with planets and moons</li><li>Import real star data from SIMBAD</li></ul><div class="views" role="group" aria-label="EDEN screenshots"><button type="button" aria-pressed="true" data-src="/Assets/images/112.png">Overview</button><button type="button" aria-pressed="false" data-src="/Programs/Eden/assets/system.png">Star map</button><button type="button" aria-pressed="false" data-src="/Programs/Eden/assets/routes.png">Routes</button><button type="button" aria-pressed="false" data-src="/Programs/Eden/assets/editor.png">Systems</button></div>
+      </article>
+
+      <svg class="trace" viewBox="0 0 400 80" aria-hidden="true"><path d="M180 0V22L120 52V80"/><path class="pulse" pathLength="100" d="M180 0V22L120 52V80"/><path d="M200 0V80"/><path class="pulse" pathLength="100" d="M200 0V80"/><path d="M220 0V22L280 52V80"/><path class="pulse" pathLength="100" d="M220 0V22L280 52V80"/><circle cx="120" cy="76" r="4"/><circle cx="200" cy="76" r="4"/><circle cx="280" cy="76" r="4"/></svg>
+
+      <article class="module eden">
+        <div class="core">
+          <a class="screen" href="https://programs.spargles.com/Programs/Eden/" tabindex="-1" aria-hidden="true"><img src="/Assets/images/112.png" width="1800" height="1012" alt="" loading="lazy"></a>
+          <div class="title"><h2>EDEN</h2><p>Starmap Cartographer</p></div>
+          <p>Chart your own universe in 3D. Built for worldbuilders, sci-fi writers and astronomy fans.</p>
+          <ul>
+            <li>Map stars, routes and black holes</li>
+            <li>Build whole systems with planets and moons</li>
+            <li>Import real star data from SIMBAD</li>
+          </ul>
           <div class="row"><a class="btn" href="https://programs.spargles.com/Programs/Eden/">Open EDEN</a><span>Version 0.4.4</span></div>
         </div>
-      </div></article>
-    </div>
-    <h2 class="next">In development</h2>
-    <div class="grid">
-      <article class="program soon"><div class="panel">
-        <div class="shot radar" aria-hidden="true"></div>
-        <div class="info"><h3>Coming soon</h3><p class="desc">Something new is in the works. Check back later!</p></div>
-      </div></article>
-      <article class="program soon alt"><div class="panel">
-        <div class="shot wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="info"><h3>Coming soon</h3><p class="desc">Something new is in the works. Check back later!</p></div>
-      </div></article>
-    </div>
-  </main>
+      </article>
+
+      <svg class="trace" viewBox="0 0 400 80" aria-hidden="true"><path d="M180 0V22L120 52V80"/><path class="pulse" pathLength="100" d="M180 0V22L120 52V80"/><path d="M200 0V80"/><path class="pulse" pathLength="100" d="M200 0V80"/><path d="M220 0V22L280 52V80"/><path class="pulse" pathLength="100" d="M220 0V22L280 52V80"/><circle cx="120" cy="76" r="4"/><circle cx="200" cy="76" r="4"/><circle cx="280" cy="76" r="4"/></svg>
+
+      <div class="sockets">
+        <div class="socket"><h2>Coming soon</h2><p>Something new is in the works.</p></div>
+        <div class="socket"><h2>Coming soon</h2><p>Check back later!</p></div>
+      </div>
+    </main>
+
     <footer class="foot">
-      <span>&copy; <span id="year">2026-2027</span> Spargles</span>
+      <span>&copy; 2026-2027 Spargles</span>
       <span>All rights reserved</span>
       <a href="https://spargles.com/terms/">Terms of Service</a>
-      <a href="https://spargles.com/privacy-policy/"> Privacy Policy</a>
+      <a href="https://spargles.com/privacy-policy/">Privacy Policy</a>
       <a href="mailto:contact@spargles.com">Contact</a>
     </footer>
   </div>
 
-  <dialog class="account" id="account" aria-labelledby="account-title">
-    <div class="account-body">
-      <div class="account-head">
-        <h2 id="account-title">Sign in</h2>
-        <button class="account-close" id="account-close" type="button" aria-label="Close account">Close</button>
+  <dialog class="updates" id="updates" aria-labelledby="updates-title">
+    <div class="updates-body">
+      <div class="updates-head">
+        <h2 id="updates-title">Updates</h2>
+        <button class="updates-close" id="updates-close" type="button" aria-label="Close updates">Close</button>
       </div>
-      <p class="account-msg" id="account-msg" role="status" aria-live="polite" hidden></p>
-
-      <form class="account-form" id="acc-signin">
-        <label class="account-field">Email
-          <input id="in-email" type="email" autocomplete="email" required>
-        </label>
-        <label class="account-field">Password
-          <input id="in-password" type="password" autocomplete="current-password" required>
-        </label>
-        <button class="account-primary" type="submit">Sign in</button>
-        <div class="account-links">
-          <button class="account-link" type="button" data-go="reset">Forgot password?</button>
-          <button class="account-link" type="button" data-go="signup">Create an account</button>
-        </div>
-        <p class="account-hint">Learn how we handle your information in our <a href="https://spargles.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-      </form>
-
-      <form class="account-form" id="acc-signup" hidden>
-        <label class="account-field">Username <span class="account-opt">(optional)</span>
-          <input id="up-name" type="text" autocomplete="nickname" maxlength="30">
-        </label>
-        <label class="account-field">Email
-          <input id="up-email" type="email" autocomplete="email" required>
-        </label>
-        <label class="account-field">Password
-          <input id="up-password" type="password" autocomplete="new-password" minlength="8" required>
-          <span class="account-hint">At least 8 characters.</span>
-        </label>
-        <button class="account-primary" type="submit">Create account</button>
-        <div class="account-links">
-          <button class="account-link" type="button" data-go="signin">I already have an account</button>
-        </div>
-        <p class="account-hint">Learn how we handle your information in our <a href="https://spargles.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-      </form>
-
-      <form class="account-form" id="acc-reset" hidden>
-        <p class="account-text">Enter your email and we'll send you a link to choose a new password.</p>
-        <label class="account-field">Email
-          <input id="rs-email" type="email" autocomplete="email" required>
-        </label>
-        <button class="account-primary" type="submit">Send reset link</button>
-        <div class="account-links">
-          <button class="account-link" type="button" data-go="signin">Back to sign in</button>
-        </div>
-      </form>
-
-      <form class="account-form" id="acc-password" hidden>
-        <label class="account-field">New password
-          <input id="pw-new" type="password" autocomplete="new-password" minlength="8" required>
-          <span class="account-hint">At least 8 characters.</span>
-        </label>
-        <button class="account-primary" type="submit">Update password</button>
-        <div class="account-links">
-          <button class="account-link" id="acc-password-cancel" type="button">Cancel</button>
-        </div>
-      </form>
-
-      <div class="account-form" id="acc-profile" hidden>
-        <div class="account-who">
-          <span class="account-avatar" id="acc-avatar" aria-hidden="true"></span>
-          <div>
-            <div class="account-name" id="acc-name"></div>
-            <div class="account-mail" id="acc-email"></div>
-          </div>
-        </div>
-        <a class="account-secondary" id="acc-profile-link" href="https://spargles.com/profile/">View profile</a>
-        <button class="account-secondary" id="acc-change" type="button">Change password</button>
-        <button class="account-primary" id="acc-signout" type="button">Sign out</button>
-      </div>
-
-      <div class="account-form" id="acc-setup" hidden>
-        <p class="account-text" id="acc-setup-text"></p>
-      </div>
+      <ol class="updates-list" id="updates-list"></ol>
     </div>
   </dialog>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-  <script src="https://spargles.com/Dependencies/js/avatars.js"></script>
+  <!-- update log is shared with the main site -->
+  <script src="https://spargles.com/Dependencies/js/updates.js"></script>
   <script>
-    (() => {
-      const draw = window.sparglesAvatar;
-      if (draw) window.sparglesAvatar = (el, user, name) => {
-        draw(el, user, name);
-        const img = el.querySelector("img");
-        if (img) { img.crossOrigin = "anonymous"; img.src = "https://spargles.com" + img.getAttribute("src"); }
-      };
-      document.addEventListener("spargles:auth", (e) => {
-        const u = e.detail.user;
-        if (u) document.getElementById("acc-profile-link").href = "https://spargles.com/profile/" + u.id;
+    const updates = Array.isArray(window.SPARGLES_UPDATES) ? window.SPARGLES_UPDATES : [];
+    const upBtn = document.getElementById("updates-btn"), upDot = document.getElementById("updates-dot");
+    const upDialog = document.getElementById("updates"), upList = document.getElementById("updates-list");
+    const upKey = "spargles-updates-seen";
+    const upId = (u) => u.date + "|" + u.title;
+    const upGet = () => { try { return localStorage.getItem(upKey); } catch (e) { return null; } };
+    const seenAt = updates.findIndex((u) => upId(u) === upGet());
+    const newCount = !updates.length ? 0 : seenAt === -1 ? 1 : seenAt;
+
+    /* turns {gold bold:some text} from updates.js into a styled span. Anything else stays plain text. */
+    const upStyles = ["gold", "red", "green", "blue", "cyan", "purple", "pink", "orange", "bold", "italic", "underline", "strike", "big", "mark", "glow", "rainbow", "pixel"];
+    const upText = (el, text) => {
+      const parts = String(text).split(/(\{[a-z ]+:[^{}]*\})/g);
+      parts.forEach((part) => {
+        const m = part.match(/^\{([a-z ]+):([^{}]*)\}$/);
+        const names = m ? m[1].trim().split(/ +/) : [];
+        if (!m || !names.every((n) => upStyles.includes(n))) { el.append(part); return; }
+        const span = document.createElement("span");
+        span.className = names.map((n) => "hl-" + n).join(" ");
+        span.textContent = m[2];
+        el.append(span);
       });
-    })();
-  </script>
-  <script src="https://spargles.com/Dependencies/js/account.js"></script>
-  <script>
-    (() => {
-      const shot = document.querySelector(".eden .shot img");
-      document.querySelectorAll(".views button").forEach((b, _, all) => b.addEventListener("click", () => {
-        shot.src = b.dataset.src;
-        all.forEach((o) => o.setAttribute("aria-pressed", o === b));
-      }));
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const c = document.getElementById("stars"), x = c.getContext("2d");
-      let w, h, stars, mx = -999, my = -999;
-      const size = () => {
-        w = c.width = innerWidth; h = c.height = innerHeight;
-        stars = Array.from({ length: Math.min(140, w * h / 9000) }, () => [Math.random() * w, Math.random() * h, Math.random() * .15 + .03]);
-      };
-      size();
-      addEventListener("resize", size);
-      addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; });
-      const draw = () => {
-        x.clearRect(0, 0, w, h);
-        for (const s of stars) {
-          s[1] = (s[1] + s[2]) % h;
-          x.fillStyle = "rgba(200,225,255,.6)";
-          x.fillRect(s[0], s[1], 1.6, 1.6);
-          const d = Math.hypot(s[0] - mx, s[1] - my);
-          if (d < 150) {
-            x.strokeStyle = `rgba(120,200,255,${(1 - d / 150) * .5})`;
-            x.beginPath(); x.moveTo(s[0], s[1]); x.lineTo(mx, my); x.stroke();
-          }
-        }
-        requestAnimationFrame(draw);
-      };
-      draw();
-    })();
+    };
+
+    updates.forEach((u, idx) => {
+      const li = document.createElement("li");
+      const meta = document.createElement("div");
+      meta.className = "updates-date";
+      meta.textContent = u.date;
+      if (idx < newCount) {
+        const tag = document.createElement("span");
+        tag.className = "updates-new";
+        tag.textContent = "New";
+        meta.append(tag);
+      }
+      const h3 = document.createElement("h3");
+      upText(h3, u.title);
+      const ul = document.createElement("ul");
+      (u.notes || []).forEach((n) => { const item = document.createElement("li"); upText(item, n); ul.append(item); });
+      li.append(meta, h3, ul);
+      upList.append(li);
+    });
+    if (!updates.length) {
+      const li = document.createElement("li");
+      li.textContent = "No updates to show right now.";
+      upList.append(li);
+    }
+
+    upDot.hidden = newCount === 0;
+    upBtn.addEventListener("click", () => {
+      upDialog.showModal();
+      upDot.hidden = true;
+      try { if (updates.length) localStorage.setItem(upKey, upId(updates[0])); } catch (e) {}
+    });
+    document.getElementById("updates-close").addEventListener("click", () => upDialog.close());
+    upDialog.addEventListener("click", (e) => { if (e.target === upDialog) upDialog.close(); });
+    /* each module powers on the first time it scrolls into view */
+    const modules = document.querySelectorAll(".module");
+    if ("IntersectionObserver" in window) {
+      const watch = new IntersectionObserver((list) => list.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("on");
+        watch.unobserve(e.target);
+      }), { threshold: .2 });
+      modules.forEach((m) => watch.observe(m));
+    } else modules.forEach((m) => m.classList.add("on"));
   </script>
 </body>
 </html>
