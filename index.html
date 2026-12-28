@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Orbitron:wght@400..900&family=Jersey+10&display=swap">
-  <link rel="stylesheet" href="/Dependencies/css/home.css?v=12">
+  <link rel="stylesheet" href="/Dependencies/css/home.css?v=13">
 </head>
 <body>
   <script src="https://app.embed.im/snow.js" defer></script>
@@ -29,15 +29,15 @@
       <a href="https://programs.spargles.com" aria-current="page">Programs</a>
       <a href="https://games.spargles.com">Games</a>
     </nav>
-    <button class="updates-btn" id="updates-btn" type="button" aria-haspopup="dialog" aria-label="Updates">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-      <span class="updates-label">Updates</span>
-      <span class="updates-dot" id="updates-dot" hidden></span>
-    </button>
   </header>
 
+  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="scroll" tabindex="-1" autofocus>
   <main>
+    <div class="hero">
+      <div class="orbit" aria-hidden="true"><i></i><i></i></div>
+      <img src="/Assets/images/Spargles.png" width="1000" height="300" alt="Spargles">
+    </div>
     <h1>Programs</h1>
     <p class="lede">Tools built by Spargles! Associated projects and affiliates will also be listed here!</p>
     <div class="grid">
@@ -46,6 +46,7 @@
         <div class="info">
           <h2>SPARGL <small>Tool Set</small></h2>
           <p class="desc">Tools created by Spargles that run 100% in the browser, and totally free! Try out SPARGL: Audio Lab!</p>
+          <ul><li>Frequently updated programs from Spargles</li><li>Many programs will be created for various creative purposes</li></ul>
           <div class="row"><a class="btn" href="https://programs.spargles.com/Programs/Spargl/">Open SPARGL</a></div>
         </div>
       </div></article>
@@ -54,11 +55,22 @@
         <div class="info">
           <h2>EDEN <small>Starmap Cartographer</small></h2>
           <p class="desc">Chart your own universe in 3D. Built for worldbuilders, sci-fi writers and astronomy fans.</p>
+          <ul><li>Map stars, routes and black holes</li><li>Build whole systems with planets and moons</li><li>Import real star data from SIMBAD</li></ul><div class="views" role="group" aria-label="EDEN screenshots"><button type="button" aria-pressed="true" data-src="/Assets/images/112.png">Overview</button><button type="button" aria-pressed="false" data-src="/Programs/Eden/assets/system.png">Star map</button><button type="button" aria-pressed="false" data-src="/Programs/Eden/assets/routes.png">Routes</button><button type="button" aria-pressed="false" data-src="/Programs/Eden/assets/editor.png">Systems</button></div>
           <div class="row"><a class="btn" href="https://programs.spargles.com/Programs/Eden/">Open EDEN</a><span>Version 0.4.4</span></div>
         </div>
       </div></article>
     </div>
-    <p class="soon">Something new is in the works. Check back later!</p>
+    <h2 class="next">In development</h2>
+    <div class="grid">
+      <article class="program soon"><div class="panel">
+        <div class="shot radar" aria-hidden="true"></div>
+        <div class="info"><h3>Coming soon</h3><p class="desc">Something new is in the works. Check back later!</p></div>
+      </div></article>
+      <article class="program soon alt"><div class="panel">
+        <div class="shot wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="info"><h3>Coming soon</h3><p class="desc">Something new is in the works. Check back later!</p></div>
+      </div></article>
+    </div>
   </main>
     <footer class="foot">
       <span>&copy; <span id="year">2026-2027</span> Spargles</span>
@@ -151,15 +163,6 @@
     </div>
   </dialog>
 
-  <dialog class="updates" id="updates" aria-labelledby="updates-title">
-    <div class="updates-body">
-      <div class="updates-head">
-        <h2 id="updates-title">Updates</h2>
-        <button class="updates-close" id="updates-close" type="button" aria-label="Close updates">Close</button>
-      </div>
-      <ol class="updates-list" id="updates-list"></ol>
-    </div>
-  </dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
   <script src="https://spargles.com/Dependencies/js/avatars.js"></script>
   <script>
@@ -177,63 +180,39 @@
     })();
   </script>
   <script src="https://spargles.com/Dependencies/js/account.js"></script>
-  <script src="https://spargles.com/Dependencies/js/updates.js"></script>
   <script>
-    const updates = Array.isArray(window.SPARGLES_UPDATES) ? window.SPARGLES_UPDATES : [];
-    const upBtn = document.getElementById("updates-btn"), upDot = document.getElementById("updates-dot");
-    const upDialog = document.getElementById("updates"), upList = document.getElementById("updates-list");
-    const upKey = "spargles-updates-seen";
-    const upId = (u) => u.date + "|" + u.title;
-    const upGet = () => { try { return localStorage.getItem(upKey); } catch (e) { return null; } };
-    const seenAt = updates.findIndex((u) => upId(u) === upGet());
-    const newCount = !updates.length ? 0 : seenAt === -1 ? 1 : seenAt;
-
-    const upStyles = ["gold", "red", "green", "blue", "cyan", "purple", "pink", "orange", "bold", "italic", "underline", "strike", "big", "mark", "glow", "rainbow", "pixel"];
-    const upText = (el, text) => {
-      const parts = String(text).split(/(\{[a-z ]+:[^{}]*\})/g);
-      parts.forEach((part) => {
-        const m = part.match(/^\{([a-z ]+):([^{}]*)\}$/);
-        const names = m ? m[1].trim().split(/ +/) : [];
-        if (!m || !names.every((n) => upStyles.includes(n))) { el.append(part); return; }
-        const span = document.createElement("span");
-        span.className = names.map((n) => "hl-" + n).join(" ");
-        span.textContent = m[2];
-        el.append(span);
-      });
-    };
-
-    updates.forEach((u, idx) => {
-      const li = document.createElement("li");
-      const meta = document.createElement("div");
-      meta.className = "updates-date";
-      meta.textContent = u.date;
-      if (idx < newCount) {
-        const tag = document.createElement("span");
-        tag.className = "updates-new";
-        tag.textContent = "New";
-        meta.append(tag);
-      }
-      const h3 = document.createElement("h3");
-      upText(h3, u.title);
-      const ul = document.createElement("ul");
-      (u.notes || []).forEach((n) => { const item = document.createElement("li"); upText(item, n); ul.append(item); });
-      li.append(meta, h3, ul);
-      upList.append(li);
-    });
-    if (!updates.length) {
-      const li = document.createElement("li");
-      li.textContent = "No updates to show right now.";
-      upList.append(li);
-    }
-
-    upDot.hidden = newCount === 0;
-    upBtn.addEventListener("click", () => {
-      upDialog.showModal();
-      upDot.hidden = true;
-      try { if (updates.length) localStorage.setItem(upKey, upId(updates[0])); } catch (e) {}
-    });
-    document.getElementById("updates-close").addEventListener("click", () => upDialog.close());
-    upDialog.addEventListener("click", (e) => { if (e.target === upDialog) upDialog.close(); });
+    (() => {
+      const shot = document.querySelector(".eden .shot img");
+      document.querySelectorAll(".views button").forEach((b, _, all) => b.addEventListener("click", () => {
+        shot.src = b.dataset.src;
+        all.forEach((o) => o.setAttribute("aria-pressed", o === b));
+      }));
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const c = document.getElementById("stars"), x = c.getContext("2d");
+      let w, h, stars, mx = -999, my = -999;
+      const size = () => {
+        w = c.width = innerWidth; h = c.height = innerHeight;
+        stars = Array.from({ length: Math.min(140, w * h / 9000) }, () => [Math.random() * w, Math.random() * h, Math.random() * .15 + .03]);
+      };
+      size();
+      addEventListener("resize", size);
+      addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; });
+      const draw = () => {
+        x.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s[1] = (s[1] + s[2]) % h;
+          x.fillStyle = "rgba(200,225,255,.6)";
+          x.fillRect(s[0], s[1], 1.6, 1.6);
+          const d = Math.hypot(s[0] - mx, s[1] - my);
+          if (d < 150) {
+            x.strokeStyle = `rgba(120,200,255,${(1 - d / 150) * .5})`;
+            x.beginPath(); x.moveTo(s[0], s[1]); x.lineTo(mx, my); x.stroke();
+          }
+        }
+        requestAnimationFrame(draw);
+      };
+      draw();
+    })();
   </script>
 </body>
 </html>
