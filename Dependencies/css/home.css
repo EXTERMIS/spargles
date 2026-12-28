@@ -272,7 +272,6 @@ img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .hl-mark { padding: 0 4px; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); }
 .hl-glow { text-shadow: 0 0 8px currentColor; }
 .hl-rainbow {
-.hl-rainbow {
   background: linear-gradient(90deg, #ff4d4d, #ff9f43, #ffd400, #3ddc84, #5aa9ff, #b98cff);
   -webkit-background-clip: text;
   background-clip: text;
