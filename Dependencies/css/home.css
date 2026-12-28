@@ -1,47 +1,630 @@
-:root{--night:#07090d;--moon:#eef1ea;--mute:#9aa5b1}
-*{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100svh;display:flex;flex-direction:column;font:1rem/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--moon);background:var(--night)}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
-/* navbar, same as main page */
-.top{display:flex;justify-content:center;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}
-.top nav{display:flex;gap:clamp(4px,1.5vw,20px)}
-.top nav a{padding:8px 14px;border-radius:6px;color:var(--mute);transition:color .2s,background .2s}
-.top nav a:hover{color:var(--moon);background:rgba(255,255,255,.08)}
-.top nav a[aria-current]{color:var(--moon);box-shadow:inset 0 -2px 0 var(--moon);border-radius:6px 6px 0 0}
+:root {
+  --night: #07090d;
+  --moon: #eef1ea;
+  --mute: #9aa5b1;
+  --eden: #2ee5b1;
+  --spargl: #ff3d4f;
+  --nav-h: 4rem;
+}
 
-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-main{flex:1;display:flex;gap:10px;padding:0 10px}
-.world{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(16px,3vh,32px);padding:clamp(20px,3vw,44px);border-radius:22px;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1)}
-.spargl{--c:#ff3d4f;background:radial-gradient(120% 80% at 20% 0,#5a0d1c,#16060a 70%)}
-.eden{--c:#2ee5b1;background:radial-gradient(120% 80% at 80% 0,#06423a,#04100f 70%)}
-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.shot{flex:1 1 0;min-height:150px;position:relative}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 30px #000a);transition:transform .6s}
-.world:hover .shot img,.world:focus-within .shot img{transform:scale(1.04) translateY(-6px)}
-h2{font:400 clamp(4.5rem,9vw,9rem)/.8 "Jersey 10",sans-serif;color:var(--c);text-shadow:0 0 30px color-mix(in srgb,var(--c) 45%,transparent)}
-h3{font-size:1.25rem;margin-top:12px}
-p{max-width:44ch;color:#c9d1d8;margin-top:6px}
-.go{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px;color:var(--mute);font-size:.9rem}
-.go a{padding:12px 26px;border-radius:99px;background:var(--c);color:var(--night);font-weight:700;font-size:1rem}
-.go a::after{content:"";position:absolute;inset:0} /* whole panel clickable */
-.world:has(a:focus-visible){outline:3px solid var(--moon);outline-offset:-3px}
-.soon{flex:0 0 clamp(70px,7vw,110px);display:grid;place-items:center;border-radius:22px;font:400 2.4rem "Jersey 10",sans-serif;color:var(--c)}
-.violet{--c:#b48cff;background:radial-gradient(120% 80% at 50% 0,#2e1760,#0e0918 70%)}
-.amber{--c:#ffb84d;background:radial-gradient(120% 80% at 50% 0,#5a3608,#171005 70%)}
-.soon span{writing-mode:vertical-rl;transform:rotate(180deg)}
-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;padding:12px 16px max(12px,env(safe-area-inset-bottom));font-size:.82rem;color:var(--mute)}
-footer a:hover{color:var(--moon)}
-@media(min-width:861px){
-  body{height:100svh;min-height:620px}
-  main{min-height:0}
-  .world:hover,.world:focus-within{flex-grow:1.7}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-@media(max-width:860px){
-  main{flex-direction:column}
-  .world{flex:none}
-  .shot{flex:none;height:56vw;max-height:380px}
-  .soon{flex:none;padding:40px}
-  .soon span{writing-mode:horizontal-tb;transform:none}
+
+body {
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--moon);
+  background: var(--night);
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(7, 9, 13, .55), rgba(7, 9, 13, .92) 70%),
+    url("/Assets/images/BG.jpg") center top / cover no-repeat;
+}
+
+a {
+  color: #d31616;
+  text-decoration: none;
+  transition: 0.5s;
+}
+
+a:hover {
+  color: #ff2b2b;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--moon);
+  outline-offset: 0.1875rem;
+}
+
+/* ---- top bar ---- */
+.top {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  padding-top: max(0.875rem, env(safe-area-inset-top));
+}
+
+/* title on the left and logo on the right, so the links stay centered */
+.top h1,
+.brand {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.top h1 {
+  left: clamp(1rem, 4vw, 3.5rem);
+  font-size: 1.6rem;
+}
+
+.brand {
+  right: clamp(1rem, 4vw, 3.5rem);
+}
+
+.brand img {
+  display: block;
+  height: clamp(2.5rem, 4vw, 3.25rem);
+  width: auto;
+}
+
+.top nav {
+  display: flex;
+  gap: clamp(0.25rem, 1.5vw, 1.25rem);
+}
+
+.top nav a {
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.375rem;
+  color: var(--mute);
+  transition: color .2s, background .2s;
+}
+
+.top nav a:hover {
+  color: var(--moon);
+  background: rgba(255, 255, 255, .08);
+}
+
+.top nav a[aria-current] {
+  color: var(--moon);
+  box-shadow: inset 0 -2px 0 var(--moon);
+  border-radius: 0.375rem 0.375rem 0 0;
+}
+
+/* ---- intro ---- */
+/* only this area scrolls, so the scrollbar starts below the header */
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll:focus {
+  outline: none;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 0.75rem;
+}
+
+.scroll::-webkit-scrollbar-track {
+  background: rgba(7, 9, 13, .7);
+  border-left: 1px solid rgba(255, 255, 255, .12);
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background: rgba(238, 241, 234, .28);
+  border: 0.1875rem solid rgba(7, 9, 13, .7);
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 241, 234, .55);
+}
+
+.scroll::-webkit-scrollbar-thumb:active {
+  background: var(--eden);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(238, 241, 234, .4) rgba(7, 9, 13, .7);
+  }
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vh, 3rem) clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.intro {
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+h1 {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.lede {
+  max-width: 60ch;
+  margin-top: 0.625rem;
+  color: var(--mute);
+  font-size: 1.05rem;
+}
+
+/* ---- program grid: up to 4 per row, then wraps ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15.625rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.program {
+  --c: var(--eden);
+  display: flex;
+  flex-direction: column;
+  padding: 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-radius: 0.875rem;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 11%, #0b0e14), #0b0e14 60%);
+}
+
+.spargl {
+  --c: var(--spargl);
+}
+
+.shot {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, .14);
+  aspect-ratio: 16 / 10;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transition: transform .5s;
+}
+
+.shot:hover img {
+  transform: scale(1.03);
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0.25rem 0.25rem;
+}
+
+h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--c);
+}
+
+.sub {
+  margin-top: 0.375rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.desc {
+  margin-top: 0.875rem;
+  color: #d4dae0;
+}
+
+.info ul {
+  list-style: none;
+  margin-top: 0.875rem;
+  color: var(--mute);
+  font-size: .95rem;
+}
+
+.info li {
+  position: relative;
+  padding-left: 1.125rem;
+  margin-top: 0.375rem;
+}
+
+.info li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.row {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+a.btn,
+a.btn:hover {
+  padding: 0.6875rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  color: #04120d;
+  background: var(--c);
+  transition: filter .2s;
+}
+
+a.btn:hover {
+  filter: brightness(1.15);
+}
+
+.meta {
+  color: var(--mute);
+  font-size: .92rem;
+}
+
+/* ---- coming soon cards ---- */
+.soon {
+  --c: var(--mute);
+  border-style: dashed;
+}
+
+.soon .shot {
+  display: grid;
+  place-items: center;
+  font: 700 3rem "Orbitron", sans-serif;
+  color: var(--mute);
+  border-style: dashed;
+}
+
+/* ---- navbar on small screens ---- */
+@media (max-width: 520px) {
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 0.375rem;
+  }
+
+  .top nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .top nav a {
+    padding: 0.5rem 0.375rem;
+    font-size: .95rem;
+  }
+}
+
+@media (max-height: 680px) {
+  .brand img {
+    height: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot img {
+    transition: none;
+  }
+
+  .shot:hover img {
+    transform: none;
+  }
+}
+
+/* footer: sits at the very end of the scrolling home screen, not pinned to the screen */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.125rem;
+  flex-wrap: wrap;
+  text-align: center;
+  padding: 0.875rem 1rem max(0.875rem, env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, .55);
+  color: var(--mute);
+  font-size: .88rem;
+}
+
+.foot a:hover {
+  color: var(--moon);
+}
+
+@media (max-width: 520px) {
+  .top nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .top nav a {
+    padding: 0.5rem 0.5rem;
+    font-size: .95rem;
+  }
+}
+
+/* tiny phones: squeeze the nav so it fits beside the updates bell (these come after the 32.5rem rules on purpose) */
+@media (max-width: 380px) {
+  .top nav {
+    gap: 0;
+  }
+
+  .top nav a {
+    padding: 0.5rem 0.3125rem;
+    font-size: .85rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .top {
+    padding-right: 3.25rem;
+  }
+
+  .top nav a {
+    font-size: .8rem;
+  }
+
+  .updates-btn {
+    right: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .logo,
+  .logo-hint,
+  .logo-hint::before,
+  .scroll-cue,
+  .scroll-cue::after {
+    animation: none;
+  }
+
+  .home {
+    scroll-behavior: auto;
+  }
+
+}
+
+/* ---- wide screens: the first row always fits the window ---- */
+@media (min-width: 900px) and (orientation: landscape) {
+  .scroll {
+    container-type: size;
+  }
+
+  main {
+    max-width: 87.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .intro {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .lede {
+    margin-top: 0;
+    max-width: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* 9.375rem = intro + spacing + footer. A row grows if its text needs more room. */
+    grid-auto-rows: minmax(min(100cqh - 9.375rem, 35rem), auto);
+  }
+
+  /* the screenshot takes whatever height is left over */
+  .shot {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 5.625rem;
+    aspect-ratio: auto;
+  }
+
+  .shot img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .info {
+    flex: none;
+    padding-top: 0.625rem;
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .sub {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+  }
+
+  .desc {
+    margin-top: 0.5rem;
+    font-size: .9rem;
+  }
+
+  .info ul {
+    margin-top: 0.375rem;
+    font-size: .84rem;
+  }
+
+  .info li {
+    margin-top: 0.1875rem;
+  }
+
+  .row {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  a.btn,
+  a.btn:hover {
+    padding: 0.5rem 1.125rem;
+  }
+
+  /* short windows: drop the bullet points so the cards still fit */
+  @container (max-height: 35.625rem) {
+    .info ul {
+      display: none;
+    }
+  }
+}
+
+/* navbar on narrower screens: title and logo share the top line, links go underneath */
+@media (max-width: 880px) {
+  .top {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 0.375rem;
+  }
+
+  .top h1,
+  .brand {
+    position: static;
+    transform: none;
+  }
+
+  .brand {
+    order: 1;
+  }
+
+  .top nav {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .top nav {
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 521px) and (max-width: 700px) {
+  .top nav a {
+    padding: 0.5rem 0.5625rem;
+  }
+}
+
+/* ---- hover a program: an enlarged copy fills the row (script in index.html) ---- */
+.grid {
+  position: relative;
+}
+
+.program.zoom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  flex-direction: row;
+  gap: 1.5rem;
+}
+
+.program.zoom .shot {
+  flex: 2 1 0;
+  background: #000;
+}
+
+.program.zoom .shot img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+.program.zoom .info {
+  flex: 1 1 0;
+  justify-content: center;
+}
+
+.program.zoom .info ul {
+  display: block;
+}
+
+.program.zoom .row {
+  margin-top: 0;
+}
+
+/* ---- scaling: wide screens look like a 1536 x 746 window, scaled up or down ---- */
+@media (min-width: 900px) and (orientation: landscape) {
+  html {
+    font-size: max(11px, min(1.0417vw, 2.1448vh));
+  }
+
+  main {
+    max-width: 87.5rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  /* keep the title and logo lined up with the cards on very wide screens */
+  .top h1 {
+    left: max(3.5rem, calc(50% - 40.75rem));
+  }
+
+  .brand {
+    right: max(3.5rem, calc(50% - 40.75rem));
+  }
+
+  .brand img {
+    height: 3.25rem;
+  }
+
+  .foot {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* phones: scale with the screen width */
+@media (max-width: 520px) {
+  html {
+    font-size: clamp(14px, 4.27vw, 18px);
+  }
+}
