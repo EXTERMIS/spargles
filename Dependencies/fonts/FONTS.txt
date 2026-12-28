@@ -1,0 +1,2 @@
+TeX Gyre fonts (Heros, Heros Condensed, Adventor, Chorus, Bonum) by the GUST e-foundry.
+Free to use and share under the GUST Font License: https://www.gust.org.pl/projects/e-foundry/licenses
