@@ -19,10 +19,12 @@
   /* ===== DEFAULT SETTINGS: change these ===== */
   .firework {
     --size: 360px;          /* burst width */
-    --color: #ffb000;       /* streak color */
-    --color2: #ff3d6e;      /* ember color */
-    --thickness: 1.8px;     /* streak thickness */
-    --trail: 45;            /* streak length, 10 to 80 */
+    --color: #ffb000;       /* main streak color */
+    --color2: #ff3d6e;      /* ember and late line color */
+    --thickness: 1.8px;     /* main streak thickness */
+    --trail: 45;            /* main streak length, 10 to 80 */
+    --long: 28;             /* late long line length */
+    --short: 7;             /* late short line length */
     --fall: 14%;            /* how far it droops */
     --time: 3.4s;           /* length of one burst */
     --delay: 0s;
@@ -72,13 +74,43 @@
     animation-name: grow, sag-more, twinkle;
   }
 
+  .firework .late-long {
+    stroke: var(--color2);
+    stroke-width: calc(var(--thickness) * 0.7);
+    stroke-dasharray: var(--long) 200;
+    rotate: 10deg;          /* sits between the main streaks */
+    filter: drop-shadow(0 0 3px var(--color2));
+    animation-name: shoot-long, grow-late, sag, fade-long;
+  }
+
+  .firework .late-short {
+    stroke: var(--color);
+    stroke-width: calc(var(--thickness) * 1.5);
+    stroke-dasharray: var(--short) 200;
+    rotate: -9deg;
+    filter: drop-shadow(0 0 3px var(--color));
+    animation-name: shoot-short, grow-late, sag-more, fade-short;
+  }
+
   @keyframes shoot {
     0%        { stroke-dashoffset: var(--trail); }
     75%, 100% { stroke-dashoffset: -100; }
   }
+  @keyframes shoot-long {
+    0%, 22%   { stroke-dashoffset: var(--long); }
+    85%, 100% { stroke-dashoffset: -100; }
+  }
+  @keyframes shoot-short {
+    0%, 38%   { stroke-dashoffset: var(--short); }
+    96%, 100% { stroke-dashoffset: -100; }
+  }
   @keyframes grow {
     0%        { scale: 0.15; }
     55%, 100% { scale: 1; }
+  }
+  @keyframes grow-late {
+    0%, 22%   { scale: 0.5; }
+    90%, 100% { scale: 1.12; }
   }
   @keyframes sag {
     0%, 25% { translate: 0 0; }
@@ -92,6 +124,18 @@
     0%        { opacity: 0; }
     8%, 45%   { opacity: 1; }
     80%, 100% { opacity: 0; }
+  }
+  @keyframes fade-long {
+    0%, 22%   { opacity: 0; }
+    36%, 62%  { opacity: 1; }
+    90%, 100% { opacity: 0; }
+  }
+  @keyframes fade-short {
+    0%, 38%   { opacity: 0; }
+    50%       { opacity: 1; }
+    62%       { opacity: .4; }
+    72%       { opacity: 1; }
+    98%, 100% { opacity: 0; }
   }
   @keyframes twinkle {
     0%, 22%   { opacity: 0; }
@@ -135,6 +179,7 @@
   @media (prefers-reduced-motion: reduce) {
     .firework .streaks, .firework .embers { animation: none; opacity: 1; }
     .firework .streaks { stroke-dasharray: none; }
+    .firework .late-long, .firework .late-short { display: none; }
   }
 </style>
 </head>
@@ -169,12 +214,15 @@
 
   <svg class="firework one" viewBox="-100 -100 200 200" aria-hidden="true">
     <use class="streaks" href="#burst"/><use class="embers" href="#burst"/>
+    <use class="late-long" href="#burst"/><use class="late-short" href="#burst"/>
   </svg>
   <svg class="firework two" viewBox="-100 -100 200 200" aria-hidden="true">
     <use class="streaks" href="#burst"/><use class="embers" href="#burst"/>
+    <use class="late-long" href="#burst"/><use class="late-short" href="#burst"/>
   </svg>
   <svg class="firework three" viewBox="-100 -100 200 200" aria-hidden="true">
     <use class="streaks" href="#burst"/><use class="embers" href="#burst"/>
+    <use class="late-long" href="#burst"/><use class="late-short" href="#burst"/>
   </svg>
 </div>
 
