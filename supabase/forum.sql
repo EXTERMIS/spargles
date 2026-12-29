@@ -48,9 +48,9 @@ create index if not exists forum_replies_thread_idx
 
 
 -- 2. How a member's name on the forum is worked out ---------------------
--- It comes from their account: the first of username / user_name /
--- display_name / full_name / name in the account's metadata, otherwise
--- the part of their email before the "@". If your usernames are stored
+-- It comes from their account: the first of display_name / username /
+-- user_name / full_name / name in the account's metadata. Members with
+-- none of these can't post until they set a username. Emails are never shown. If your usernames are stored
 -- somewhere else (for example a "profiles" table), this is the ONE place
 -- to change.
 create or replace function public.forum_display_name(uid uuid)
@@ -60,16 +60,15 @@ stable
 security definer
 set search_path = ''
 as $$
-  select coalesce(nullif(left(btrim(coalesce(
+  select case when n.name ~ '^[A-Za-z0-9_. -]{3,15}$' then n.name end   -- same rule as the website
+  from (select btrim(coalesce(
+           nullif(btrim(u.raw_user_meta_data ->> 'display_name'), ''),
            nullif(btrim(u.raw_user_meta_data ->> 'username'), ''),
            nullif(btrim(u.raw_user_meta_data ->> 'user_name'), ''),
-           nullif(btrim(u.raw_user_meta_data ->> 'display_name'), ''),
            nullif(btrim(u.raw_user_meta_data ->> 'full_name'), ''),
-           nullif(btrim(u.raw_user_meta_data ->> 'name'), ''),
-           nullif(split_part(coalesce(u.email, ''), '@', 1), ''),
-           'Member')), 24), ''), 'Member')
-  from auth.users u
-  where u.id = uid;
+           nullif(btrim(u.raw_user_meta_data ->> 'name'), ''))) as name
+        from auth.users u
+        where u.id = uid) n;
 $$;
 
 -- The website asks for the signed-in member's own name with this.
@@ -102,6 +101,14 @@ create table if not exists public.admins (
 );
 alter table public.admins enable row level security;   -- already on if you made it earlier; no effect then
 
+-- The profile page asks "am I an admin?": members may read their own row only.
+grant select on public.admins to authenticated;
+drop policy if exists "Read own admin row" on public.admins;
+create policy "Read own admin row"
+  on public.admins for select
+  to authenticated
+  using (user_id = (select auth.uid()));
+
 create or replace function public.forum_display_avatar(uid uuid)
 returns text
 language sql
@@ -112,7 +119,7 @@ as $$
   select case
            when a.file is null then null
            when a.file !~ '^[A-Za-z0-9_-]{1,40}\.(svg|png|jpg|jpeg|webp|gif)$' then null
-           when a.file = any (array['MrMb.png', 'BOB.jpg', 'BEAT.jpg', 'murphy.png'])
+           when a.file = any (array['MrMb.png', 'BOB.jpg', 'BEAT.jpg', 'violager.png', 'murphy.png'])
                 and not exists (select 1 from public.admins ad where ad.user_id = uid) then null
            else a.file
          end
@@ -159,7 +166,10 @@ begin
 
   new.id          := gen_random_uuid();
   new.author_id   := uid;
-  new.author_name := coalesce(public.forum_display_name(uid), 'Member');
+  new.author_name := public.forum_display_name(uid);
+  if new.author_name is null then
+    raise exception 'You need a username of 3 to 15 plain characters. Set one from View profile on spargles.com.';
+  end if;
   new.author_avatar := public.forum_display_avatar(uid);
   new.created_at  := now();
   new.title       := btrim(new.title);
@@ -200,7 +210,10 @@ begin
 
   new.id            := gen_random_uuid();
   new.author_id     := uid;
-  new.author_name   := coalesce(public.forum_display_name(uid), 'Member');
+  new.author_name   := public.forum_display_name(uid);
+  if new.author_name is null then
+    raise exception 'You need a username of 3 to 15 plain characters. Set one from View profile on spargles.com.';
+  end if;
   new.author_avatar := public.forum_display_avatar(uid);
   new.created_at    := now();
   new.body          := btrim(new.body);
@@ -242,7 +255,10 @@ drop policy if exists "Signed-in members can post" on public.forum_threads;
 create policy "Signed-in members can post"
   on public.forum_threads for insert
   to authenticated
-  with check (author_id = (select auth.uid()));
+  with check (
+    author_id = (select auth.uid())
+    and coalesce((select auth.jwt() ->> 'is_anonymous')::boolean, false) = false   -- no anonymous (guest) users
+  );
 
 
 -- Replies follow the same rules: anyone can read the replies of a thread they
@@ -267,6 +283,7 @@ create policy "Signed-in members can reply"
   to authenticated
   with check (
     author_id = (select auth.uid())
+    and coalesce((select auth.jwt() ->> 'is_anonymous')::boolean, false) = false
     and exists (select 1 from public.forum_threads t where t.id = thread_id)
   );
 

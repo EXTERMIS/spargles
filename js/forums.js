@@ -359,13 +359,15 @@
     authError.hidden = true; authSubmit.disabled = true;
     var res;
     try {
-      res = await sb.auth.signInWithPassword({ email: authEmail.value.trim(), password: authPassword.value });
+      res = await sb.auth.signInWithPassword({ email: authEmail.value.trim(), password: authPassword.value, options: { captchaToken: window.sparglesCaptcha.token(authForm) } });
     } catch (err) { res = { error: err }; }
     authSubmit.disabled = false;
+    window.sparglesCaptcha.reset(authForm);
     if (res.error) {
       var m = res.error.message || "", st = res.error.status;
       authError.textContent = /not confirmed/i.test(m) ? "Please confirm your email address first (check your inbox)."
         : (st === 429 || /rate limit|too many/i.test(m)) ? "Too many attempts. Please wait a minute and try again."
+        : /captcha/i.test(m) ? "Please complete the CAPTCHA check, then try again."
         : /invalid/i.test(m) ? "That email or password isn't right."
         : "Couldn't sign in right now. Please try again.";
       authError.hidden = false;
@@ -385,7 +387,7 @@
     try { r = await sb.rpc("forum_my_name"); } catch (err) { r = { error: err }; }
     try { a = await sb.rpc("forum_my_avatar"); } catch (err2) { a = { error: err2 }; }   /* fails harmlessly until forum.sql has been updated */
     if (!me || me.id !== who) return;
-    myName = (!r.error && r.data) ? String(r.data) : String((me.email || "Member").split("@")[0]).slice(0, 24);
+    myName = (!r.error && r.data) ? String(r.data) : "Member";
     myAvatar = (!a.error && a.data) ? String(a.data) : "";
     updateAccount();
   }
@@ -393,7 +395,7 @@
   if (ready) {
     /* also fires once at page load with the saved session, if there is one */
     sb.auth.onAuthStateChange(function (event, session) {
-      var u = session ? session.user : null;
+      var u = session && !session.user.is_anonymous ? session.user : null;   /* guests count as signed out */
       var changed = (u && u.id) !== (me && me.id);
       me = u;
       if (changed) setTimeout(fetchName, 0);   /* not called directly: supabase advises against calling it inside this callback */
