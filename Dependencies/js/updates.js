@@ -6,6 +6,7 @@
      "{green mark:Fixed} the {red strike:old} navbar"
    Don't put { } inside the highlighted text. */
 window.SPARGLES_UPDATES = [
+  { date: "Dec 28, 2026", title: "Sign-Ups are back", notes: ["Sign-Ups are back, we migrated servers and accounts need to be re-created (we weren't going through the trouble of moving 5 accounts)."] },
   { date: "Dec 28, 2026", title: "Disabled Sign-Ups", notes: ["Disabled sign ups for the time being, we're moving towards a better solution and we need them disabled for the moment."] },
   { date: "Dec 25, 2026", title: "General Update", notes: ["Created a {green:Credits} page to display lingering media credits I wanted to display!", "Added credits section to the main page."] },
   { date: "Dec 25, 2026", title: "{red:Merry Christmas!}"},
