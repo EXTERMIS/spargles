@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Fireworks</title>
+<style>
+  body { margin: 0; }
+
+  .sky {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    container-type: size;
+    background: linear-gradient(#050a1f, #1b1f4a);
+  }
+
+  /* ===== DEFAULT SETTINGS: change these ===== */
+  .firework {
+    --x: 50%;              /* horizontal position */
+    --y: 35cqh;            /* burst height (smaller = higher) */
+    --size: 320px;         /* burst width */
+    --color: #ffd166;      /* spark tips */
+    --color2: #ef476f;     /* spark tails */
+    --sparks: 24;          /* number of sparks */
+    --thickness: 3deg;     /* spark thickness */
+    --time: 2.8s;          /* length of one launch */
+    --delay: 0s;           /* wait before first launch */
+
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+
+  /* ===== INDIVIDUAL FIREWORKS ===== */
+  .firework:nth-child(1) { --x: 25%; }
+  .firework:nth-child(2) {
+    --x: 70%; --y: 28cqh; --size: 420px;
+    --color: #8ef6ff; --color2: #4361ee;
+    --sparks: 32; --thickness: 2deg; --delay: 0.9s;
+  }
+  .firework:nth-child(3) {
+    --x: 50%; --y: 55cqh; --size: 240px;
+    --color: #caff8a; --color2: #06d6a0;
+    --sparks: 18; --delay: 1.7s;
+  }
+
+  /* ===== ANIMATION ===== */
+  .firework::before,
+  .firework::after {
+    content: "";
+    position: absolute;
+    opacity: 0;
+    animation: var(--time) var(--delay) infinite both;
+  }
+
+  /* The burst */
+  .firework::before {
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side,
+      transparent 35%, var(--color2) 60%,
+      var(--color) 88%, white 94%, transparent 100%);
+    -webkit-mask: repeating-conic-gradient(
+      #000 0 var(--thickness), transparent 0 calc(360deg / var(--sparks)));
+    mask: repeating-conic-gradient(
+      #000 0 var(--thickness), transparent 0 calc(360deg / var(--sparks)));
+    animation-name: burst;
+  }
+
+  /* The rising rocket */
+  .firework::after {
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 24px;
+    border-radius: 4px;
+    background: linear-gradient(white, var(--color), transparent);
+    animation-name: launch;
+    animation-timing-function: ease-out;
+  }
+
+  @keyframes launch {
+    0%        { opacity: 0; translate: -50% calc(100cqh - var(--y)); }
+    5%, 30%   { opacity: 1; }
+    35%, 100% { opacity: 0; translate: -50% 0; }
+  }
+
+  @keyframes burst {
+    0%, 34% { opacity: 0; scale: 0.05; translate: 0 0; }
+    35%     { opacity: 1; scale: 0.05; animation-timing-function: cubic-bezier(.1,.7,.3,1); }
+    70%     { opacity: 1; scale: 0.9; translate: 0 2%; }
+    100%    { opacity: 0; scale: 1;   translate: 0 12%; }
+  }
+
+  /* Still image for people who turn off motion */
+  @media (prefers-reduced-motion: reduce) {
+    .firework::before { animation: none; opacity: 1; }
+    .firework::after  { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky">
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+  </div>
+
+</body>
+</html>
