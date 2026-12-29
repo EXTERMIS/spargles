@@ -21,7 +21,7 @@
     --size: 360px;          /* burst width */
     --color: #ffb000;       /* streak color */
     --color2: #ff3d6e;      /* ember color */
-    --thickness: 1.8;       /* streak thickness */
+    --thickness: 1.8px;     /* streak thickness */
     --trail: 45;            /* streak length, 10 to 80 */
     --fall: 14%;            /* how far it droops */
     --time: 3.4s;           /* length of one burst */
@@ -56,7 +56,7 @@
     animation-timing-function: cubic-bezier(.3, 0, .2, 1);
   }
 
-  .streaks {
+  .firework .streaks {
     stroke: var(--color);
     stroke-width: var(--thickness);
     stroke-dasharray: var(--trail) 200;
@@ -64,7 +64,7 @@
     animation-name: shoot, grow, sag, fade;
   }
 
-  .embers {
+  .firework .embers {
     stroke: var(--color2);
     stroke-width: calc(var(--thickness) * 1.6);
     stroke-dasharray: 0.1 17;
@@ -133,8 +133,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .firework use { animation: none; opacity: 1; }
-    .streaks { stroke-dasharray: none; }
+    .firework .streaks, .firework .embers { animation: none; opacity: 1; }
+    .firework .streaks { stroke-dasharray: none; }
   }
 </style>
 </head>
