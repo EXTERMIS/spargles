@@ -112,18 +112,26 @@ img::selection {
   height: 43px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line);
+  border: 2px solid rgba(238, 241, 234, .55);
   border-radius: 50%;
-  background: rgba(7, 9, 13, .55);
-  color: var(--mute);
+  background: rgba(238, 241, 234, .12);
+  box-shadow: 0 0 0 3px rgba(7, 9, 13, .45), 0 0 16px rgba(238, 241, 234, .14);
+  color: var(--moon);
   cursor: pointer;
-  transition: color .2s, background .2s, border-color .2s;
+  transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
 }
 
 .account-btn:hover {
-  color: var(--moon);
-  background: rgba(255, 255, 255, .08);
-  border-color: rgba(238, 241, 234, .3);
+  color: #fff;
+  background: rgba(238, 241, 234, .24);
+  border-color: rgba(238, 241, 234, .9);
+  box-shadow: 0 0 0 3px rgba(7, 9, 13, .45), 0 0 20px rgba(238, 241, 234, .26);
+}
+
+.account-icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2;
 }
 
 /* signed in: the icon becomes the first letter of their name, with a red ring */
@@ -224,6 +232,7 @@ img::selection {
 }
 
 .account-form[hidden],
+.account-field[hidden],
 .account-msg[hidden],
 .account-initial[hidden] {
   display: none;
@@ -251,6 +260,10 @@ img::selection {
   color: var(--moon);
   font: inherit;
   font-size: 1rem;
+}
+
+.account-field input[type="date"] {
+  color-scheme: dark;   /* so the little calendar icon is visible on the dark background */
 }
 
 .account-field input:focus {
@@ -517,6 +530,11 @@ a.account-secondary:focus-visible {
     left: 12px;
     width: 36px;
     height: 36px;
+  }
+
+  .account-icon {
+    width: 19px;
+    height: 19px;
   }
 
   .top nav a {
