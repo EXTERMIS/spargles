@@ -32,10 +32,12 @@
     Object.entries(views).forEach(([key, v]) => { v.el.hidden = key !== name; });
     titleEl.textContent = views[name].title;
     say(text, kind);
+    if (name === "signup") syncSignupLock();
   };
 
   const focusFirst = () => {
-    const field = views[current].el.querySelector("input:not([hidden]), button.account-primary");
+    const visible = Array.from(views[current].el.querySelectorAll("input")).find((i) => i.offsetParent !== null);
+    const field = visible || views[current].el.querySelector("button.account-primary");
     if (field) field.focus();
   };
 
@@ -56,11 +58,14 @@
 
   /* A chosen picture gets a slightly thicker border in its average color. */
   const tintBorder = () => {
-    btn.style.borderWidth = btn.style.borderColor = "";
+    btn.style.removeProperty("border-width");   /* back to the default border */
+    btn.style.removeProperty("border-color");
+    if (!btn.getAttribute("style")) btn.removeAttribute("style");
+    if (!session) return;
     const img = initialEl.querySelector("img");
     if (!img) return;
     const apply = () => {
-      if (!initialEl.contains(img)) return; /* signed out or changed while loading */
+      if (!session || !initialEl.contains(img)) return; /* signed out or changed while loading */
       const size = 32, canvas = document.createElement("canvas");
       canvas.width = canvas.height = size;
       const ctx = canvas.getContext("2d");
@@ -103,6 +108,7 @@
       window.sparglesAvatar($("acc-avatar"), user, name);
       $("acc-profile-link").href = "/profile/" + user.id;
     } else {
+      initialEl.replaceChildren();   /* remove the old picture so nothing can tint the border again */
       btn.setAttribute("aria-label", "Account: sign in");
     }
     tintBorder();
@@ -120,6 +126,49 @@
   };
 
   const redirectTo = () => location.origin + location.pathname;
+
+  /* ---------- age check for new accounts (13 or older) ---------- */
+  const MIN_AGE = 13, MAX_AGE = 120;
+  const LOCK_KEY = "spargles-age-lock";   /* after an under-13 attempt this browser can't try again for 24 hours */
+  const dobInput = $("up-dob");
+  const pad = (n) => String(n).padStart(2, "0");
+  const today = () => { const t = new Date(); return t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate()); };
+  if (dobInput) dobInput.max = today();   /* nobody is born in the future */
+
+  /* age in whole years from "YYYY-MM-DD", or null if it isn't a real date in the past */
+  const ageFrom = (iso) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return null;
+    const y = +m[1], mo = +m[2], d = +m[3], t = new Date();
+    const born = new Date(y, mo - 1, d);
+    if (born.getFullYear() !== y || born.getMonth() !== mo - 1 || born.getDate() !== d || born > t) return null;
+    let age = t.getFullYear() - y;
+    if (t.getMonth() + 1 < mo || (t.getMonth() + 1 === mo && t.getDate() < d)) age--;
+    return age;
+  };
+  const ageLocked = () => { try { return Number(localStorage.getItem(LOCK_KEY)) > Date.now(); } catch (e) { return false; } };
+  const lockAge = () => { try { localStorage.setItem(LOCK_KEY, String(Date.now() + 24 * 60 * 60 * 1000)); } catch (e) { /* storage blocked: the check still works, it just can't remember */ } };
+  const UNDERAGE_TEXT = "Sorry, you must be at least 13 years old to create an account.";
+  /* when this browser is locked, the sign-up form is switched off and says why */
+  const syncSignupLock = () => {
+    const locked = ageLocked();
+    views.signup.el.querySelectorAll("input, button[type=submit]").forEach((el) => { el.disabled = locked; });
+    if (locked && current === "signup") say(UNDERAGE_TEXT, "error");
+  };
+
+  /* ---------- changing a password ---------- */
+  let pwMode = "change";   /* "change": signed in, must give the current password. "recovery": came from the emailed reset link */
+  const showPasswordForm = (mode, text, kind) => {
+    pwMode = mode;
+    const change = mode === "change";
+    $("pw-current-field").hidden = !change;
+    $("pw-current").required = change;
+    $("pw-current").value = "";
+    $("pw-new").value = "";
+    views.password.title = change ? "Change password" : "New password";
+    setView("password", text, kind);
+    focusFirst();
+  };
 
   btn.addEventListener("click", () => {
     if (!configured || !libraryReady) {
@@ -171,12 +220,25 @@
   $("acc-signup").addEventListener("submit", (e) => {
     e.preventDefault();
     if (!SIGNUPS_OPEN) return;
+    if (ageLocked()) { syncSignupLock(); return; }
+    const age = ageFrom(dobInput.value);
+    if (age === null || age > MAX_AGE) { say("Please enter your real date of birth.", "error"); return; }
+    if (age < MIN_AGE) {   /* too young: nothing is sent anywhere, and this browser is locked out for a day */
+      lockAge();
+      dobInput.value = "";
+      syncSignupLock();
+      say(UNDERAGE_TEXT, "error");
+      return;
+    }
     busy(e.target, async () => {
       const username = $("up-name").value.trim();
+      /* the birth date itself is never sent or saved, only a note of when they passed the age check */
+      const meta = { age_13_confirmed_at: new Date().toISOString() };
+      if (username) meta.display_name = username;
       const { data, error } = await sb.auth.signUp({
         email: $("up-email").value.trim(),
         password: $("up-password").value,
-        options: { emailRedirectTo: redirectTo(), data: username ? { display_name: username } : {} },
+        options: { emailRedirectTo: redirectTo(), data: meta },
       });
       if (error) throw error;
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
@@ -200,14 +262,29 @@
   $("acc-password").addEventListener("submit", (e) => {
     e.preventDefault();
     busy(e.target, async () => {
-      const { error } = await sb.auth.updateUser({ password: $("pw-new").value });
-      if (error) throw error;
-      $("pw-new").value = "";
+      const next = $("pw-new").value;
+      if (pwMode === "change") {
+        const current = $("pw-current").value;
+        const email = session && session.user && session.user.email;
+        if (!email) throw new Error("Please sign in again to change your password.");
+        if (next === current) throw new Error("Your new password must be different from your current one.");
+        /* prove they know the current password. This also counts as a fresh sign-in, which Supabase's secure password change needs. */
+        const check = await sb.auth.signInWithPassword({ email: email, password: current });
+        if (check.error) {
+          throw new Error(/invalid|credentials/i.test(check.error.message) ? "Your current password isn't right." : check.error.message);
+        }
+      }
+      const { error } = await sb.auth.updateUser({ password: next });
+      if (error) {
+        if (/reauth/i.test((error.message || "") + " " + (error.code || ""))) throw new Error("For your security, please sign out, sign back in, and try again.");
+        throw error;
+      }
+      $("pw-current").value = $("pw-new").value = "";
       setView("account", "Your password has been updated.", "ok");
     });
   });
 
-  $("acc-change").addEventListener("click", () => { setView("password"); focusFirst(); });
+  $("acc-change").addEventListener("click", () => showPasswordForm("change"));
   $("acc-password-cancel").addEventListener("click", () => { setView(session ? "account" : "signin"); focusFirst(); });
   $("acc-signout").addEventListener("click", async () => {
     const { error } = await sb.auth.signOut();
@@ -217,8 +294,8 @@
 
   sb.auth.onAuthStateChange((event, next) => {
     render(next);
-    if (event === "PASSWORD_RECOVERY") {
-      setView("password", "Choose a new password for your account.");
+    if (event === "PASSWORD_RECOVERY") {   /* they used the emailed reset link, so they don't know the old password */
+      showPasswordForm("recovery", "Choose a new password for your account.");
       openDialog();
     }
   });
