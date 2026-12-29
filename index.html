@@ -23,7 +23,6 @@
   <link rel="stylesheet" href="Dependencies/css/site.css">
 </head>
 <body>
-  <script src="https://app.embed.im/snow.js" defer></script>
   <header class="top">
     <button class="account-btn" id="account-btn" type="button" aria-haspopup="dialog" aria-label="Account: sign in">
       <svg class="account-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
@@ -155,8 +154,9 @@
       </form>
 
       <form class="account-form" id="acc-signup" hidden>
-        <label class="account-field">Username <span class="account-opt">(optional)</span>
-          <input id="up-name" type="text" autocomplete="nickname" maxlength="30">
+        <label class="account-field">Username
+          <input id="up-name" type="text" autocomplete="nickname" minlength="3" maxlength="15" spellcheck="false" required>
+          <span class="account-hint">3 to 15 characters: letters, numbers, spaces, dots, dashes, underscores. Shown publicly on the forum.</span>
         </label>
         <label class="account-field">Email
           <input id="up-email" type="email" autocomplete="email" required>
@@ -231,6 +231,7 @@
   </dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
   <script src="Dependencies/js/avatars.js"></script>
+  <script src="Dependencies/js/captcha.js"></script>
   <script src="Dependencies/js/account.js"></script>
   <script src="Dependencies/js/updates.js"></script>
   <script>

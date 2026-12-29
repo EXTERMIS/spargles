@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const SUPABASE_URL = "https://wzglbwbxbbwwqtulwmah.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_K81NtF6IW4zXX34tE9-5Hg_mAjZroqW";
+  const SUPABASE_URL = "https://api.spargles.com";
+  const SUPABASE_ANON_KEY = "sb_publishable_pa1E2-DfYCikDx7YJNXWwl__vzWt-VZ";
   const SIGNUPS_OPEN = true;
 
   const $ = (id) => document.getElementById(id);
@@ -95,7 +95,8 @@
   };
 
   const render = (next) => {
-    session = next || null;
+    /* guest sessions (used by games) don't count as signed in */
+    session = next && !(next.user && next.user.is_anonymous) ? next : null;
     const user = session && session.user;
     btn.classList.toggle("is-signed-in", Boolean(user));
     initialEl.hidden = !user;
@@ -122,7 +123,7 @@
     submit.textContent = "Please wait…";
     try { await task(); }
     catch (err) { say((err && err.message) || "Something went wrong. Please try again.", "error"); }
-    finally { submit.disabled = false; submit.textContent = label; }
+    finally { submit.disabled = false; submit.textContent = label; window.sparglesCaptcha.reset(form); }
   };
 
   const redirectTo = () => location.origin + location.pathname;
@@ -211,7 +212,7 @@
   $("acc-signin").addEventListener("submit", (e) => {
     e.preventDefault();
     busy(e.target, async () => {
-      const { error } = await sb.auth.signInWithPassword({ email: $("in-email").value.trim(), password: $("in-password").value });
+      const { error } = await sb.auth.signInWithPassword({ email: $("in-email").value.trim(), password: $("in-password").value, options: { captchaToken: window.sparglesCaptcha.token(e.target) } });
       if (error) throw error;
       dlg.close();
     });
@@ -231,14 +232,15 @@
       return;
     }
     busy(e.target, async () => {
-      const username = $("up-name").value.trim();
+      const username = $("up-name").value.trim().replace(/\s+/g, " ");
+      if (!/^[A-Za-z0-9_. -]{3,15}$/.test(username)) throw new Error("Usernames are 3 to 15 characters: letters, numbers, spaces, dots, dashes and underscores.");
       /* the birth date itself is never sent or saved, only a note of when they passed the age check */
       const meta = { age_13_confirmed_at: new Date().toISOString() };
-      if (username) meta.display_name = username;
+      meta.display_name = username;
       const { data, error } = await sb.auth.signUp({
         email: $("up-email").value.trim(),
         password: $("up-password").value,
-        options: { emailRedirectTo: redirectTo(), data: meta },
+        options: { emailRedirectTo: redirectTo(), data: meta, captchaToken: window.sparglesCaptcha.token(e.target) },
       });
       if (error) throw error;
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
@@ -253,7 +255,7 @@
   $("acc-reset").addEventListener("submit", (e) => {
     e.preventDefault();
     busy(e.target, async () => {
-      const { error } = await sb.auth.resetPasswordForEmail($("rs-email").value.trim(), { redirectTo: redirectTo() });
+      const { error } = await sb.auth.resetPasswordForEmail($("rs-email").value.trim(), { redirectTo: redirectTo(), captchaToken: window.sparglesCaptcha.token(e.target) });
       if (error) throw error;
       setView("signin", "If an account exists for that email, a reset link is on its way.", "ok");
     });
@@ -269,7 +271,7 @@
         if (!email) throw new Error("Please sign in again to change your password.");
         if (next === current) throw new Error("Your new password must be different from your current one.");
         /* prove they know the current password. This also counts as a fresh sign-in, which Supabase's secure password change needs. */
-        const check = await sb.auth.signInWithPassword({ email: email, password: current });
+        const check = await sb.auth.signInWithPassword({ email: email, password: current, options: { captchaToken: window.sparglesCaptcha.token(e.target) } });
         if (check.error) {
           throw new Error(/invalid|credentials/i.test(check.error.message) ? "Your current password isn't right." : check.error.message);
         }

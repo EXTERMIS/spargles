@@ -1,10 +1,10 @@
 (() => {
   "use strict";
 
-  const SUPABASE_URL = "https://wzglbwbxbbwwqtulwmah.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_K81NtF6IW4zXX34tE9-5Hg_mAjZroqW";
+  const SUPABASE_URL = "https://api.spargles.com";
+  const SUPABASE_ANON_KEY = "sb_publishable_pa1E2-DfYCikDx7YJNXWwl__vzWt-VZ";
 
-  const NAME_RE = /^[A-Za-z0-9_. -]{3,20}$/;
+  const NAME_RE = /^[A-Za-z0-9_. -]{3,15}$/;
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
   const $ = (id) => document.getElementById(id);
@@ -106,7 +106,7 @@
   const start = async () => {
     const { data, error } = await sb.auth.getSession();
     const user = !error && data.session && data.session.user;
-    if (!user) {
+    if (!user || user.is_anonymous) {   /* guest sessions don't have profiles */
       message("Sign in to see your profile", "Profiles are private for now. Sign in from the home page, then open View profile in your account menu.", "Go to home page", "/");
       return;
     }
@@ -141,10 +141,10 @@
     if (!me) return;
     const next = $("p-username").value.trim().replace(/\s+/g, " ");
     if (!NAME_RE.test(next)) {
-      say("Usernames are 3 to 20 characters: letters, numbers, spaces, dots, dashes and underscores.", "error");
+      say("Usernames are 3 to 15 characters: letters, numbers, spaces, dots, dashes and underscores.", "error");
       return;
     }
-    if (next === nameOf(me)) {
+    if (next === (me.user_metadata || {}).display_name) {
       say("That's already your username.", "info");
       return;
     }
