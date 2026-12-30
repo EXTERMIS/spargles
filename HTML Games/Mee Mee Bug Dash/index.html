@@ -2,28 +2,37 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mee Mee Bug Dash</title>
-<meta name="description" content="Mee Mee Bug Dash is a pixel art endless runner. Click, tap or press space to make a little yellow bug jump over gaps and ledges on randomly generated grass and dirt terrain.">
+<meta name="claude:search" content="Mee Mee Bug Dash is a pixel art endless runner. Click, tap or press space to make a little yellow bug jump over gaps and ledges on randomly generated grass and dirt terrain.">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/boot.css">
 </head><body>
 <canvas id="c" tabindex="0" aria-label="Mee Mee Bug Dash. Click or press space to jump."></canvas>
-<script src="js/core.js"></script>
-<script src="js/progression.js"></script>
+<!-- BOOT SCREEN: plays automatically on load, sits on top of the game, then fades away -->
+<div id="boot" class="boot">
+  <div class="boot__brand" id="bootBrand">
+    <img class="boot__circle" src="assets/images/boot/bobto-logo.png" alt="">
+    <img class="boot__word"   src="assets/images/boot/bobto-text.png" alt="BobTo">
+    <img class="boot__word"   src="assets/images/boot/beat-text.png"  alt="B.E.A.T">
+    <img class="boot__circle" src="assets/images/boot/beat-logo.png"  alt="">
+  </div>
+  <img class="boot__interactive" id="bootInteractive" src="assets/images/boot/interactive.png" alt="INTERACTIVE™">
+</div>
+
+<audio id="bootJingle" src="assets/sounds/boot-jingle.mp3" preload="auto"></audio>
+
+<script src="js/boot.js"></script>
+<script src="js/setup.js"></script>
 <script src="js/skins.js"></script>
-<script src="js/skins-menu.js"></script>
 <script src="js/powerups.js"></script>
 <script src="js/world.js"></script>
-<script src="js/display.js"></script>
-<script src="js/level.js"></script>
-<script src="js/controls.js"></script>
-<script src="js/rank-menu.js"></script>
-<script src="js/area-menu.js"></script>
-<script src="js/pointer.js"></script>
+<script src="js/menus.js"></script>
 <script src="js/shop.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/saves.js"></script>
-<script src="js/achievements.js"></script>
+<script src="js/awards.js"></script>
 <script src="js/gameplay.js"></script>
 <script src="js/scenery.js"></script>
-<script src="js/area-features.js"></script>
-<script src="js/render.js"></script>
-<script src="js/main.js"></script></body></html>
+<script src="js/areas.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/main.js"></script>
+</body></html>

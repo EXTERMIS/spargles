@@ -1,24 +1,2 @@
-html,body {
-  -webkit-tap-highlight-color:transparent;
-  -webkit-user-select:none;
-  user-select:none;
-  margin:0;
-  height:100%;
-  overflow:hidden;
-  background:#1EC5DF;
-}
-canvas {
-  display:block;
-  position:fixed;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  touch-action:none;
-  image-rendering:pixelated;
-  user-select:none;
-  -webkit-user-select:none;
-  -webkit-touch-callout:none;
-  -webkit-tap-highlight-color:transparent;
-  outline:none;
-  cursor:pointer;
-}
+html,body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;margin:0;height:100%;overflow:hidden;background:#1EC5DF}
+canvas{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);touch-action:none;image-rendering:pixelated;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer}
