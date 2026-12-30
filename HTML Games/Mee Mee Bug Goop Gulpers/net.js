@@ -1,9 +1,8 @@
-
 const MP = {
   MAX_PLAYERS: 6,
   MAX_ROOMS: 30,
   SNAKES: 30,
-  PARK_SECONDS: 180,
+  REJOIN_SECONDS: 15,
   RATES: { 1: [0, 5], 2: [15, 10], 3: [12, 7], 4: [10, 6], 5: [8, 5], 6: [8, 4] },
 };
 const ORB_KEYS = [...ORB_COLORS.flatMap(c => ORB_SIZES.map(s => `orb_${c}_${s.name}`)), 'banunu'];
@@ -203,7 +202,8 @@ function closeMatch() {
 function parkHost() {
   removeHuman(net.id);
   net.wantFull = true;
-  net.parked = performance.now();
+  net.parked = true;
+  net.emptySince = 0;
   chatEl.hidden = true;
   chatInput.blur();
   setSearching(false);
@@ -213,7 +213,7 @@ function parkHost() {
 
 // Back into the same match: no searching and no host change.
 function resumeHost() {
-  net.parked = 0;
+  net.parked = false;
   net.wantFull = true;
   chatEl.hidden = false;
   net.room.track({ id: net.id, turn: net.turn, name: playerName(), skin: settings.skin });
@@ -223,13 +223,10 @@ function resumeHost() {
   updateHud();
 }
 
-// Time to hand over after PARK_SECONDS. Timed modes wait for the results screen, where a hitch isn't noticed.
-const parkExpired = () => performance.now() - net.parked > MP.PARK_SECONDS * 1000 && (isEndless(net.mode) || net.phase === 'results');
-
 function netQuitRound() {
   searchId++;
   if (state === 'playing') cashOut(player ? player.goop : 0);
-  if (net.isHost && net.joined && Object.keys(net.inputs).length) return parkHost();
+  if (net.isHost && net.joined) return parkHost();
   leaveMatch();
 }
 
@@ -457,7 +454,12 @@ function showResults(top, myGoop, totals) {
 }
 
 function hostUpdate(dt) {
-  if (net.parked && (!Object.keys(net.inputs).length || parkExpired())) return leaveMatch();
+  // With nobody in the match, keep it open for a while so the host can come back.
+  if (net.parked) {
+    if (Object.keys(net.inputs).length) net.emptySince = 0;
+    else if (!net.emptySince) net.emptySince = performance.now();
+    else if (performance.now() - net.emptySince >= MP.REJOIN_SECONDS * 1000) return leaveMatch();
+  }
   if (net.phase === 'round') {
     balanceBots(CONFIG.BOT_RESPAWN_MS / 1000);
     stepWorld(dt);
