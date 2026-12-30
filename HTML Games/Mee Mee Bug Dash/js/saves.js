@@ -1,9 +1,7 @@
-// ---- Save files (.dash) ----
 const SAVE_KEYS=['meemee','meemee-coins','meemee-shards','meemee-skin','meemee-awards-v2','meemee-volume','meemee-music','meemee-found','meemee-xp','meemee-areas','meemee-start','meemee-only','meemee-area-best','meemee-ui'];
 let pending=null,saveMsg='',importing=false,downInSettings=false;
-// also keep the best score and counters if the page is closed mid-run
 function saveRun(){if(importing)return;saveAw();saveFound();try{keepBest(score||0);
-if(state==='run')localStorage.setItem('meemee-xp',xp+score)}catch(e){}} // xp itself is left alone, so dying later can't count this run twice
+if(state==='run')localStorage.setItem('meemee-xp',xp+score)}catch(e){}}
 addEventListener('pagehide',saveRun);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
 function exportSave(){try{saveAw();saveFound();const data={};for(const k of SAVE_KEYS){const v=localStorage.getItem(k);if(v!==null)data[k]=v}
@@ -17,7 +15,6 @@ return s.data}
 const picker=document.createElement('input');picker.type='file';
 picker.onchange=()=>{const f=picker.files[0];picker.value='';if(!f)return;f.text().then(t=>{pending=readSave(t);saveMsg='Tap Confirm to replace your save'}).catch(()=>{pending=null;saveMsg='Not a valid .dash save'})};
 function applySave(){try{importing=true;for(const k of SAVE_KEYS){if(k in pending)localStorage.setItem(k,pending[k]);else localStorage.removeItem(k)}location.reload()}catch(e){importing=false;saveMsg='Import failed'}}
-// file dialogs need a finished tap, so these act on pointerup
 cv.addEventListener('pointerdown',()=>{downInSettings=state==='settings'},true);
 cv.addEventListener('pointerup',e=>{if(!downInSettings||state!=='settings')return;const p={x:ux(e),y:py(e)};
 if(hit(p,UI.exp()))exportSave();else if(hit(p,UI.imp())){if(pending)applySave();else picker.click()}});

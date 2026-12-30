@@ -21,7 +21,6 @@ intro=0;state='intro';sfx('gamestart')}
 function box(x,y,w,h,fill,edge){x=Math.round(x);g.fillStyle='#0b2559';g.fillRect(x-4,y-4,w+8,h+8);g.fillStyle=edge||'#7fd0ff';g.fillRect(x,y,w,h);g.fillStyle=fill||'#1c56b8';g.fillRect(x+5,y+5,w-10,h-10)}
 let rx=0;
 const rmax=()=>RANKS.length*GAP-(GAP-CW)-VW+8,rscroll=d=>{rx=Math.max(0,Math.min(rmax(),rx+d))};
-// picture for a rank card, centred on x,y
 function rankArt(id,x,y){const area={meadows:[grass,dirt],bath:[bathTop,bathDirt],autumn:[autumnTop,autumnDirt],forest:[forestTop,forestDirt],wasteland:[wasteTop,wasteDirt],winter:[winterTop,winterDirt],classic:[classicTop,classicDirt],arcade:[arcadeTile,arcadeTile],city:[cityTile,cityTile],cyberspace:[cyberTile,cyberTile],moon:[moonTile,moonTile]}[id];
 if(area){const top=area[0];if(top.width)g.drawImage(top,x-32,y-32,64,64);return}
 const img=CRATES[id]?CRATES[id].img:{rainbow,gold:goldbanunu,bombs:bombnanu,cyber:cybernana,revive:revivenanu}[id];
@@ -81,12 +80,9 @@ if(inSkins&&state==='skins'&&p.y>=64&&p.y<=290&&Math.abs(p.x-W/2)<=VW/2){kdrag={
 if(inAreas&&state==='areas'&&p.y>=82&&p.y<=280&&Math.abs(p.x-W/2)<=VW/2){kdrag={x:p.x,last:p.x,y:p.y,moved:false,areas:true};cv.setPointerCapture(e.pointerId)}
 if(inRank&&state==='rank'&&p.y>=94&&p.y<=290&&Math.abs(p.x-W/2)<=VW/2){kdrag={x:p.x,last:p.x,y:p.y,moved:false,rank:true};cv.setPointerCapture(e.pointerId)}
 const which=hit(p,[W/2-200,88,190,34])?'music':hit(p,[W/2-200,144,190,34])?'sfx':null;if(state==='settings'&&which){sliding=which;slide(p.x);cv.setPointerCapture(e.pointerId)}if(state==='awards'){drag=py(e);cv.setPointerCapture(e.pointerId)}});
-// scrolling the achievements list: drag, mouse wheel or arrow keys
-// ---- Pull the scroll bar (Skins, Rank, Area): the whole list follows, much faster than dragging the cards ----
 let bdrag=null;
 const BARS={skins:()=>[kmax,kscroll,()=>kx],rank:()=>[rmax,rscroll,()=>rx],areas:()=>[amax,ascroll,()=>ax]};
 function barMove(px){const [max,scroll,pos]=BARS[bdrag](),t=VW*VW/(max()+VW);scroll((px-(W/2-VW/2)-t/2)/(VW-t)*max()-pos())}
-// the shop's bar runs up and down
 function shopBarMove(y){const max=shopMax(),t=SHOP_H*SHOP_H/(SHOP_H+max);shopScroll((y-SHOP_TOP-t/2)/(SHOP_H-t)*max-shopY)}
 function awardBarMove(y){const t=listH()*listH()/(AWARDS.length*80);scrollBy((y-62-t/2)/(listH()-t)*maxScroll()-scroll)}
 cv.addEventListener('pointerdown',e=>{const x=ux(e),y=py(e);

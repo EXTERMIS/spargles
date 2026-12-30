@@ -1,4 +1,3 @@
-// ---- Skins: [save id, color, name, rarity, description]. Only the bug's yellow pixels are repainted ----
 const SKINS=[['Yellow','#fff200','Freedom','Common',"The chosen hero of the isles."],
 ['Red','#ff4b4b','Red','Common',"I'm not blushing, I'm just red."],
 ['Orange','#ff9a1f','Orange','Common',"Citrus flavored."],
@@ -7,7 +6,6 @@ const SKINS=[['Yellow','#fff200','Freedom','Common',"The chosen hero of the isle
 ['Purple','#b56cff','Purple','Common',"Might be a grape."],
 ['Pink','#ff7ac8','Pink','Common',"Tickled pink, even."],
 ['White','#ffffff','White','Common',"Gimmie a B.E.A.T with nothin'."],
-// picture skins: a 6th value is the sprite (32x30, the extra 10px on top is room for hats)
 ['Sunglasses','#fff200','Shades','Uncommon',"A living piece of paradise.",load('assets/images/skins/Sunglasses.png')],
 ['Frozen','#0099db','Frozen','Rare',"There's no breaking this ice.",load('assets/images/skins/Frozen.png')],
 ['Royal','#c3c3c3','Royal','Rare',"Stole MB's crown.",load('assets/images/skins/Royal.png')],
@@ -35,30 +33,24 @@ const SKINS=[['Yellow','#fff200','Freedom','Common',"The chosen hero of the isle
 ['Dark','#000000','Dark','Rare',"Join the Nay Nay side.",load('assets/images/skins/Dark.png')],
 ['Classic','#ffe761','Classic','Legendary',"A modern classic.",load('assets/images/skins/Classic.png')],
 ['B.E.A.T','#ff8000','B.E.A.T','Legendary',"The second half of Bobto.",load('assets/images/skins/B-E-A-T.png'),[load('assets/images/skins/B-E-A-T-2.png'),load('assets/images/skins/B-E-A-T.png')]]];
-// menu order: by rarity, then by name. Freedom stays first because slot 0 is the always-unlocked default
 const RANK=['Common','Uncommon','Rare','Epic','Legendary'];
 SKINS.splice(1,SKINS.length-1,...SKINS.slice(1).sort((a,b)=>RANK.indexOf(a[3])-RANK.indexOf(b[3])||a[2].localeCompare(b[2])));
-// Rarities: set a skin's 4th value to any of these names
 const RARITY={Common:'#C0CBDC',Uncommon:'#63C74D',Rare:'#0099DB',Epic:'#905EA9',Legendary:'#FFD832'};
-// ---- Shards: each skin collects its own, in its rarity's shape ("Common Shard" etc.) ----
 const SHARD_NEED={Common:10,Uncommon:25,Rare:50,Epic:75,Legendary:100};
 const SHARD_IMG={Common:load('assets/images/Common.png'),Uncommon:load('assets/images/Uncommon.png'),Rare:load('assets/images/Rare.png'),Epic:load('assets/images/Epic.png'),Legendary:load('assets/images/Legendary.png')};
 let shards={};try{const v=JSON.parse(localStorage.getItem('meemee-shards'));if(v)shards=v}catch(e){}
 const need=i=>SHARD_NEED[SKINS[i][3]],have=i=>Math.min(need(i),shards[SKINS[i][0]]||0);
-let debugSpawns=false; // debug: many more crates and power-ups
-let debugRanks=false; // debug: every rank unlock
-let debugAreas=false; // debug: every area selectable
-let debugAll=false; // set by the debug button in Settings
-const owned=i=>debugAll||i===0||have(i)>=need(i); // Freedom (the first skin) is always unlocked
-// call this to give shards, e.g. addShards('Red',5)
+let debugSpawns=false;
+let debugRanks=false;
+let debugAreas=false;
+let debugAll=false;
+const owned=i=>debugAll||i===0||have(i)>=need(i);
 function addShards(id,n){const max=SHARD_NEED[SKINS.find(s=>s[0]===id)[3]];shards[id]=Math.min(max,(shards[id]||0)+n);try{localStorage.setItem('meemee-shards',JSON.stringify(shards))}catch(e){}}
 let skin=0;const skinArt=[];
 try{const i=SKINS.findIndex(s=>s[0]===localStorage.getItem('meemee-skin'));if(i>=0&&owned(i))skin=i}catch(e){}
-// HANG: rows of a skin's art that sit BELOW the bug's body (32x20), so the body lines up with every other skin
 const HANG={'Vanity Butcher':16};
-// anim: only the in-game bug animates (a skin's 7th value is its frames). Menu icons shrink very tall art to fit
 function drawBug(i,x,y,w,h,anim){const f=anim&&SKINS[i][6];let a=bugArt(i);if(f){const n=f[Math.floor(performance.now()/200)%f.length];if(n.width)a=n}
-let under=(a===SKINS[i][5]&&HANG[SKINS[i][0]])||0,sh=a.height||20;if(under&&w<32){sh-=under;under=0} // tiny list icons cut the hanging part off
+let under=(a===SKINS[i][5]&&HANG[SKINS[i][0]])||0,sh=a.height||20;if(under&&w<32){sh-=under;under=0}
 if(anim&&bomb>0&&a.width)a=redTint(a);
 let ww=w*(a.width||32)/32,hh=h*sh/20;const drop=h*under/20,up=hh-drop;if(!anim&&up>h*1.5){const k=h*1.5/up;ww*=k;hh*=k}g.drawImage(a,0,0,a.width||32,sh,x+(w-ww)/2,y+h+drop-hh,ww,hh)}
 function bugArt(i=skin){const own=SKINS[i][5];if(own)return own.width?own:bug;if(!i||!bug.width)return bug;if(skinArt[i])return skinArt[i];

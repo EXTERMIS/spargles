@@ -1,4 +1,3 @@
-// ---- Achievements: [id, name, how to earn it, coin reward, counter, goal, shard skin id, shards] ----
 const AWARDS=[
 ['squash','Bug Squasher','Defeat 1 Enemy',10,'stomps',1],
 ['buster','Bug Buster','Defeat 50 Enemies',100,'stomps',50],
@@ -33,23 +32,19 @@ const AWARDS=[
 ['quota','Bounce Quota','Jump 1000 Times',250,'jumps',1000],
 ['champion','Bounce Champion','Jump 2500 Times',1000,'jumps',2500],
 ['bounce','Mee Mee Bug Bounce','Jump 10000 Times',2500,'jumps',10000],
-// keep this one last
 ['goat','Greatest Of All Bugs','Complete every achievement',0,'all',0,'Toxic Corrupt Voyager',100]];
-// achievements that also give a crate (opens after your next run ends, or this one)
 const CRATE_REWARD={nobug:{legendary:2},goongod:{legendary:1},beep:{legendary:1},master:{legendary:3},over9000:{epic:5,legendary:5},quota:{rare:1},champion:{epic:1},bounce:{legendary:1}};
 let aw={done:{}},toasts=[];
 try{const v=JSON.parse(localStorage.getItem('meemee-awards-v2'));if(v&&v.done)aw=v}catch(e){}
 const saveAw=()=>{try{localStorage.setItem('meemee-awards-v2',JSON.stringify(aw));localStorage.setItem('meemee-coins',money)}catch(e){}};
 function unlock(id,quiet){if(aw.done[id])return;const a=AWARDS.find(a=>a[0]===id);aw.done[id]=true;if(!quiet)sfx('reward');for(const [k,n] of Object.entries(CRATE_REWARD[id]||{})){for(let j=0;j<n;j++)found.push(k);saveFound()}money+=a[3];if(a[6])addShards(a[6],a[7]);toasts.push({a,t:0});saveAw();checkAll()}
 const othersDone=()=>AWARDS.filter(a=>a[0]!=='goat'&&aw.done[a[0]]).length;
-AWARDS[AWARDS.length-1][5]=AWARDS.length-1; // its goal is all the others
+AWARDS[AWARDS.length-1][5]=AWARDS.length-1;
 function checkAll(){if(othersDone()>=AWARDS.length-1)unlock('goat')}
-// unlock everything a counter has now reached
 function check(stat){for(const a of AWARDS)if(a[4]===stat&&aw[stat]>=a[5])unlock(a[0])}
-checkAll(); // for saves that already had everything
+checkAll();
 function count(stat){aw[stat]=(aw[stat]||0)+1;check(stat);saveAw()}
 function stomped(e,quiet){if(!quiet)sfx('kill2');count('stomps');if(e.air)count('balloons');if(e.soap)count('soaps');if(e.frozen)count('frozens');if(e.classic)count('classics');if(e.goon)count('goons');if(e.cyber)count('cybers');if(e.alien)count('aliens')}
-// ---- Achievements screen and popup ----
 let scroll=0,drag=null;
 const listH=()=>H-124,maxScroll=()=>Math.max(0,AWARDS.length*80-listH()),scrollBy=d=>{scroll=Math.max(0,Math.min(maxScroll(),scroll+d))};
 function rr(x,y,w,h,r,fill,line,lw){if(fill){g.fillStyle=fill;g.fillRect(x,y,w,h)}
@@ -58,7 +53,6 @@ function label(s,x,y,px,color,align,max){g.font=px+'px RasterForge,monospace';g.
 function icon(a,x,y){const art=n=>(v=>[v,0,0,v.width,v.height])(SKINS.find(s=>s[0]===n)[5]);
 const [img,sx,sy,w,h]={all:art('Toxic Corrupt Voyager'),stomps:[nay,0,0,32,20],balloons:[balloon,0,0,balloon.width,balloon.height],soaps:[soap,0,12,32,20],frozens:[frozenNay,0,12,32,20],classics:[classicNay,32,44,32,20],goons:[goon,0,0,32,32],cybers:[cyberNay,0,12,32,20],aliens:[alienNay,0,0,32,32],far:art('Corrupt Voyager'),crates:[crate,32,32,32,32],crashes:[SKINS.find(s=>s[0]==='Sad')[5],0,0,32,20]}[a[4]]||[bug,0,0,32,20];
 const k=30/Math.max(w,h);if(img.width)g.drawImage(img,sx,sy,w,h,x-w*k/2,y-h*k/2,w*k,h*k)}
-// shard reward: the rarity's shard with the skin on it, then the amount
 function shardReward(a,x,y){if(!a[6])return;const i=SKINS.findIndex(s=>s[0]===a[6]),img=SHARD_IMG[SKINS[i][3]];
 if(img.width)g.drawImage(img,x-27,y-12,24,24);if(bug.width)drawBug(i,x-21,y-4,12,8);label('+'+a[7],x,y+5,13,RARITY[SKINS[i][3]])}
 function reward(n,x,y){const t='+'+n;g.font='13px RasterForge,monospace';const nw=g.measureText(t).width,left=x-(18+4+nw)/2;
@@ -86,10 +80,8 @@ rows.forEach((draw,r)=>draw(cy+(rows.length>1?29+r*24:40)))}});
 g.restore();
 if(maxScroll()){const h=listH()*listH()/(AWARDS.length*80);rr(x+380,62,8,listH(),3,'#0b2559');rr(x+380,62+(listH()-h)*scroll/maxScroll(),8,h,3,'#7fd0ff')}
 const r=UI.back();box(...r,'#2f7ee0');label('Back',r[0]+r[2]/2,r[1]+22,16,'#fff','center')}
-// popup: slides up from below the screen, waits, slides back down. One at a time.
 function toast(){const o=toasts[0];if(!o)return;const now=performance.now();if(!o.t)o.t=now;const t=(now-o.t)/1000;if(t>=3.1){toasts.shift();return}
 let k=1;if(t<.45){const u=t/.45-1;k=1+u*u*(2.7*u+1.7)}else if(t>2.7){const u=(t-2.7)/.4;k=1-u*u}
-// one banner style on every screen, so it never changes size when you die
 const w=Math.min(240,W/2-76),x=W-w-8,y=-OY-64+72*k;
 box(x,y,w,52,'#123a82','#ffd83d');icon(o.a,x+27,y+26);
 label(o.a[1],x+50,y+24,14,'#fff','left',w-60);label([o.a[3]&&'+'+o.a[3]+' coins',o.a[6]&&'shards',CRATE_REWARD[o.a[0]]&&'crates'].filter(Boolean).join(' + '),x+50,y+42,12,'#ffe14a','left',w-60)}

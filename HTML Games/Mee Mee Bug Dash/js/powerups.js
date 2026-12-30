@@ -4,14 +4,11 @@ const crate=load('assets/images/crate.png');
 const balloon=load('assets/images/balloon.png'),AW=36.0,AH=20.0;
 const nana=load('assets/images/nana.png');
 const goldbanunu=load('assets/images/goldbanunu.png');
-// red bomb banunu: bomb = seconds left
 const bombnanu=load('assets/images/bombnanu.png');
 let bomb=0,boom=null;
 const tints=new WeakMap();
 function redTint(a){let c=tints.get(a);if(c)return c;c=document.createElement('canvas');c.width=a.width;c.height=a.height;const x=c.getContext('2d');x.drawImage(a,0,0);
 x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,0,20,.6)';x.fillRect(0,0,c.width,c.height);tints.set(a,c);return c}
-// explosion sound (bombexplode_1.mp3)
-// kills every enemy on screen, gives the points, and ends the power up
 function blast(){bomb=0;sfx('boom');const now=performance.now(),at=[{x:dist+PX+BW/2,y:y+BH/2}];
 const add=(x,h,n)=>{points+=n;pop(x,h,'+'+n+'m')};
 for(const e of foes){const x=e.x-dist;if(e.hit||x<-EW/2||x>W+EW/2)continue;zap(e,now,at)}
@@ -20,7 +17,6 @@ function zap(e,now,at){const add=(x,h,n)=>{points+=n;pop(x,h,'+'+n+'m')};
 if(e.thorn){if(e.ok&&e.popAt!==undefined){e.hit=now;add(e.x,e.base+30,10);count('stomps');at.push({x:e.x,y:e.base+12})}return}
 if(e.crate){if(!e.ok)return;e.hit=now;add(e.x,e.base+32,20);count('crates');for(let i=0;i<2;i++){points+=10;count('stomps')}pop(e.x,e.base+52,'+20m');at.push({x:e.x,y:e.base+16})}
 else{e.hit=now;stomped(e,true);const h=e.air||e.alien?e.y:e.base;add(e.x,h+(e.air?AH:EH),e.alien?30:e.air?15:10);at.push({x:e.x,y:h+16})}}
-// kills every enemy the beam touches, from the bug out to the edge of the screen
 function beam(){const a=tilt(),c=Math.cos(a),n=Math.sin(a),cx=PX+BW/2,cy=H-y-BH/2,now=performance.now();
 for(const e of foes){if(e.hit||(e.crate&&!e.ok)||(e.thorn&&(!e.ok||e.popAt===undefined))||(e.pyr&&!e.ok))continue;
 const x=e.x-dist;if(x>W+EW/2)continue;

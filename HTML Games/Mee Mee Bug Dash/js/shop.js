@@ -1,5 +1,3 @@
-// ---- Shop: crates. TWEAK PRICES AND DROPS HERE ----
-// drops: skin id: [chance weight, fewest shards, most shards]. A crate gives shards for ONE skin.
 const CRATES={common:{name:'Common Crate',rarity:'Common',price:50,
 img:load('assets/images/crate-common.png'),
 drops:{Red:[20,3,6],Orange:[18,3,6],Green:[16,3,6],Blue:[15,3,6],Purple:[12,3,6],Pink:[11,3,6],White:[8,3,6]}},
@@ -15,10 +13,7 @@ drops:{'Robert':[10,10,20],'Mutated':[10,10,20],'Error':[10,10,20],'Extreme':[10
 legendary:{name:'Legendary Crate',rarity:'Legendary',price:550,
 img:load('assets/images/crate-legendary.png'),
 drops:{'Money Pants McGold':[10,13,25],'B.E.A.T':[10,13,25],'Catchy Melody':[10,13,25],'Classic':[10,13,25],'Corrupt Voyager':[10,13,25]}}};
-// Skins in NO_CRATE never come from any crate
 const NO_CRATE=new Set(['Sad','Toxic Corrupt Voyager']);
-// Unlocked skins drop out of the roll. A new skin with no line in drops gets [10,3,6]
-// Every crate above Common also drops the rarity below it. PREV_SHARE = chance of getting that lower rarity
 const PREV_SHARE=.35;
 function pool(c){const prev=RANK[RANK.indexOf(c.rarity)-1],own=[],low=[];
 SKINS.forEach(([id,,,rarity],i)=>{if(i&&!owned(i)&&!NO_CRATE.has(id)){if(rarity===c.rarity)own.push([i,...(c.drops[id]||[10,3,6])]);
@@ -28,17 +23,14 @@ return own.concat(low)}
 let opened=null;
 function rollCrate(c,list){let r=Math.random()*list.reduce((t,d)=>t+d[1],0),d=list[0];for(const x of list){if((r-=x[1])<0){d=x;break}}
 const [i,,lo,hi]=d,n=Math.min(rnd(lo,hi),need(i)-have(i));addShards(SKINS[i][0],n);return{c,i,n,t:performance.now(),done:false}}
-// opens the next found crate; if nothing is left to unlock in it, you get its price in coins
 function openNext(){const c=CRATES[found.shift()],list=pool(c);saveFound();
 if(list.length)opened=rollCrate(c,list);else{money+=c.price;opened={c,coins:c.price,t:performance.now()-800};sfx('award')}
 try{localStorage.setItem('meemee-coins',money)}catch(e){}}
 function buy(c){const list=pool(c);if(!crateOpen(c.rarity.toLowerCase())||!list.length||money<c.price)return;
 money-=c.price;opened=rollCrate(c,list);try{localStorage.setItem('meemee-coins',money)}catch(e){}
 sfx('clickmenu')}
-// crate list: compact rows with an expandable odds list, scrolled by drag, wheel or arrow keys
 let shopY=0,sdrag=null;const openOdds=new Set(),SHOP_TOP=88,SHOP_H=200;
 function shopRows(){let y=0;return Object.entries(CRATES).map(([key,c])=>{const list=pool(c),open=openOdds.has(key),prev=RANK[RANK.indexOf(c.rarity)-1];
-// unlocked skins stay in the odds list (they can't be rolled any more)
 const shown=list.concat(SKINS.map(([id,,,q],i)=>i&&owned(i)&&!NO_CRATE.has(id)&&(q===c.rarity||q===prev)?[i,0]:null).filter(Boolean));
 const h=52+(open?shown.length*28+12:0);
 const top=SHOP_TOP+4+y-shopY,r={key,c,list,shown,open,y:top,off:y,h,odds:[W/2+14,top+11,78,30],buy:[W/2+100,top+11,82,30]};y+=h+12;return r})}
@@ -46,7 +38,6 @@ const shopMax=()=>Math.max(0,shopRows().reduce((t,r)=>t+r.h+12,0)-4-SHOP_H),shop
 function shopTap(p){for(const r of shopRows()){
 if(hit(p,r.buy)){buy(r.c);return}
 if(hit(p,r.odds)){sfx('clickmenu');if(r.open)openOdds.delete(r.key);else{openOdds.add(r.key);const n=shopRows().find(x=>x.key===r.key);shopY=Math.max(shopY,Math.min(n.off,n.off+n.h+8-SHOP_H))}shopScroll(0);return}}}
-// crate particles: pixel squares, positions worked out from the time since they started
 const sparks=n=>Array.from({length:n},()=>({a:Math.random()*Math.PI*2,v:60+Math.random()*220,s:3+Math.floor(Math.random()*3)*2,life:.6+Math.random()*.8,c:Math.floor(Math.random()*3)}));
 function drawSparks(list,t,x,y,colors){for(const q of list){const k=t/q.life;if(k<0||k>=1)continue;
 g.globalAlpha=1-k*k;g.fillStyle=colors[q.c];const z=q.s*(1-k*.5);
