@@ -1,0 +1,24 @@
+:root{color-scheme:dark;--bg:#070609;--panel:#100d14;--panel2:#1a1022;--line:#30203d;--text:#f7f1ff;--muted:#a99ab7;--accent:#c000ff;--accent2:#e05bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:3px;padding:9px 13px}button:hover{border-color:var(--accent);background:#393044}
+header{height:66px;padding:0 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#0b080e;position:sticky;top:0;z-index:5}
+.brand{font-size:17px;font-weight:700;letter-spacing:.2px}.brand span{color:var(--accent)}
+.actions{display:flex;gap:9px;align-items:center}.primary{background:#7040b8;border-color:#9362dc}.primary:hover{background:#8150ca}
+main{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px}
+aside,.content{background:var(--panel);border:1px solid var(--line);border-radius:3px}
+aside{padding:15px;height:fit-content;position:sticky;top:86px}.side-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:4px 8px 12px}
+.filter{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;text-align:left;padding:9px 10px;margin:2px 0;color:#c8d1dc}.filter.active{background:#493263;color:#fff}.count{font-size:11px;color:var(--muted);background:#302039;border-radius:3px;padding:2px 7px}
+.content{min-height:75vh;padding:19px}.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:17px}.search-wrap{position:relative;flex:1}.search-wrap span{position:absolute;left:13px;top:10px;color:var(--muted)}#search{width:100%;background:#09070c;border:1px solid var(--line);border-radius:3px;padding:10px 12px 10px 37px;color:var(--text);outline:none}#search:focus{border-color:var(--accent)}#importCategory{max-width:205px;background:#09070c;border:1px solid var(--line);border-radius:3px;padding:10px;color:var(--text)}
+.subline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin:5px 1px 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}.asset{min-width:0;border:1px solid var(--line);background:#0e0a12;border-radius:3px;overflow:hidden;transition:.15s}.asset:hover{border-color:#c000ff;transform:translateY(-1px)}
+.thumb{height:122px;background:#17101d;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8fa0b3;font-size:35px}.thumb img,.thumb video{width:100%;height:100%;object-fit:contain}.thumb audio{width:90%}.file-icon{font-size:32px}
+.asset-info{padding:9px 10px}.filename{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.meta{color:var(--muted);font-size:11px;margin-top:4px;display:flex;justify-content:space-between;gap:5px}.empty{padding:70px 15px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px}.dropzone{border:1px dashed #53647a;border-radius:3px;padding:15px;text-align:center;color:var(--muted);margin-bottom:16px;background:#100b16}.dropzone.drag{border-color:var(--accent);background:#24102f}.dropzone b{color:var(--text)}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:0 20px 20px}
+#fileInput,#folderInput{display:none}.tag{font-size:10px;color:#a9c8f8;background:#3b2b50;border-radius:3px;padding:2px 5px}
+@media(max-width:720px){main{grid-template-columns:1fr;padding:12px}aside{position:static}.filters{display:grid;grid-template-columns:repeat(2,1fr)}header{padding:0 12px}.actions button{padding:8px}.content{padding:12px}}
+
+[hidden]{display:none!important}
+#gate a{color:var(--accent2)}
+.download-btn{width:100%;margin-top:8px;padding:4px;font-size:11px}
+.signin{max-width:300px;margin:0 auto;display:grid;gap:10px;text-align:center}.signin input{background:#09070c;border:1px solid var(--line);border-radius:3px;padding:10px;color:var(--text)}
+#gate button{margin-left:8px}

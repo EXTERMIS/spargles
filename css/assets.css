@@ -1,0 +1,17 @@
+.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;letter-spacing:.2px}
+.brand span{color:var(--accent)}
+.brand-logo{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;display:block}
+
+.selection-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-3px 0 15px;padding:9px 10px;background:#171020;border:1px solid #54206a}
+.selection-bar[hidden]{display:none}
+.selection-bar span{font-weight:650;color:#f1d7ff;margin-right:auto}
+.danger{background:#4a1027;border-color:#9c2858}.danger:hover{background:#70163a;border-color:#ff4d9b}
+.asset{position:relative;cursor:pointer;display:flex;flex-direction:column}
+.asset.selected{border:2px solid #e000ff;box-shadow:0 0 0 1px #e000ff,0 0 14px #a000ff55}
+.asset-check{position:absolute;z-index:2;top:7px;left:7px;width:19px;height:19px;accent-color:#d000ff;cursor:pointer}
+.thumb{height:auto;min-height:110px;max-height:420px;padding:7px;aspect-ratio:auto}
+.thumb img{width:100%;height:auto;max-width:100%;max-height:410px;object-fit:contain;image-rendering:pixelated;display:block}
+.thumb video{width:100%;height:auto;max-height:410px;object-fit:contain}
+.asset-info{margin-top:auto}
+.asset-info .resolution{color:#d8a4ff}
+.asset.copied{border-color:#d000ff;box-shadow:0 0 12px #b000ff66}

@@ -1,0 +1,31 @@
+$('addBtn').onclick=()=>$('fileInput').click();
+$('addFolderBtn').onclick=()=>$('folderInput').click();
+$('fileInput').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('folderInput').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('search').oninput=render;
+$('sortBtn').onclick=()=>{ascending=!ascending;$('sortBtn').textContent=ascending?'Name A–Z ↑':'Name Z–A ↓';render()};
+const dz=$('dropzone');
+['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag')}));
+dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{if(e.target!==dz&&!dz.contains(e.target)){e.preventDefault();addFiles(e.dataTransfer.files)}});
+$('createCollectionBtn').onclick=()=>{
+  const name=prompt('Name this collection (for example, NPC - Bob animation frames):');
+  if(name&&name.trim())updateSelectedCollection(name.trim());
+};
+$('removeCollectionBtn').onclick=()=>updateSelectedCollection(null);
+$('deleteSelectedBtn').onclick=async()=>{
+  if(!selected.size)return;
+  const ids=[...selected];
+  if(!confirm(`Delete ${ids.length} asset${ids.length===1?'':'s'} for every admin?`))return;
+  await transact('readwrite',store=>ids.forEach(id=>store.delete(id)));
+  ids.forEach(id=>selected.delete(id));
+  await refresh();
+  $('storageStatus').textContent=`Deleted ${ids.length} asset${ids.length===1?'':'s'}`;
+};
+$('clearSelectionBtn').onclick=()=>{selected.clear();render()};
+$('duplicateBtn').onclick=async()=>{$('duplicateModal').hidden=false;await scanDuplicates()};
+$('closeDuplicateModal').onclick=()=>$('duplicateModal').hidden=true;
+$('duplicateModal').addEventListener('click',e=>{if(e.target===$('duplicateModal'))$('duplicateModal').hidden=true});
+$('rescanDuplicates').onclick=()=>scanDuplicates();
