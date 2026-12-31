@@ -12,5 +12,7 @@ function kind(name){
   const ext=(name.split('.').pop()||'').toLowerCase();
   if(['png','jpg','jpeg','gif','webp','bmp','svg','avif','ico'].includes(ext))return 'image';
   if(['mp4','webm'].includes(ext))return 'video';
+  if(['wav','mp3','ogg','flac','m4a'].includes(ext))return 'audio';
+  if(ext==='pdn')return 'pdn';
   return '';
 }

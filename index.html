@@ -16,6 +16,7 @@
     <button id="signOutBtn">Sign out</button>
     <button class="primary" id="addBtn">＋ Add assets</button>
     <button id="addFolderBtn">＋ Add folder</button>
+    <button id="importCollectionBtn">＋ Import collection</button>
     <button id="duplicateBtn" class="warning-btn">⚠ Duplicates <span id="duplicateBadge">0</span></button>
   </div>
 </header>
@@ -35,11 +36,13 @@
     <div class="toolbar">
       <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search assets"></div>
       <select id="importCategory" aria-label="Category for new assets">
-        <option value="misc">Import as: Miscellaneous</option><option value="tiles">Tiles</option><option value="npcs">NPCs</option><option value="collectibles">Collectibles</option><option value="gadgets">Gadgets</option>
+        <option value="misc">Import as: Miscellaneous</option><option value="tiles">Tiles</option><option value="npcs">NPCs</option><option value="collectibles">Collectibles</option><option value="gadgets">Gadgets</option><option value="ui">UI</option>
       </select>
-      <button id="sortBtn">Name A–Z ↑</button>
+      <select id="sortSelect" aria-label="Sort assets">
+        <option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+      </select>
     </div>
-    <div class="dropzone" id="dropzone"><b>Drop files or folders here</b></div>
+    <div class="dropzones"><div class="dropzone" id="dropzone"><b>Drop files or folders here</b></div><div class="dropzone" id="collectionDropzone"><b>Drop here to make a collection</b></div></div>
     <div class="subline"><span id="resultCount">0 assets</span><span id="storageStatus">Saved on the server</span></div>
     <div class="selection-bar" id="selectionBar" hidden><span id="selectedCount">0 selected</span><button id="selectVisibleBtn">Select visible</button><button id="createCollectionBtn" class="primary">Create collection</button><button id="removeCollectionBtn">Remove from collection</button><button id="deleteSelectedBtn" class="danger">Delete selected</button><button id="clearSelectionBtn">Cancel</button></div>
     <div id="assetGrid" class="grid"></div>
@@ -69,17 +72,22 @@
 
 <input id="fileInput" type="file" multiple>
 <input id="folderInput" type="file" multiple webkitdirectory>
+<input id="collectionFilesInput" type="file" multiple hidden>
+<input id="collectionFolderInput" type="file" multiple webkitdirectory hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="js/config.js"></script>
 <script src="js/captcha.js"></script>
 <script src="js/utils.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/duplicates.js"></script>
+<script src="js/pdn.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/render.js"></script>
 <script src="js/clipboard.js"></script>
 <script src="js/import.js"></script>
 <script src="js/collections.js"></script>
 <script src="js/events.js"></script>
+<script src="js/dragselect.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

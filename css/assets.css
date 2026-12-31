@@ -15,3 +15,25 @@
 .asset-info{margin-top:auto}
 .asset-info .resolution{color:#d8a4ff}
 .asset.copied{border-color:#d000ff;box-shadow:0 0 12px #b000ff66}
+
+/* cards are positioned by layoutGrid() in render.js */
+.grid{display:block;position:relative}
+.grid .asset{position:absolute;transition:border-color .15s,transform .15s}
+
+.asset{user-select:none}
+.dropzones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.filter-rename{border:0;background:transparent;color:var(--muted);padding:6px}.filter-rename:hover{color:var(--accent2)}
+@media(max-width:900px){header{height:auto;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}.actions{flex-wrap:wrap}aside{top:auto}}
+.collection-tags{flex-wrap:wrap;justify-content:flex-start}.collection-tags .tag{max-width:100%;overflow-wrap:anywhere;text-align:left}
+/* wider sidebar, and counts that never get squeezed */
+@media(min-width:721px){main{grid-template-columns:300px minmax(0,1fr)}}
+.filter{gap:10px}.filter .count{flex-shrink:0;min-width:30px;text-align:center}
+
+.marquee{position:fixed;z-index:4;pointer-events:none;border:1px solid var(--accent2);background:#c000ff26}
+body.selecting{user-select:none}
+.content{padding-bottom:60px}   /* room to start a drag below the cards */
+.audio-preview{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:default}
+.play-btn{width:44px;height:44px;padding:0;border-radius:50%;font-size:15px}
+.seek{width:100%;accent-color:var(--accent)}
+.audio-time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:720px){.toolbar{flex-wrap:wrap}.search-wrap{flex-basis:100%}}

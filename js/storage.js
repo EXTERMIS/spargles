@@ -3,7 +3,7 @@
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const URL_SECONDS=8*60*60;   // preview links expire after this; reload the page for new ones
 function must(res){if(res.error)throw res.error;return res.data}
-function row(a){return {id:a.id,name:a.name,path:a.path,size:a.size,last_modified:a.lastModified,type:a.type,width:a.width,height:a.height,collection:a.collection||null,hash:a.hash||null,storage_key:a.storage_key}}
+function row(a){return {id:a.id,name:a.name,path:a.path,size:a.size,last_modified:a.lastModified,type:a.type,width:a.width,height:a.height,collections:a.collections||[],hash:a.hash||null,storage_key:a.storage_key}}
 
 async function transact(mode,fn){
   const puts=[],deletes=[];
@@ -30,7 +30,7 @@ async function refresh(){
     const signed=must(await sb.storage.from(BUCKET).createSignedUrls(previews.slice(i,i+500).map(r=>r.storage_key),URL_SECONDS));
     signed.forEach(s=>{if(s.signedUrl)urls.set(s.path,s.signedUrl)});
   }
-  assets=rows.map(r=>({...r,lastModified:r.last_modified,url:urls.get(r.storage_key)||''}));
+  assets=rows.map(r=>({...r,lastModified:r.last_modified,collections:r.collections||[],url:urls.get(r.storage_key)||''}));
   render();
 }
 
