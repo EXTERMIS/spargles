@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../../Assets/fonts/InstrumentSans-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jersey 10";
+  src: url("../../Assets/fonts/Jersey10-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
