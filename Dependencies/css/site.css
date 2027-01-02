@@ -1,4 +1,3 @@
-/* Spargles homepage (index.html): base look, navbar, logo screen, snow piles and the music section. The page itself never scrolls: the music section scrolls inside the home screen. */
 :root {
   --night: #07090d;
   --moon: #eef1ea;
@@ -53,7 +52,6 @@ button {
   outline-offset: 3px;
 }
 
-/* images can't be highlighted or dragged */
 img {
   -webkit-user-select: none;
   user-select: none;
@@ -65,8 +63,6 @@ img::selection {
   background: transparent;
 }
 
-/* navbar */
-/* the snow from the snow script falls behind the page content (logo, buttons, music) but in front of the background image */
 #embedim--snow {
   z-index: 0 !important;
 }
@@ -103,7 +99,6 @@ img::selection {
   border-radius: 6px 6px 0 0;
 }
 
-/* account button (top left) and its sign in / sign up dialog */
 .account-btn {
   position: absolute;
   left: 16px;
@@ -134,7 +129,6 @@ img::selection {
   stroke-width: 2.2;
 }
 
-/* signed in: the icon becomes the first letter of their name, with a red ring */
 .account-btn.is-signed-in {
   color: var(--moon);
   border-color: rgba(255, 34, 34, .8);
@@ -202,7 +196,6 @@ img::selection {
   background: rgba(255, 255, 255, .08);
 }
 
-/* status line: red for errors, green for good news, grey for info */
 .account-msg {
   margin-bottom: 16px;
   padding: 10px 12px;
@@ -263,7 +256,7 @@ img::selection {
 }
 
 .account-field input[type="date"] {
-  color-scheme: dark;   /* so the little calendar icon is visible on the dark background */
+  color-scheme: dark;
 }
 
 .account-field input:focus {
@@ -307,7 +300,6 @@ img::selection {
   background: rgba(255, 255, 255, .08);
 }
 
-/* "View profile" is a link that looks like the other buttons */
 a.account-secondary {
   display: block;
   text-align: center;
@@ -380,7 +372,6 @@ a.account-secondary:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* updates button (top right) and its log */
 .updates-btn {
   position: absolute;
   right: 16px;
@@ -519,7 +510,6 @@ a.account-secondary:focus-visible {
   margin-top: 3px;
 }
 
-/* small screens: the updates button becomes just the bell, the account button shrinks, and the nav makes room for both */
 @media (max-width: 700px) {
   .top {
     padding-left: 60px;
@@ -551,7 +541,6 @@ a.account-secondary:focus-visible {
   }
 }
 
-/* the home screen fills the space under the navbar */
 .views {
   position: relative;
   z-index: 1;
@@ -565,12 +554,10 @@ a.account-secondary:focus-visible {
   inset: 0;
 }
 
-/* scrolls vertically: first the logo (it links to the About page), then the music section */
 .home {
   overflow-y: auto;
 }
 
-/* themed scrollbar: dark track, pale square thumb, red when grabbed (matches the site's panels and links) */
 .home::-webkit-scrollbar {
   width: 12px;
 }
@@ -594,7 +581,6 @@ a.account-secondary:focus-visible {
   background: #ff2222;
 }
 
-/* Firefox and any browser that uses the standard properties (Chrome ignores the rules above if these apply to it too) */
 @supports not selector(::-webkit-scrollbar) {
   .home {
     scrollbar-width: thin;
@@ -612,7 +598,6 @@ a.account-secondary:focus-visible {
   padding: 0 16px;
 }
 
-/* snow piles in the bottom corners of the main (logo) screen: two different rendered drifts (lit snow surface, wind ripples, sparkle), one per side */
 .snow-pile {
   position: absolute;
   bottom: 0;
@@ -633,21 +618,17 @@ a.account-secondary:focus-visible {
   background: url("/Assets/images/snow-right.webp") no-repeat bottom right / 100% 100%;
 }
 
-/* mascot with speech bubble, in front of the right snow pile */
 .hero {
-  --pile: clamp(210px, 41vw, 610px);   /* width of the right snow pile */
-  /* where the mascot sits: distance from the right and bottom edges of this screen.
-     To change them, edit these two numbers or open the page as index.html?move and drag the mascot. */
+  --pile: clamp(210px, 41vw, 610px);
   --mascot-right: 1%;
   --mascot-bottom: -2%;
-  /* anything that sticks out of the bottom (or top) of this screen is cut off instead of spilling into the music section */
   overflow-y: hidden;
   overflow-y: clip;
 }
 
 .mascot {
   position: absolute;
-  z-index: 3;   /* in front of the snow */
+  z-index: 3;
   right: var(--mascot-right);
   bottom: var(--mascot-bottom);
   width: calc(var(--pile) * .35);
@@ -676,11 +657,10 @@ a.account-secondary:focus-visible {
   transform: scale(.96);
 }
 
-/* "Click Me!" above the cat's head. It moves with the mascot, and hides while the social icons are showing. */
 .mascot-hint {
   position: absolute;
-  left: min(47.5%, calc(100% - 3.6rem));   /* middle of the cat's head, nudged inward on small screens */
-  bottom: 98%;          /* raise or lower the text with this number */
+  left: min(47.5%, calc(100% - 3.6rem));
+  bottom: 98%;
   transform: translateX(-50%);
   white-space: nowrap;
   font-family: "Jersey 10", sans-serif;
@@ -697,7 +677,6 @@ a.account-secondary:focus-visible {
   transition: opacity .2s, visibility 0s .2s;
 }
 
-/* social media icons that pop out in a circle above the mascot when it is clicked (see the "socials" list in index.html) */
 .social-ring {
   --s: 44px;
   position: absolute;
@@ -766,7 +745,6 @@ a.account-secondary:focus-visible {
   }
 }
 
-/* move mode (index.html?move) */
 .mascot.movable {
   cursor: grab;
   touch-action: none;
@@ -794,7 +772,6 @@ a.account-secondary:focus-visible {
   pointer-events: none;
 }
 
-/* quiet cue at the bottom of the logo screen that scrolls down to the music */
 .scroll-cue {
   position: absolute;
   left: 0;
@@ -888,7 +865,6 @@ h1 {
   }
 }
 
-/* the cue that tells people to click the logo: a quiet underlined line with a chevron pointing up at it */
 .logo-hint {
   display: inline-flex;
   align-items: center;
@@ -941,12 +917,10 @@ h1 {
   }
 }
 
-/* the lower part holds two more full screens: More Spargles, then the music (with the footer at the bottom of it) */
 .lower {
   display: contents;
 }
 
-/* More Spargles: social posts, videos and pictures. A full screen of its own, same header and width as the music section */
 .more {
   min-height: 100%;
   display: flex;
@@ -961,7 +935,6 @@ h1 {
   flex-direction: column;
 }
 
-/* music section: a grid of videos, 4 per row, wrapping onto new rows */
 .music {
   flex: 1;
   display: flex;
@@ -975,7 +948,6 @@ h1 {
   margin: 0 auto;
 }
 
-/* music header: centered outlined title and a short intro */
 .music-head {
   text-align: center;
 }
@@ -992,7 +964,6 @@ h1 {
   filter: url(#title-outline);
 }
 
-/* the intro text is larger, brighter and has a soft dark glow so it stays readable over the background photo and snow */
 .music-head p {
   margin: 16px auto 0;
   max-width: 60ch;
@@ -1036,7 +1007,6 @@ h1 {
   overflow: hidden;
 }
 
-/* the hosted video fills the frame but can't be clicked: all clicks go to the site's own button and seek bar */
 .song-video video {
   position: absolute;
   inset: 0;
@@ -1047,7 +1017,6 @@ h1 {
   pointer-events: none;
 }
 
-/* full-frame play/pause button */
 .song-toggle {
   position: absolute;
   inset: 0;
@@ -1075,7 +1044,6 @@ h1 {
   transition: background .2s, transform .2s, opacity .2s;
 }
 
-/* play triangle */
 .song-icon::after {
   content: "";
   position: absolute;
@@ -1087,7 +1055,6 @@ h1 {
   border-color: transparent transparent transparent var(--moon);
 }
 
-/* the button is only visible while the video is paused (clicking anywhere on the video still pauses it) */
 .song-video.is-playing .song-icon {
   opacity: 0;
 }
@@ -1108,7 +1075,6 @@ h1 {
   }
 }
 
-/* thin seek bar along the bottom edge; appears once the video has started */
 .song-bar {
   position: absolute;
   left: 0;
@@ -1199,7 +1165,6 @@ h1 {
   }
 }
 
-/* songs past the second row stay hidden until "Show more" is pressed (display:flex on .song would otherwise beat the hidden attribute) */
 .song[hidden] {
   display: none;
 }
@@ -1228,7 +1193,6 @@ h1 {
   display: none;
 }
 
-/* little chevron that flips when the list is open */
 .more-btn::after {
   content: "";
   width: 8px;
@@ -1251,7 +1215,6 @@ h1 {
   border-color: #ff2222;
 }
 
-/* More Spargles cards */
 .more-grid > li {
   display: flex;
 }
@@ -1288,7 +1251,6 @@ a.more-card:focus-visible {
   object-fit: cover;
 }
 
-/* blurred preview (the picture is scaled up a little so the blur doesn't fade at the edges) */
 .more-media img.is-blurred {
   filter: blur(14px);
   transform: scale(1.12);
@@ -1307,8 +1269,6 @@ a.more-card:focus-visible {
   border: 0;
 }
 
-/* the row of link cards (YouTube channels and other pages) right under the More Spargles heading:
-   wide horizontal cards (picture on the left, text on the right), two per row to line up with the grid below */
 .more-links {
   --gap: clamp(16px, 2.2vw, 36px);
   --cols: 4;
@@ -1330,7 +1290,6 @@ a.more-card:focus-visible {
   align-items: stretch;
 }
 
-/* picture on the left: a fixed share of the card, wide like a video thumbnail */
 .more-links .more-media {
   flex: none;
   width: 44%;
@@ -1366,7 +1325,6 @@ a.more-card:focus-visible {
   }
 }
 
-/* links without a picture get a panel with the platform's name */
 .more-media.is-text {
   display: grid;
   place-items: center;
@@ -1380,7 +1338,6 @@ a.more-card:focus-visible {
   letter-spacing: -.02em;
 }
 
-/* small icon in the top-right corner of a tile (used for the Instagram post) */
 .more-badge {
   position: absolute;
   top: 10px;
@@ -1402,7 +1359,6 @@ a.more-card:focus-visible {
   height: 20px;
 }
 
-/* Instagram's colors */
 .more-badge.is-instagram {
   border-color: transparent;
   background: linear-gradient(45deg, #f58529 0%, #dd2a7b 45%, #8134af 75%, #515bd4 100%);
@@ -1421,8 +1377,6 @@ a.more-card:focus-visible {
   content: " \2197";
 }
 
-/* footer: sits at the very end of the scrolling home screen, not pinned to the screen */
-/* image viewer: pictures from More Spargles open here instead of in a new browser tab */
 .viewer {
   width: 100vw;
   max-width: none;
@@ -1535,7 +1489,6 @@ a.more-card:focus-visible {
   }
 }
 
-/* Credits: same title and spacing as More Spargles and Music, but only as tall as its content. The footer sits right under it. */
 .credits-section {
   padding: clamp(36px, 6svh, 72px) clamp(16px, 4vw, 64px) clamp(32px, 5svh, 64px);
 }
@@ -1548,7 +1501,6 @@ a.more-card:focus-visible {
   margin-top: clamp(26px, 5svh, 56px);
 }
 
-/* the mascot picture has a lot of empty space around the cat, so it is cropped to the cat itself (the cat fills 64% x 60% of the file) */
 .credits-mascot {
   position: relative;
   flex: none;
@@ -1620,7 +1572,6 @@ a.more-card:focus-visible {
   }
 }
 
-/* tiny phones: squeeze the nav so it fits beside the updates bell (these come after the 520px rules on purpose) */
 @media (max-width: 380px) {
   .top nav {
     gap: 0;
@@ -1685,7 +1636,6 @@ a.more-card:focus-visible {
       }
     }
 
-/* text highlights for the updates log: use {name:text} in updates.js */
 .hl-gold { color: #ffd400; }
 .hl-red { color: #ff4d4d; }
 .hl-green { color: #3ddc84; }
@@ -1700,7 +1650,6 @@ a.more-card:focus-visible {
 .hl-strike { text-decoration: line-through; }
 .hl-big { font-size: 1.3em; }
 .hl-pixel { font-family: "Jersey 10", sans-serif; font-size: 1.3em; letter-spacing: .03em; }
-/* mark: a see-through box in whatever color the text is */
 .hl-mark { padding: 0 4px; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); }
 .hl-glow { text-shadow: 0 0 8px currentColor; }
 .hl-rainbow {
@@ -1710,8 +1659,6 @@ a.more-card:focus-visible {
   color: transparent;
 }
 
-/* chosen profile picture inside the round account button: it fills the inside of the ring exactly and is always a true circle
-   (as a block, the picture no longer leaves the small gap under it that stretched it into an oval) */
 .account-initial:has(img) {
   position: absolute;
   inset: 0;

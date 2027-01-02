@@ -1,4 +1,3 @@
-/* Profile page (profile/index.html). Same look as the rest of the site: dark page, red accents. */
 :root {
   --night: #07090d;
   --moon: #eef1ea;
@@ -47,7 +46,6 @@ a:hover {
   outline-offset: 3px;
 }
 
-/* navbar (same as the homepage) */
 .top {
   display: flex;
   justify-content: center;
@@ -249,7 +247,6 @@ code {
   color: var(--mute);
 }
 
-/* profile picture choices */
 .pics {
   display: flex;
   flex-wrap: wrap;
