@@ -3,7 +3,7 @@
 :root {
   --bg: #f4f4f4;
   --pn: #fff;
-  --ink: #111;
+  --ink: #1f1f1f;
   --mut: #666;
   --ac: #d90429;
   --ac2: #8d0801;
@@ -28,7 +28,7 @@
 
 :root[data-theme="dark"] {
   --bg: #000;
-  --pn: #111;
+  --pn: #666;
   --ink: #fff;
   --mut: #a0a0a0;
   --ac: #ff2b3d;
