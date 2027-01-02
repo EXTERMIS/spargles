@@ -14,7 +14,11 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+<<<<<<< HEAD
+    --bg: #0f0f0f;
+=======
     --bg: #262626;
+>>>>>>> fcdfb5ff7925a78e37f574e89ab620520b7821f3
     --pn: #111;
     --ink: #fff;
     --mut: #a0a0a0;
@@ -26,7 +30,11 @@
 }
 
 :root[data-theme="dark"] {
+<<<<<<< HEAD
+  --bg: #0f0f0f;
+=======
   --bg: #262626;
+>>>>>>> fcdfb5ff7925a78e37f574e89ab620520b7821f3
   --pn: #111;
   --ink: #fff;
   --mut: #a0a0a0;
