@@ -15,7 +15,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f0f0f;
-    --pn: #111;
+    --pn: #1b1b1b;
     --ink: #fff;
     --mut: #a0a0a0;
     --ac: #ff2b3d;
@@ -27,7 +27,7 @@
 
 :root[data-theme="dark"] {
   --bg: #0f0f0f;
-  --pn: #111;
+  --pn: #1b1b1b;
   --ink: #fff;
   --mut: #a0a0a0;
   --ac: #ff2b3d;
